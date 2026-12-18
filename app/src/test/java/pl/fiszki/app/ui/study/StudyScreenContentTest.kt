@@ -118,7 +118,7 @@ class StudyScreenContentTest {
     fun noSpeakerButtonsWithoutAVoice() {
         setContent(StudyUiState(content = reviewing(Samples.card(1, Samples.kawa), revealed = true), audioAvailable = false))
         compose.onNodeWithContentDescription("Écouter le mot").assertDoesNotExist()
-        compose.onNodeWithContentDescription("Écouter l'exemple").assertDoesNotExist()
+        compose.onNodeWithContentDescription("Écouter l’exemple").assertDoesNotExist()
     }
 
     @Test
@@ -169,7 +169,7 @@ class StudyScreenContentTest {
         compose.onNodeWithText("Séance terminée !").assertIsDisplayed()
         compose.onNodeWithText("4 cartes révisées").assertIsDisplayed()
         compose.onNodeWithText("75 % de réussite").assertIsDisplayed()
-        compose.onNodeWithText("Aujourd'hui : 12 révisions").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Aujourd’hui : 12 révisions").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Actualiser").assertDoesNotExist()
         compose.onNodeWithText("Terminer").performScrollTo().performClick()
         assertEquals(1, finished)
@@ -178,7 +178,7 @@ class StudyScreenContentTest {
     @Test
     fun nothingToDoState() {
         setContent(StudyUiState(content = StudyContent.Finished(TodayCounts(), nextDue = 1_000L)))
-        compose.onNodeWithText("Rien à réviser pour l'instant").assertIsDisplayed()
+        compose.onNodeWithText("Rien à réviser pour l’instant").assertIsDisplayed()
         compose.onNodeWithText("Actualiser").assertIsDisplayed()
     }
 
@@ -212,7 +212,7 @@ class StudyScreenContentTest {
     fun explanationErrorsAreInFrench() {
         val explain = ExplainState(Samples.card(1, Samples.kawa), ExplainStatus.Error(AiError.NoApiKey))
         compose.setContent { FiszkiTheme { ExplainSheetContent(explain, onRetry = {}, onSave = {}) } }
-        compose.onNodeWithText("Aucune clé API : ajoutez-en une dans Réglages.").assertIsDisplayed()
+        compose.onNodeWithText("Aucune clé API : ajoutez-la dans Réglages › IA.").assertIsDisplayed()
         compose.onNodeWithText("Réessayer").assertIsDisplayed()
     }
 }

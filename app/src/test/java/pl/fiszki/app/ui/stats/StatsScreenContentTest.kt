@@ -59,7 +59,7 @@ class StatsScreenContentTest {
             }
         }
         compose.onNodeWithText("Aucune révision ces 30 derniers jours.").performScrollTo().assertIsDisplayed()
-        compose.onNodeWithText("Aucune carte pour l'instant.").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Aucune carte pour l’instant.").performScrollTo().assertIsDisplayed()
     }
 
     @Test
