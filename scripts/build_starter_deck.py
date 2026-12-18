@@ -14,6 +14,7 @@ not match what the app computes, so keep the two in sync.
 """
 
 import json
+import re
 import sys
 import unicodedata
 from pathlib import Path
@@ -21,7 +22,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content" / "decks"
 ASSET = ROOT / "app" / "src" / "main" / "assets" / "starter_deck.json"
-VERSION = 2
+VERSION = 3
 
 # Display order of the decks in the app; files not listed here come after, by file name.
 DECK_ORDER = [
@@ -95,6 +96,16 @@ def _drop_prefix(s, prefixes):
 
 def french_meaning_key(text):
     return _drop_prefix(_drop_prefix(normalize(text), FRENCH_ARTICLES), FRENCH_REFLEXIVES)
+
+
+def french_typography(text):
+    """No-break spaces where French puts a space next to punctuation, so ? ! ; : » never start a line."""
+    if not text:
+        return text
+    text = re.sub(r" +([?!;])", "\u202f\\1", text)
+    text = re.sub(r" +:", "\u00a0:", text)
+    text = re.sub(r"« +", "«\u00a0", text)
+    return re.sub(r" +»", "\u00a0»", text)
 
 
 def forms(word):
@@ -191,13 +202,13 @@ def build():
         out_words.append({
             "key": normalize(word["pl"]),
             "pl": word["pl"],
-            "fr": word["fr"],
+            "fr": french_typography(word["fr"]),
             "kind": word["kind"],
             "gender": word.get("gender"),
             "plPerfective": word.get("plPerfective") or None,
             "examplePl": word.get("examplePl"),
-            "exampleFr": word.get("exampleFr"),
-            "note": word.get("note") or None,
+            "exampleFr": french_typography(word.get("exampleFr")),
+            "note": french_typography(word.get("note")) or None,
             "decks": decks,
         })
 
