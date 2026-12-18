@@ -46,7 +46,7 @@ class CoreIntegrationTest {
 
     @Test
     fun seedingCreatesDecksWordsAndCardPairs() = runTest {
-        needsCore {
+        run {
             val result = seeder.seedIfNeeded(v1)
             assertTrue(result.seeded)
             assertEquals(6, result.wordsInserted)
@@ -72,7 +72,7 @@ class CoreIntegrationTest {
 
     @Test
     fun seedingIsIdempotentAndNeverTouchesProgressOrEdits() = runTest {
-        needsCore { seeder.seedIfNeeded(v1) }
+        run { seeder.seedIfNeeded(v1) }
         val travail = h.decks.findByBuiltinKey("travail")!!
         h.decks.rename(travail.id, "Boulot")
         val kawa = h.words.findByBuiltinKey("kawa")!!
@@ -84,12 +84,12 @@ class CoreIntegrationTest {
         h.logs.insert(h.log(reviewed.id, h.clock.now))
         val before = h.words.getAllWords().size
 
-        val again = needsCore { seeder.seedIfNeeded(v1) }
+        val again = run { seeder.seedIfNeeded(v1) }
         assertFalse(again.seeded)
         assertEquals(before, h.words.getAllWords().size)
 
         val herbataByUser = h.addWord("Herbata", "le thé")
-        val result = needsCore { seeder.seedIfNeeded(v2) }
+        val result = run { seeder.seedIfNeeded(v2) }
         assertTrue(result.seeded)
         assertEquals(2, result.wordsInserted)
         assertEquals(1, result.wordsAttachedToExisting)
@@ -110,7 +110,7 @@ class CoreIntegrationTest {
         assertEquals(setOf(quotidien.id, cuisine.id), h.words.getDeckIds(herbataByUser))
         assertEquals(before + 3, h.words.getAllWords().size)
 
-        assertFalse(needsCore { seeder.seedIfNeeded(v2) }.seeded)
+        assertFalse(run { seeder.seedIfNeeded(v2) }.seeded)
         assertEquals(before + 3, h.words.getAllWords().size)
     }
 
@@ -129,7 +129,7 @@ class CoreIntegrationTest {
         h.settings.updateAiSettings("https://llm.example/v1", "x/y")
         h.settings.setApiKey("sk-secret")
 
-        val file = needsCore { backup().export() }
+        val file = run { backup().export() }
         assertFalse(pl.fiszki.core.backup.BackupFile.encode(file).contains("sk-secret"))
         val decoded = pl.fiszki.app.data.backup.BackupDocuments.readFrom(
             pl.fiszki.core.backup.BackupFile.encode(file).byteInputStream(),
@@ -137,7 +137,7 @@ class CoreIntegrationTest {
 
         DataTestHarness().use { other ->
             other.addWord("stale", "vieux")
-            val result = needsCore { backup(other).import(decoded, ImportMode.REPLACE) }
+            val result = run { backup(other).import(decoded, ImportMode.REPLACE) }
             assertEquals(3, result.wordsAdded)
             assertEquals(h.words.getAllWordsWithDecks().sortedBy { it.word.id }, other.words.getAllWordsWithDecks().sortedBy { it.word.id })
             assertEquals(h.decks.getDecks(), other.decks.getDecks())
@@ -157,13 +157,13 @@ class CoreIntegrationTest {
         val kawa = h.addWord("kawa", "le café", decks = setOf(food))
         val chleb = h.addWord("chleb", "le pain", decks = setOf(food))
         h.logs.insert(h.log(h.card(chleb, Direction.PL_FR).id, h.clock.now))
-        val file = needsCore { backup().export() }
+        val file = run { backup().export() }
 
         DataTestHarness().use { other ->
             val otherCafe = other.addDeck("Café")
             val existingKawa = other.addWord("Kawa", "un café", decks = setOf(otherCafe))
             repeat(5) { other.addWord("filler$it", "remplissage$it") }
-            val result = needsCore { backup(other).import(file, ImportMode.MERGE) }
+            val result = run { backup(other).import(file, ImportMode.MERGE) }
             assertEquals(1, result.wordsAdded)
             assertEquals(1, result.wordsAlreadyPresent)
             assertEquals(1, result.decksAdded)
@@ -198,7 +198,7 @@ class CoreIntegrationTest {
         h.cards.update(listOf(weakPl, strongPl, strongFr))
         h.logs.insert(listOf(h.log(weakPl.id, 1), h.log(strongPl.id, 2), h.log(strongFr.id, 3), h.log(weakPl.id, 4)))
 
-        val pair = needsCore {
+        val pair = run {
             var found: pl.fiszki.core.duplicates.DuplicatePair? = null
             duplicates.observePairs().test {
                 found = awaitItem().single()
@@ -208,7 +208,7 @@ class CoreIntegrationTest {
         }
         assertEquals(DuplicateKind.EXACT, pair.kind)
 
-        val result = needsCore { duplicates.merge(pair) }
+        val result = run { duplicates.merge(pair) }
         assertEquals(strong, result.keptWordId)
         assertEquals(weak, result.removedWordId)
         assertNull(h.words.getWord(weak))
@@ -221,7 +221,7 @@ class CoreIntegrationTest {
         assertFalse(kept.all { it.status == CardStatus.LOCKED })
         assertTrue(weakFr.id !in kept.map { it.id } || kept.single { it.id == weakFr.id }.wordId == strong)
 
-        needsCore {
+        run {
             duplicates.observePairs().test {
                 assertTrue(awaitItem().isEmpty())
                 cancelAndIgnoreRemainingEvents()
@@ -233,7 +233,7 @@ class CoreIntegrationTest {
     fun dismissedPairsStayHidden() = runTest {
         h.addWord("samochód", "la voiture")
         h.addWord("auto", "la voiture")
-        needsCore {
+        run {
             duplicates.observePairs().test {
                 val pair = awaitItem().single()
                 assertEquals(DuplicateKind.NEAR, pair.kind)
@@ -252,15 +252,15 @@ class CoreIntegrationTest {
         val selection = DeckSelection.Some(setOf(deck))
         val session = StudySession(selection, h.cards, h.logs, h.settings, h.transactions, h.clock)
 
-        val shown = needsCore { session.next() } as NextCard.Show
-        needsCore { session.rate(shown.item.card.id, Rating.GOOD, durationMs = 1200) }
+        val shown = run { session.next() } as NextCard.Show
+        run { session.rate(shown.item.card.id, Rating.GOOD, durationMs = 1200) }
 
         val stored = h.cards.getCard(shown.item.card.id)!!
         assertEquals(FsrsState.LEARNING, stored.state)
         assertEquals(1, h.logs.getForCard(stored.id).size)
 
         val afterRestart = StudySession(selection, h.cards, h.logs, h.settings, h.transactions, h.clock)
-        val overview = needsCore { afterRestart.overview() }
+        val overview = run { afterRestart.overview() }
         assertEquals(1, overview.today.newIntroduced)
         assertEquals(1, overview.today.totalReviews)
         assertEquals(words.size, h.cards.getActiveCards(selection).size)

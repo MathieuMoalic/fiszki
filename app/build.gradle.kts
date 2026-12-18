@@ -44,6 +44,10 @@ android {
         unitTests {
             isIncludeAndroidResources = true
             isReturnDefaultValues = true
+            all {
+                // Robolectric plus Compose and the full starter deck run out of the 512 MB default.
+                it.maxHeapSize = "2g"
+            }
         }
     }
 

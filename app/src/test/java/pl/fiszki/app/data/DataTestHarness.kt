@@ -19,7 +19,6 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
-import org.junit.AssumptionViolatedException
 import pl.fiszki.app.data.db.FiszkiDatabase
 import pl.fiszki.app.data.repo.RoomCardRepository
 import pl.fiszki.app.data.repo.RoomDeckRepository
@@ -136,16 +135,6 @@ class SoftwareCipher : SecretCipher {
     fun rotateKey() { key = newKey() }
 
     private fun newKey(): SecretKey = KeyGenerator.getInstance("AES").apply { init(256) }.generateKey()
-}
-
-/**
- * Runs a test step that needs a :core service. While the core implementation is still a `TODO()`
- * on this branch the test is reported as skipped instead of failed; once core lands it runs for real.
- */
-inline fun <T> needsCore(block: () -> T): T = try {
-    block()
-} catch (e: NotImplementedError) {
-    throw AssumptionViolatedException("needs the :core implementation: ${e.message}")
 }
 
 fun resourceText(path: String): String =

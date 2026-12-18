@@ -1,1 +1,7347 @@
-{"version": 0, "decks": [], "words": []}
+{
+ "version": 1,
+ "decks": [
+  {
+   "id": "verbes",
+   "name": "Verbes essentiels (aspects)"
+  },
+  {
+   "id": "travail",
+   "name": "Travail & bureau"
+  },
+  {
+   "id": "maison",
+   "name": "Maison & vie quotidienne"
+  },
+  {
+   "id": "cuisine",
+   "name": "Nourriture & cuisine"
+  },
+  {
+   "id": "ville",
+   "name": "Ville, services & administration"
+  },
+  {
+   "id": "voyages",
+   "name": "Voyages & transports"
+  },
+  {
+   "id": "sante",
+   "name": "Santé & corps"
+  },
+  {
+   "id": "emotions",
+   "name": "Émotions & caractère"
+  },
+  {
+   "id": "societe",
+   "name": "Médias, technologie & société"
+  },
+  {
+   "id": "nature",
+   "name": "Nature, météo & environnement"
+  },
+  {
+   "id": "connecteurs",
+   "name": "Temps, fréquence & connecteurs"
+  }
+ ],
+ "words": [
+  {
+   "key": "iść",
+   "pl": "iść",
+   "fr": "aller (à pied)",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "pójść",
+   "examplePl": "Jutro pójdę do lekarza, bo boli mnie gardło.",
+   "exampleFr": "Demain, j'irai chez le médecin, parce que j'ai mal à la gorge.",
+   "note": "Verbe de mouvement déterminé (un trajet précis, en cours). Indéterminé : chodzić (habitude, allers-retours).",
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "jechać",
+   "pl": "jechać",
+   "fr": "aller (en véhicule)",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "pojechać",
+   "examplePl": "W weekend pojedziemy pociągiem do Gdańska.",
+   "exampleFr": "Ce week-end, nous irons à Gdańsk en train.",
+   "note": "Déterminé. Indéterminé : jeździć (« Często jeżdżę rowerem » = je fais souvent du vélo).",
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "lecieć",
+   "pl": "lecieć",
+   "fr": "aller en avion, voler",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "polecieć",
+   "examplePl": "W przyszłym tygodniu lecę do Paryża na konferencję.",
+   "exampleFr": "La semaine prochaine, je prends l'avion pour Paris pour une conférence.",
+   "note": "Déterminé. Indéterminé : latać.",
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "płynąć",
+   "pl": "płynąć",
+   "fr": "nager, naviguer (vers un but)",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "popłynąć",
+   "examplePl": "Popłynęliśmy łódką na drugi brzeg jeziora.",
+   "exampleFr": "Nous sommes allés en barque de l'autre côté du lac.",
+   "note": "Déterminé. Indéterminé : pływać (« Umiem pływać » = je sais nager).",
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "nieść",
+   "pl": "nieść",
+   "fr": "porter (en marchant)",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "zanieść",
+   "examplePl": "Zaniosę te dokumenty do szefa.",
+   "exampleFr": "Je vais porter ces documents au chef.",
+   "note": "Déterminé ; zanieść = porter jusqu'à un endroit. Indéterminé : nosić (aussi « porter un vêtement »).",
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "wieźć",
+   "pl": "wieźć",
+   "fr": "emmener (en véhicule)",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "zawieźć",
+   "examplePl": "Zawiozę cię na lotnisko o szóstej.",
+   "exampleFr": "Je t'emmènerai à l'aéroport à six heures.",
+   "note": "Déterminé. Indéterminé : wozić.",
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "przychodzić",
+   "pl": "przychodzić",
+   "fr": "venir, arriver (à pied)",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "przyjść",
+   "examplePl": "Przyjdź do nas w sobotę wieczorem!",
+   "exampleFr": "Viens chez nous samedi soir !",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "przyjeżdżać",
+   "pl": "przyjeżdżać",
+   "fr": "arriver (en véhicule)",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "przyjechać",
+   "examplePl": "Pociąg przyjechał z dwudziestominutowym opóźnieniem.",
+   "exampleFr": "Le train est arrivé avec vingt minutes de retard.",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "wychodzić",
+   "pl": "wychodzić",
+   "fr": "sortir",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "wyjść",
+   "examplePl": "Zwykle wychodzę z biura o siedemnastej.",
+   "exampleFr": "D'habitude, je quitte le bureau à dix-sept heures.",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "wyjeżdżać",
+   "pl": "wyjeżdżać",
+   "fr": "partir (en voyage)",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "wyjechać",
+   "examplePl": "Wyjeżdżamy na urlop w piątek.",
+   "exampleFr": "Nous partons en vacances vendredi.",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "wchodzić",
+   "pl": "wchodzić",
+   "fr": "entrer",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "wejść",
+   "examplePl": "Proszę wejść, drzwi są otwarte.",
+   "exampleFr": "Entrez, je vous en prie, la porte est ouverte.",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "przechodzić",
+   "pl": "przechodzić",
+   "fr": "traverser, passer",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "przejść",
+   "examplePl": "Przejdź przez ulicę na zielonym świetle.",
+   "exampleFr": "Traverse la rue au feu vert.",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "wracać",
+   "pl": "wracać",
+   "fr": "revenir, rentrer",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "wrócić",
+   "examplePl": "O której wrócisz z pracy?",
+   "exampleFr": "À quelle heure rentreras-tu du travail ?",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "zostawać",
+   "pl": "zostawać",
+   "fr": "rester ; devenir",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "zostać",
+   "examplePl": "Zostanę w domu, bo pada deszcz.",
+   "exampleFr": "Je vais rester à la maison parce qu'il pleut.",
+   "note": "zostać + narzędnik = devenir : « Został lekarzem » (il est devenu médecin).",
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "zatrzymywać się",
+   "pl": "zatrzymywać się",
+   "fr": "s'arrêter",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "zatrzymać się",
+   "examplePl": "Autobus zatrzymał się przed szkołą.",
+   "exampleFr": "Le bus s'est arrêté devant l'école.",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "skręcać",
+   "pl": "skręcać",
+   "fr": "tourner (à un carrefour)",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "skręcić",
+   "examplePl": "Na skrzyżowaniu skręć w lewo.",
+   "exampleFr": "Au carrefour, tourne à gauche.",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "robić",
+   "pl": "robić",
+   "fr": "faire",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "zrobić",
+   "examplePl": "Zrobiłem już wszystkie zakupy na święta.",
+   "exampleFr": "J'ai déjà fait toutes les courses pour les fêtes.",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "pisać",
+   "pl": "pisać",
+   "fr": "écrire",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "napisać",
+   "examplePl": "Napiszę do ciebie maila po spotkaniu.",
+   "exampleFr": "Je t'écrirai un mail après la réunion.",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "czytać",
+   "pl": "czytać",
+   "fr": "lire",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "przeczytać",
+   "examplePl": "Przeczytałam tę książkę w dwa dni.",
+   "exampleFr": "J'ai lu ce livre en deux jours.",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "mówić",
+   "pl": "mówić",
+   "fr": "dire, parler",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "powiedzieć",
+   "examplePl": "Powiedz mi prawdę.",
+   "exampleFr": "Dis-moi la vérité.",
+   "note": "Paire supplétive : deux racines différentes.",
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "rozmawiać",
+   "pl": "rozmawiać",
+   "fr": "discuter, avoir une conversation",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "porozmawiać",
+   "examplePl": "Musimy porozmawiać o twoim projekcie.",
+   "exampleFr": "Nous devons parler de ton projet.",
+   "note": "rozmawiać z + narzędnik, o + miejscownik.",
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "pytać",
+   "pl": "pytać",
+   "fr": "demander, poser une question",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "zapytać",
+   "examplePl": "Zapytaj kelnera, czy mają dania wegańskie.",
+   "exampleFr": "Demande au serveur s'ils ont des plats végans.",
+   "note": "Autre perfectif : spytać. Demander un objet = prosić o + biernik.",
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "odpowiadać",
+   "pl": "odpowiadać",
+   "fr": "répondre",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "odpowiedzieć",
+   "examplePl": "Nie odpowiedział na moją wiadomość.",
+   "exampleFr": "Il n'a pas répondu à mon message.",
+   "note": "odpowiadać na + biernik.",
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "powtarzać",
+   "pl": "powtarzać",
+   "fr": "répéter",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "powtórzyć",
+   "examplePl": "Czy może pan powtórzyć wolniej?",
+   "exampleFr": "Pouvez-vous répéter plus lentement ?",
+   "note": null,
+   "decks": [
+    "verbes",
+    "connecteurs"
+   ]
+  },
+  {
+   "key": "brać",
+   "pl": "brać",
+   "fr": "prendre",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "wziąć",
+   "examplePl": "Weź parasol, będzie padać.",
+   "exampleFr": "Prends un parapluie, il va pleuvoir.",
+   "note": "Perfectif irrégulier : wezmę, weźmiesz.",
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "dawać",
+   "pl": "dawać",
+   "fr": "donner",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "dać",
+   "examplePl": "Daj mi znać, kiedy będziesz na miejscu.",
+   "exampleFr": "Fais-moi signe quand tu seras sur place.",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "kupować",
+   "pl": "kupować",
+   "fr": "acheter",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "kupić",
+   "examplePl": "Kupiłem bilety na koncert.",
+   "exampleFr": "J'ai acheté des billets pour le concert.",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "sprzedawać",
+   "pl": "sprzedawać",
+   "fr": "vendre",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "sprzedać",
+   "examplePl": "Sprzedali mieszkanie i przeprowadzili się na wieś.",
+   "exampleFr": "Ils ont vendu leur appartement et ont déménagé à la campagne.",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "płacić",
+   "pl": "płacić",
+   "fr": "payer",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "zapłacić",
+   "examplePl": "Czy mogę zapłacić kartą?",
+   "exampleFr": "Est-ce que je peux payer par carte ?",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "wydawać",
+   "pl": "wydawać",
+   "fr": "dépenser",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "wydać",
+   "examplePl": "W tym miesiącu wydałem za dużo pieniędzy.",
+   "exampleFr": "Ce mois-ci, j'ai dépensé trop d'argent.",
+   "note": "Aussi : publier (wydać książkę).",
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "zarabiać",
+   "pl": "zarabiać",
+   "fr": "gagner (de l'argent)",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "zarobić",
+   "examplePl": "W wakacje zarobiłem trochę pieniędzy jako kelner.",
+   "exampleFr": "Pendant les vacances, j'ai gagné un peu d'argent comme serveur.",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "oszczędzać",
+   "pl": "oszczędzać",
+   "fr": "économiser",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "zaoszczędzić",
+   "examplePl": "Oszczędzamy na nowy samochód.",
+   "exampleFr": "Nous économisons pour une nouvelle voiture.",
+   "note": "oszczędzać na + biernik (pour acheter qqch).",
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "pożyczać",
+   "pl": "pożyczać",
+   "fr": "prêter ; emprunter",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "pożyczyć",
+   "examplePl": "Możesz mi pożyczyć sto złotych do piątku?",
+   "exampleFr": "Tu peux me prêter cent zlotys jusqu'à vendredi ?",
+   "note": "pożyczyć komuś = prêter ; pożyczyć od kogoś = emprunter.",
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "oddawać",
+   "pl": "oddawać",
+   "fr": "rendre",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "oddać",
+   "examplePl": "Oddam ci książkę w poniedziałek.",
+   "exampleFr": "Je te rendrai le livre lundi.",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "otwierać",
+   "pl": "otwierać",
+   "fr": "ouvrir",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "otworzyć",
+   "examplePl": "Czy mogę otworzyć okno?",
+   "exampleFr": "Est-ce que je peux ouvrir la fenêtre ?",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "zamykać",
+   "pl": "zamykać",
+   "fr": "fermer",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "zamknąć",
+   "examplePl": "Zamknij drzwi na klucz.",
+   "exampleFr": "Ferme la porte à clé.",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "zaczynać",
+   "pl": "zaczynać",
+   "fr": "commencer",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "zacząć",
+   "examplePl": "W październiku zacząłem nową pracę.",
+   "exampleFr": "En octobre, j'ai commencé un nouveau travail.",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "kończyć",
+   "pl": "kończyć",
+   "fr": "finir, terminer",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "skończyć",
+   "examplePl": "Skończę raport do jutra.",
+   "exampleFr": "Je finirai le rapport d'ici demain.",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "uczyć się",
+   "pl": "uczyć się",
+   "fr": "apprendre (étudier)",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "nauczyć się",
+   "examplePl": "Nauczyłem się pływać dopiero w wieku dwudziestu lat.",
+   "exampleFr": "Je n'ai appris à nager qu'à vingt ans.",
+   "note": "uczyć się + dopełniacz : « uczę się polskiego ».",
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "uczyć",
+   "pl": "uczyć",
+   "fr": "enseigner, apprendre à quelqu'un",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "nauczyć",
+   "examplePl": "Mama nauczyła mnie gotować.",
+   "exampleFr": "Ma mère m'a appris à cuisiner.",
+   "note": "uczyć kogoś + dopełniacz.",
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "rozumieć",
+   "pl": "rozumieć",
+   "fr": "comprendre",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "zrozumieć",
+   "examplePl": "Teraz w końcu zrozumiałem, o co ci chodzi.",
+   "exampleFr": "Maintenant, j'ai enfin compris ce que tu veux dire.",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "zapominać",
+   "pl": "zapominać",
+   "fr": "oublier",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "zapomnieć",
+   "examplePl": "Zapomniałam hasła do poczty.",
+   "exampleFr": "J'ai oublié le mot de passe de ma messagerie.",
+   "note": "zapomnieć + dopełniacz (un objet) ou o + miejscownik.",
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "przypominać sobie",
+   "pl": "przypominać sobie",
+   "fr": "se rappeler",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "przypomnieć sobie",
+   "examplePl": "Nagle przypomniałem sobie jego imię.",
+   "exampleFr": "Soudain, je me suis rappelé son prénom.",
+   "note": "Sans « sobie » : przypomnieć komuś = rappeler à quelqu'un.",
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "myśleć",
+   "pl": "myśleć",
+   "fr": "penser, réfléchir",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "pomyśleć",
+   "examplePl": "Pomyślę o tym i jutro dam ci odpowiedź.",
+   "exampleFr": "J'y réfléchirai et je te donnerai une réponse demain.",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "decydować się",
+   "pl": "decydować się",
+   "fr": "se décider",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "zdecydować się",
+   "examplePl": "Zdecydowaliśmy się kupić mieszkanie w Krakowie.",
+   "exampleFr": "Nous avons décidé d'acheter un appartement à Cracovie.",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "wybierać",
+   "pl": "wybierać",
+   "fr": "choisir",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "wybrać",
+   "examplePl": "Wybrałam czerwoną sukienkę.",
+   "exampleFr": "J'ai choisi la robe rouge.",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "sprawdzać",
+   "pl": "sprawdzać",
+   "fr": "vérifier",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "sprawdzić",
+   "examplePl": "Sprawdź, o której odjeżdża pociąg.",
+   "exampleFr": "Vérifie à quelle heure part le train.",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "znajdować",
+   "pl": "znajdować",
+   "fr": "trouver",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "znaleźć",
+   "examplePl": "W końcu znalazłem dobrą pracę.",
+   "exampleFr": "J'ai enfin trouvé un bon travail.",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "gubić",
+   "pl": "gubić",
+   "fr": "perdre (un objet)",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "zgubić",
+   "examplePl": "Zgubiłem portfel w tramwaju.",
+   "exampleFr": "J'ai perdu mon portefeuille dans le tram.",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "tracić",
+   "pl": "tracić",
+   "fr": "perdre (du temps, de l'argent)",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "stracić",
+   "examplePl": "Straciłem dużo czasu w korkach.",
+   "exampleFr": "J'ai perdu beaucoup de temps dans les embouteillages.",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "wygrywać",
+   "pl": "wygrywać",
+   "fr": "gagner (un match, un prix)",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "wygrać",
+   "examplePl": "Nasza drużyna wygrała mecz dwa do jednego.",
+   "exampleFr": "Notre équipe a gagné le match deux à un.",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "przegrywać",
+   "pl": "przegrywać",
+   "fr": "perdre (un match, un pari)",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "przegrać",
+   "examplePl": "Przegraliśmy zakład, więc stawiamy kolację.",
+   "exampleFr": "Nous avons perdu le pari, donc c'est nous qui offrons le dîner.",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "pomagać",
+   "pl": "pomagać",
+   "fr": "aider",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "pomóc",
+   "examplePl": "Możesz mi pomóc z walizką?",
+   "exampleFr": "Tu peux m'aider avec la valise ?",
+   "note": "pomagać + celownik : pomóc komuś.",
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "dzwonić",
+   "pl": "dzwonić",
+   "fr": "téléphoner, appeler",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "zadzwonić",
+   "examplePl": "Zadzwonię do ciebie wieczorem.",
+   "exampleFr": "Je t'appellerai ce soir.",
+   "note": "dzwonić do + dopełniacz.",
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "wysyłać",
+   "pl": "wysyłać",
+   "fr": "envoyer",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "wysłać",
+   "examplePl": "Wysłałem ci zdjęcia z wakacji.",
+   "exampleFr": "Je t'ai envoyé les photos des vacances.",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "dostawać",
+   "pl": "dostawać",
+   "fr": "recevoir, obtenir",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "dostać",
+   "examplePl": "Dostałam podwyżkę!",
+   "exampleFr": "J'ai eu une augmentation !",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "czekać",
+   "pl": "czekać",
+   "fr": "attendre",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "poczekać",
+   "examplePl": "Poczekaj na mnie przed kinem.",
+   "exampleFr": "Attends-moi devant le cinéma.",
+   "note": "czekać na + biernik. Autre perfectif : zaczekać.",
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "spotykać się",
+   "pl": "spotykać się",
+   "fr": "se voir, se retrouver",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "spotkać się",
+   "examplePl": "Spotkajmy się jutro na kawę.",
+   "exampleFr": "Retrouvons-nous demain pour un café.",
+   "note": "Sans « się » : spotkać kogoś = rencontrer, croiser quelqu'un (par hasard).",
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "poznawać",
+   "pl": "poznawać",
+   "fr": "faire la connaissance de ; reconnaître",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "poznać",
+   "examplePl": "Poznałem swoją żonę na studiach.",
+   "exampleFr": "J'ai rencontré ma femme pendant mes études.",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "wstawać",
+   "pl": "wstawać",
+   "fr": "se lever",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "wstać",
+   "examplePl": "W tygodniu wstaję o siódmej.",
+   "exampleFr": "En semaine, je me lève à sept heures.",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "kłaść się",
+   "pl": "kłaść się",
+   "fr": "se coucher, s'allonger",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "położyć się",
+   "examplePl": "Połóż się na chwilę, jesteś zmęczony.",
+   "exampleFr": "Allonge-toi un moment, tu es fatigué.",
+   "note": "Paire supplétive (racines différentes).",
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "siadać",
+   "pl": "siadać",
+   "fr": "s'asseoir",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "usiąść",
+   "examplePl": "Proszę usiąść, lekarz zaraz przyjdzie.",
+   "exampleFr": "Asseyez-vous, je vous prie, le médecin arrive tout de suite.",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "odpoczywać",
+   "pl": "odpoczywać",
+   "fr": "se reposer",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "odpocząć",
+   "examplePl": "Muszę w końcu odpocząć.",
+   "exampleFr": "Il faut enfin que je me repose.",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "przygotowywać",
+   "pl": "przygotowywać",
+   "fr": "préparer",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "przygotować",
+   "examplePl": "Przygotowałam prezentację na spotkanie.",
+   "exampleFr": "J'ai préparé une présentation pour la réunion.",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "naprawiać",
+   "pl": "naprawiać",
+   "fr": "réparer",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "naprawić",
+   "examplePl": "Mechanik naprawił samochód w jeden dzień.",
+   "exampleFr": "Le mécanicien a réparé la voiture en une journée.",
+   "note": null,
+   "decks": [
+    "verbes",
+    "maison"
+   ]
+  },
+  {
+   "key": "psuć się",
+   "pl": "psuć się",
+   "fr": "tomber en panne",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "zepsuć się",
+   "examplePl": "Zepsuła mi się pralka.",
+   "exampleFr": "Ma machine à laver est tombée en panne.",
+   "note": "Sans « się » : zepsuć coś = casser, abîmer quelque chose.",
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "zmieniać",
+   "pl": "zmieniać",
+   "fr": "changer",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "zmienić",
+   "examplePl": "Zmieniłem zdanie, zostaję.",
+   "exampleFr": "J'ai changé d'avis, je reste.",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "próbować",
+   "pl": "próbować",
+   "fr": "essayer ; goûter",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "spróbować",
+   "examplePl": "Spróbuj tego sernika, jest pyszny.",
+   "exampleFr": "Goûte ce gâteau au fromage, il est délicieux.",
+   "note": "+ dopełniacz = goûter ; + bezokolicznik = essayer de.",
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "pokazywać",
+   "pl": "pokazywać",
+   "fr": "montrer",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "pokazać",
+   "examplePl": "Pokażę ci, jak to działa.",
+   "exampleFr": "Je vais te montrer comment ça marche.",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "opowiadać",
+   "pl": "opowiadać",
+   "fr": "raconter",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "opowiedzieć",
+   "examplePl": "Opowiedz mi o swojej podróży.",
+   "exampleFr": "Raconte-moi ton voyage.",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "tłumaczyć",
+   "pl": "tłumaczyć",
+   "fr": "traduire",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "przetłumaczyć",
+   "examplePl": "Przetłumaczyłem list na francuski.",
+   "exampleFr": "J'ai traduit la lettre en français.",
+   "note": "Au sens d'« expliquer », le perfectif est wytłumaczyć.",
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "wyjaśniać",
+   "pl": "wyjaśniać",
+   "fr": "expliquer, éclaircir",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "wyjaśnić",
+   "examplePl": "Wyjaśnię ci to jeszcze raz.",
+   "exampleFr": "Je vais te l'expliquer encore une fois.",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "obiecywać",
+   "pl": "obiecywać",
+   "fr": "promettre",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "obiecać",
+   "examplePl": "Obiecałeś, że przyjdziesz na czas.",
+   "exampleFr": "Tu as promis que tu viendrais à l'heure.",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "proponować",
+   "pl": "proponować",
+   "fr": "proposer",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "zaproponować",
+   "examplePl": "Szef zaproponował mi nowe stanowisko.",
+   "exampleFr": "Le chef m'a proposé un nouveau poste.",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "zapraszać",
+   "pl": "zapraszać",
+   "fr": "inviter",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "zaprosić",
+   "examplePl": "Zaprosiliśmy przyjaciół na kolację.",
+   "exampleFr": "Nous avons invité des amis à dîner.",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "przepraszać",
+   "pl": "przepraszać",
+   "fr": "s'excuser, demander pardon",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "przeprosić",
+   "examplePl": "Przeprosiłem ją za spóźnienie.",
+   "exampleFr": "Je me suis excusé auprès d'elle pour mon retard.",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "dziękować",
+   "pl": "dziękować",
+   "fr": "remercier",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "podziękować",
+   "examplePl": "Podziękuj babci za prezent.",
+   "exampleFr": "Remercie ta grand-mère pour le cadeau.",
+   "note": "dziękować + celownik.",
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "wierzyć",
+   "pl": "wierzyć",
+   "fr": "croire",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "uwierzyć",
+   "examplePl": "Nie uwierzysz, co mi się stało!",
+   "exampleFr": "Tu ne vas pas croire ce qui m'est arrivé !",
+   "note": "wierzyć komuś (celownik) ; wierzyć w coś (biernik).",
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "ufać",
+   "pl": "ufać",
+   "fr": "faire confiance",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "zaufać",
+   "examplePl": "Zaufaj mi, to dobry pomysł.",
+   "exampleFr": "Fais-moi confiance, c'est une bonne idée.",
+   "note": "ufać + celownik.",
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "podobać się",
+   "pl": "podobać się",
+   "fr": "plaire",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "spodobać się",
+   "examplePl": "Spodobał mi się ten film.",
+   "exampleFr": "Ce film m'a plu.",
+   "note": "Construction comme en français : la chose plaît à quelqu'un (celownik).",
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "denerwować się",
+   "pl": "denerwować się",
+   "fr": "s'énerver, stresser",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "zdenerwować się",
+   "examplePl": "Nie denerwuj się, wszystko będzie dobrze.",
+   "exampleFr": "Ne t'énerve pas, tout ira bien.",
+   "note": null,
+   "decks": [
+    "verbes",
+    "emotions"
+   ]
+  },
+  {
+   "key": "cieszyć się",
+   "pl": "cieszyć się",
+   "fr": "se réjouir, être content",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "ucieszyć się",
+   "examplePl": "Bardzo się ucieszyłam z twojego listu.",
+   "exampleFr": "J'ai été très contente de recevoir ta lettre.",
+   "note": "cieszyć się z + dopełniacz.",
+   "decks": [
+    "verbes",
+    "emotions"
+   ]
+  },
+  {
+   "key": "bać się",
+   "pl": "bać się",
+   "fr": "avoir peur",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Boję się latać samolotem.",
+   "exampleFr": "J'ai peur de prendre l'avion.",
+   "note": "Pas de perfectif direct (verbe d'état) ; « przestraszyć się » = prendre peur. bać się + dopełniacz.",
+   "decks": [
+    "verbes",
+    "emotions"
+   ]
+  },
+  {
+   "key": "przyzwyczajać się",
+   "pl": "przyzwyczajać się",
+   "fr": "s'habituer",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "przyzwyczaić się",
+   "examplePl": "Szybko przyzwyczaiłem się do polskiej zimy.",
+   "exampleFr": "Je me suis vite habitué à l'hiver polonais.",
+   "note": "przyzwyczaić się do + dopełniacz.",
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "żenić się",
+   "pl": "żenić się",
+   "fr": "se marier (pour un homme)",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "ożenić się",
+   "examplePl": "Mój brat ożenił się z Polką.",
+   "exampleFr": "Mon frère s'est marié avec une Polonaise.",
+   "note": "Pour une femme : wychodzić / wyjść za mąż ; pour un couple : brać / wziąć ślub.",
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "przeprowadzać się",
+   "pl": "przeprowadzać się",
+   "fr": "déménager",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "przeprowadzić się",
+   "examplePl": "W zeszłym roku przeprowadziliśmy się do Wrocławia.",
+   "exampleFr": "L'année dernière, nous avons déménagé à Wrocław.",
+   "note": null,
+   "decks": [
+    "verbes",
+    "maison",
+    "ville"
+   ]
+  },
+  {
+   "key": "wynajmować",
+   "pl": "wynajmować",
+   "fr": "louer (un logement)",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "wynająć",
+   "examplePl": "Wynajęliśmy mieszkanie w centrum.",
+   "exampleFr": "Nous avons loué un appartement dans le centre.",
+   "note": "Prendre ou donner en location.",
+   "decks": [
+    "verbes",
+    "maison"
+   ]
+  },
+  {
+   "key": "rezerwować",
+   "pl": "rezerwować",
+   "fr": "réserver",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "zarezerwować",
+   "examplePl": "Zarezerwowałem stolik na dwudziestą.",
+   "exampleFr": "J'ai réservé une table pour vingt heures.",
+   "note": null,
+   "decks": [
+    "verbes",
+    "voyages"
+   ]
+  },
+  {
+   "key": "zamawiać",
+   "pl": "zamawiać",
+   "fr": "commander",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "zamówić",
+   "examplePl": "Zamówmy pizzę na wieczór.",
+   "exampleFr": "Commandons une pizza pour ce soir.",
+   "note": null,
+   "decks": [
+    "verbes",
+    "cuisine"
+   ]
+  },
+  {
+   "key": "spóźniać się",
+   "pl": "spóźniać się",
+   "fr": "être en retard",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "spóźnić się",
+   "examplePl": "Spóźniłem się do pracy przez korki.",
+   "exampleFr": "Je suis arrivé en retard au travail à cause des bouchons.",
+   "note": "spóźnić się na + accusatif (na zebranie).",
+   "decks": [
+    "verbes",
+    "travail",
+    "voyages",
+    "connecteurs"
+   ]
+  },
+  {
+   "key": "słyszeć",
+   "pl": "słyszeć",
+   "fr": "entendre",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "usłyszeć",
+   "examplePl": "W nocy usłyszałem dziwny hałas.",
+   "exampleFr": "Pendant la nuit, j'ai entendu un bruit bizarre.",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "widzieć",
+   "pl": "widzieć",
+   "fr": "voir",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "zobaczyć",
+   "examplePl": "Zobaczymy się w przyszłym tygodniu.",
+   "exampleFr": "On se verra la semaine prochaine.",
+   "note": "Paire supplétive (racines différentes).",
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "oglądać",
+   "pl": "oglądać",
+   "fr": "regarder (un film, une émission)",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "obejrzeć",
+   "examplePl": "Wczoraj obejrzeliśmy świetny film.",
+   "exampleFr": "Hier, nous avons regardé un super film.",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "słuchać",
+   "pl": "słuchać",
+   "fr": "écouter",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "posłuchać",
+   "examplePl": "Posłuchaj tej piosenki!",
+   "exampleFr": "Écoute cette chanson !",
+   "note": "słuchać + dopełniacz.",
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "umowa",
+   "pl": "umowa",
+   "fr": "contrat",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Podpisałem umowę na czas nieokreślony.",
+   "exampleFr": "J'ai signé un contrat à durée indéterminée.",
+   "note": null,
+   "decks": [
+    "travail"
+   ]
+  },
+  {
+   "key": "wynagrodzenie",
+   "pl": "wynagrodzenie",
+   "fr": "salaire, rémunération",
+   "kind": "NOUN",
+   "gender": "N",
+   "plPerfective": null,
+   "examplePl": "Wynagrodzenie jest wypłacane do dziesiątego dnia miesiąca.",
+   "exampleFr": "Le salaire est versé au plus tard le dix du mois.",
+   "note": null,
+   "decks": [
+    "travail"
+   ]
+  },
+  {
+   "key": "podwyżka",
+   "pl": "podwyżka",
+   "fr": "augmentation (de salaire)",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Szefowa obiecała mi podwyżkę od stycznia.",
+   "exampleFr": "La cheffe m'a promis une augmentation à partir de janvier.",
+   "note": null,
+   "decks": [
+    "travail"
+   ]
+  },
+  {
+   "key": "przełożony",
+   "pl": "przełożony",
+   "fr": "supérieur hiérarchique",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Muszę zapytać przełożonego o zgodę.",
+   "exampleFr": "Je dois demander l'accord de mon supérieur.",
+   "note": "Se décline comme un adjectif ; féminin : przełożona.",
+   "decks": [
+    "travail"
+   ]
+  },
+  {
+   "key": "współpracownik",
+   "pl": "współpracownik",
+   "fr": "collègue, collaborateur",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Mój współpracownik pomógł mi przygotować prezentację.",
+   "exampleFr": "Mon collègue m'a aidé à préparer la présentation.",
+   "note": null,
+   "decks": [
+    "travail"
+   ]
+  },
+  {
+   "key": "zebranie",
+   "pl": "zebranie",
+   "fr": "réunion",
+   "kind": "NOUN",
+   "gender": "N",
+   "plPerfective": null,
+   "examplePl": "Zebranie zaczyna się punktualnie o dziewiątej.",
+   "exampleFr": "La réunion commence à neuf heures pile.",
+   "note": null,
+   "decks": [
+    "travail"
+   ]
+  },
+  {
+   "key": "termin",
+   "pl": "termin",
+   "fr": "le créneau (rendez-vous), le délai",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Najbliższy wolny termin jest za dwa tygodnie.",
+   "exampleFr": "Le prochain créneau libre est dans deux semaines.",
+   "note": "Aussi : rendez-vous (chez le médecin).",
+   "decks": [
+    "travail",
+    "ville",
+    "connecteurs"
+   ]
+  },
+  {
+   "key": "urlop",
+   "pl": "urlop",
+   "fr": "congé",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "W sierpniu biorę dwa tygodnie urlopu.",
+   "exampleFr": "En août, je prends deux semaines de congé.",
+   "note": null,
+   "decks": [
+    "travail"
+   ]
+  },
+  {
+   "key": "zwolnienie lekarskie",
+   "pl": "zwolnienie lekarskie",
+   "fr": "arrêt maladie",
+   "kind": "NOUN",
+   "gender": "N",
+   "plPerfective": null,
+   "examplePl": "Jestem na zwolnieniu lekarskim do środy.",
+   "exampleFr": "Je suis en arrêt maladie jusqu'à mercredi.",
+   "note": null,
+   "decks": [
+    "travail",
+    "sante"
+   ]
+  },
+  {
+   "key": "rozmowa kwalifikacyjna",
+   "pl": "rozmowa kwalifikacyjna",
+   "fr": "entretien d'embauche",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Jutro mam rozmowę kwalifikacyjną w banku.",
+   "exampleFr": "Demain, j'ai un entretien d'embauche dans une banque.",
+   "note": null,
+   "decks": [
+    "travail"
+   ]
+  },
+  {
+   "key": "życiorys",
+   "pl": "życiorys",
+   "fr": "CV, curriculum vitae",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Wyślij mi swój życiorys mailem.",
+   "exampleFr": "Envoie-moi ton CV par e-mail.",
+   "note": "On dit aussi « CV » (prononcé « cefał »).",
+   "decks": [
+    "travail"
+   ]
+  },
+  {
+   "key": "doświadczenie",
+   "pl": "doświadczenie",
+   "fr": "expérience",
+   "kind": "NOUN",
+   "gender": "N",
+   "plPerfective": null,
+   "examplePl": "Mam pięć lat doświadczenia w branży IT.",
+   "exampleFr": "J'ai cinq ans d'expérience dans le secteur informatique.",
+   "note": null,
+   "decks": [
+    "travail"
+   ]
+  },
+  {
+   "key": "umiejętność",
+   "pl": "umiejętność",
+   "fr": "compétence, savoir-faire",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Ta praca wymaga umiejętności pracy w zespole.",
+   "exampleFr": "Ce poste exige de savoir travailler en équipe.",
+   "note": null,
+   "decks": [
+    "travail"
+   ]
+  },
+  {
+   "key": "stanowisko",
+   "pl": "stanowisko",
+   "fr": "poste (fonction)",
+   "kind": "NOUN",
+   "gender": "N",
+   "plPerfective": null,
+   "examplePl": "Szukamy kandydata na stanowisko analityka.",
+   "exampleFr": "Nous cherchons un candidat pour le poste d'analyste.",
+   "note": null,
+   "decks": [
+    "travail"
+   ]
+  },
+  {
+   "key": "pracodawca",
+   "pl": "pracodawca",
+   "fr": "employeur",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Pracodawca musi opłacać składki za pracowników.",
+   "exampleFr": "L'employeur doit payer les cotisations de ses salariés.",
+   "note": "Masculin malgré la terminaison -a.",
+   "decks": [
+    "travail"
+   ]
+  },
+  {
+   "key": "pracownik",
+   "pl": "pracownik",
+   "fr": "salarié, employé",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Firma zatrudnia dwustu pracowników.",
+   "exampleFr": "L'entreprise emploie deux cents salariés.",
+   "note": null,
+   "decks": [
+    "travail"
+   ]
+  },
+  {
+   "key": "księgowość",
+   "pl": "księgowość",
+   "fr": "comptabilité",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Wszystkie faktury trzeba wysłać do księgowości.",
+   "exampleFr": "Il faut envoyer toutes les factures à la comptabilité.",
+   "note": null,
+   "decks": [
+    "travail"
+   ]
+  },
+  {
+   "key": "faktura",
+   "pl": "faktura",
+   "fr": "facture",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Proszę wystawić fakturę na firmę.",
+   "exampleFr": "Merci d'établir la facture au nom de l'entreprise.",
+   "note": null,
+   "decks": [
+    "travail"
+   ]
+  },
+  {
+   "key": "zespół",
+   "pl": "zespół",
+   "fr": "équipe",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Nasz zespół pracuje głównie zdalnie.",
+   "exampleFr": "Notre équipe travaille surtout à distance.",
+   "note": "Aussi : groupe de musique.",
+   "decks": [
+    "travail"
+   ]
+  },
+  {
+   "key": "kierownik",
+   "pl": "kierownik",
+   "fr": "chef (d'équipe, de service)",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Kierownik zespołu jest dziś na urlopie.",
+   "exampleFr": "Le chef d'équipe est en congé aujourd'hui.",
+   "note": "Féminin : kierowniczka.",
+   "decks": [
+    "travail"
+   ]
+  },
+  {
+   "key": "dział",
+   "pl": "dział",
+   "fr": "service, département",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Pracuję w dziale sprzedaży.",
+   "exampleFr": "Je travaille au service commercial.",
+   "note": null,
+   "decks": [
+    "travail"
+   ]
+  },
+  {
+   "key": "zadanie",
+   "pl": "zadanie",
+   "fr": "tâche",
+   "kind": "NOUN",
+   "gender": "N",
+   "plPerfective": null,
+   "examplePl": "Mam dziś mnóstwo zadań do zrobienia.",
+   "exampleFr": "J'ai plein de tâches à faire aujourd'hui.",
+   "note": null,
+   "decks": [
+    "travail"
+   ]
+  },
+  {
+   "key": "nadgodzina",
+   "pl": "nadgodzina",
+   "fr": "heure supplémentaire",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Za każdą nadgodzinę należy się dodatek.",
+   "exampleFr": "Chaque heure supplémentaire donne droit à une majoration.",
+   "note": "Surtout employé au pluriel : nadgodziny.",
+   "decks": [
+    "travail"
+   ]
+  },
+  {
+   "key": "praca zdalna",
+   "pl": "praca zdalna",
+   "fr": "télétravail",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Firma pozwala na pracę zdalną w piątki.",
+   "exampleFr": "L'entreprise autorise le télétravail le vendredi.",
+   "note": null,
+   "decks": [
+    "travail"
+   ]
+  },
+  {
+   "key": "wypowiedzenie",
+   "pl": "wypowiedzenie",
+   "fr": "préavis, résiliation (du contrat de travail)",
+   "kind": "NOUN",
+   "gender": "N",
+   "plPerfective": null,
+   "examplePl": "Mam trzymiesięczny okres wypowiedzenia.",
+   "exampleFr": "J'ai un préavis de trois mois.",
+   "note": "złożyć wypowiedzenie = donner sa démission ; dostać wypowiedzenie = être licencié.",
+   "decks": [
+    "travail"
+   ]
+  },
+  {
+   "key": "awans",
+   "pl": "awans",
+   "fr": "promotion (professionnelle)",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Po dwóch latach dostał awans.",
+   "exampleFr": "Au bout de deux ans, il a obtenu une promotion.",
+   "note": null,
+   "decks": [
+    "travail"
+   ]
+  },
+  {
+   "key": "szkolenie",
+   "pl": "szkolenie",
+   "fr": "formation",
+   "kind": "NOUN",
+   "gender": "N",
+   "plPerfective": null,
+   "examplePl": "W przyszłym tygodniu mamy szkolenie z obsługi nowego systemu.",
+   "exampleFr": "La semaine prochaine, nous avons une formation au nouveau système.",
+   "note": null,
+   "decks": [
+    "travail"
+   ]
+  },
+  {
+   "key": "załącznik",
+   "pl": "załącznik",
+   "fr": "pièce jointe",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Raport przesyłam w załączniku.",
+   "exampleFr": "Je vous envoie le rapport en pièce jointe.",
+   "note": null,
+   "decks": [
+    "travail"
+   ]
+  },
+  {
+   "key": "harmonogram",
+   "pl": "harmonogram",
+   "fr": "planning, calendrier",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Harmonogram projektu jest bardzo napięty.",
+   "exampleFr": "Le planning du projet est très serré.",
+   "note": null,
+   "decks": [
+    "travail"
+   ]
+  },
+  {
+   "key": "siedziba",
+   "pl": "siedziba",
+   "fr": "siège (social)",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Siedziba firmy znajduje się w Krakowie.",
+   "exampleFr": "Le siège de l'entreprise se trouve à Cracovie.",
+   "note": null,
+   "decks": [
+    "travail"
+   ]
+  },
+  {
+   "key": "zysk",
+   "pl": "zysk",
+   "fr": "bénéfice, profit",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "W tym roku firma odnotowała rekordowy zysk.",
+   "exampleFr": "Cette année, l'entreprise a enregistré un bénéfice record.",
+   "note": null,
+   "decks": [
+    "travail"
+   ]
+  },
+  {
+   "key": "odpowiedzialny",
+   "pl": "odpowiedzialny",
+   "fr": "responsable",
+   "kind": "ADJ",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Kto jest odpowiedzialny za ten projekt?",
+   "exampleFr": "Qui est responsable de ce projet ?",
+   "note": "odpowiedzialny za + accusatif.",
+   "decks": [
+    "travail",
+    "emotions"
+   ]
+  },
+  {
+   "key": "zapracowany",
+   "pl": "zapracowany",
+   "fr": "débordé (de travail)",
+   "kind": "ADJ",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Jestem tak zapracowany, że nie mam czasu na obiad.",
+   "exampleFr": "Je suis tellement débordé que je n'ai pas le temps de déjeuner.",
+   "note": null,
+   "decks": [
+    "travail"
+   ]
+  },
+  {
+   "key": "bezrobotny",
+   "pl": "bezrobotny",
+   "fr": "au chômage, sans emploi",
+   "kind": "ADJ",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Od trzech miesięcy jest bezrobotny.",
+   "exampleFr": "Il est au chômage depuis trois mois.",
+   "note": "Aussi substantivé : bezrobotny = un chômeur.",
+   "decks": [
+    "travail"
+   ]
+  },
+  {
+   "key": "pilny",
+   "pl": "pilny",
+   "fr": "urgent",
+   "kind": "ADJ",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Mam pilną sprawę do szefa.",
+   "exampleFr": "J'ai une affaire urgente à voir avec le chef.",
+   "note": "Aussi : appliqué, studieux (pilny uczeń).",
+   "decks": [
+    "travail"
+   ]
+  },
+  {
+   "key": "na pełen etat",
+   "pl": "na pełen etat",
+   "fr": "à temps plein",
+   "kind": "PHRASE",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Od roku pracuję na pełen etat.",
+   "exampleFr": "Je travaille à temps plein depuis un an.",
+   "note": "On dit aussi : na pełny etat.",
+   "decks": [
+    "travail"
+   ]
+  },
+  {
+   "key": "na pół etatu",
+   "pl": "na pół etatu",
+   "fr": "à mi-temps",
+   "kind": "PHRASE",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Studiuję i pracuję na pół etatu.",
+   "exampleFr": "Je fais des études et je travaille à mi-temps.",
+   "note": null,
+   "decks": [
+    "travail"
+   ]
+  },
+  {
+   "key": "z poważaniem",
+   "pl": "Z poważaniem",
+   "fr": "Salutations distinguées",
+   "kind": "PHRASE",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Oficjalny list zawsze kończę słowami „Z poważaniem”.",
+   "exampleFr": "Je termine toujours une lettre officielle par « Salutations distinguées ».",
+   "note": "Formule de fin de lettre ou d'e-mail formel.",
+   "decks": [
+    "travail"
+   ]
+  },
+  {
+   "key": "w nawiązaniu do",
+   "pl": "w nawiązaniu do",
+   "fr": "suite à",
+   "kind": "PHRASE",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "W nawiązaniu do naszej rozmowy przesyłam ofertę.",
+   "exampleFr": "Suite à notre conversation, je vous envoie l'offre.",
+   "note": "Suivi du génitif.",
+   "decks": [
+    "travail"
+   ]
+  },
+  {
+   "key": "być na bieżąco",
+   "pl": "być na bieżąco",
+   "fr": "se tenir au courant",
+   "kind": "PHRASE",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Staram się być na bieżąco z nowościami w branży.",
+   "exampleFr": "J'essaie de me tenir au courant des nouveautés du secteur.",
+   "note": null,
+   "decks": [
+    "travail"
+   ]
+  },
+  {
+   "key": "mieć dużo na głowie",
+   "pl": "mieć dużo na głowie",
+   "fr": "avoir beaucoup de choses à gérer",
+   "kind": "PHRASE",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "W tym tygodniu mam naprawdę dużo na głowie.",
+   "exampleFr": "Cette semaine, j'ai vraiment beaucoup de choses à gérer.",
+   "note": null,
+   "decks": [
+    "travail"
+   ]
+  },
+  {
+   "key": "daj mi znać",
+   "pl": "Daj mi znać",
+   "fr": "Fais-moi signe, tiens-moi au courant",
+   "kind": "PHRASE",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Daj mi znać, kiedy skończysz raport.",
+   "exampleFr": "Fais-moi signe quand tu auras fini le rapport.",
+   "note": "Forme polie : Proszę dać mi znać.",
+   "decks": [
+    "travail"
+   ]
+  },
+  {
+   "key": "zatrudniać",
+   "pl": "zatrudniać",
+   "fr": "embaucher, employer",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "zatrudnić",
+   "examplePl": "Firma zatrudniła trzech nowych programistów.",
+   "exampleFr": "L'entreprise a embauché trois nouveaux développeurs.",
+   "note": null,
+   "decks": [
+    "travail"
+   ]
+  },
+  {
+   "key": "zwalniać",
+   "pl": "zwalniać",
+   "fr": "licencier",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "zwolnić",
+   "examplePl": "Szef zwolnił go za ciągłe spóźnienia.",
+   "exampleFr": "Le patron l'a licencié pour ses retards répétés.",
+   "note": "Aussi : ralentir. zwolnić się (z pracy) = quitter son emploi.",
+   "decks": [
+    "travail"
+   ]
+  },
+  {
+   "key": "przekładać",
+   "pl": "przekładać",
+   "fr": "reporter (un rendez-vous)",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "przełożyć",
+   "examplePl": "Musimy przełożyć zebranie na czwartek.",
+   "exampleFr": "Nous devons reporter la réunion à jeudi.",
+   "note": "Aussi : traduire.",
+   "decks": [
+    "travail",
+    "connecteurs"
+   ]
+  },
+  {
+   "key": "negocjować",
+   "pl": "negocjować",
+   "fr": "négocier",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "wynegocjować",
+   "examplePl": "Udało mi się wynegocjować lepsze warunki umowy.",
+   "exampleFr": "J'ai réussi à négocier de meilleures conditions de contrat.",
+   "note": null,
+   "decks": [
+    "travail"
+   ]
+  },
+  {
+   "key": "składać",
+   "pl": "składać",
+   "fr": "déposer (une demande), soumettre",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "złożyć",
+   "examplePl": "Wniosek trzeba złożyć osobiście.",
+   "exampleFr": "La demande doit être déposée en personne.",
+   "note": "aussi : plier, assembler",
+   "decks": [
+    "travail",
+    "ville"
+   ]
+  },
+  {
+   "key": "awansować",
+   "pl": "awansować",
+   "fr": "être promu",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Moja koleżanka awansowała na kierowniczkę działu.",
+   "exampleFr": "Ma collègue a été promue cheffe de service.",
+   "note": "Verbe biaspectuel : la même forme sert d'imperfectif et de perfectif.",
+   "decks": [
+    "travail"
+   ]
+  },
+  {
+   "key": "załatwiać",
+   "pl": "załatwiać",
+   "fr": "régler (une affaire), s'occuper de",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "załatwić",
+   "examplePl": "Załatwię to jutro rano.",
+   "exampleFr": "Je m'en occupe demain matin.",
+   "note": null,
+   "decks": [
+    "travail",
+    "ville"
+   ]
+  },
+  {
+   "key": "przedpokój",
+   "pl": "przedpokój",
+   "fr": "l'entrée (vestibule)",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Zostaw buty w przedpokoju.",
+   "exampleFr": "Laisse tes chaussures dans l'entrée.",
+   "note": null,
+   "decks": [
+    "maison"
+   ]
+  },
+  {
+   "key": "piwnica",
+   "pl": "piwnica",
+   "fr": "la cave",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "W piwnicy trzymamy rowery.",
+   "exampleFr": "Nous gardons les vélos à la cave.",
+   "note": null,
+   "decks": [
+    "maison"
+   ]
+  },
+  {
+   "key": "strych",
+   "pl": "strych",
+   "fr": "le grenier",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Na strychu jest pełno starych mebli.",
+   "exampleFr": "Le grenier est plein de vieux meubles.",
+   "note": null,
+   "decks": [
+    "maison"
+   ]
+  },
+  {
+   "key": "parapet",
+   "pl": "parapet",
+   "fr": "le rebord de fenêtre",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Kot śpi na parapecie.",
+   "exampleFr": "Le chat dort sur le rebord de la fenêtre.",
+   "note": null,
+   "decks": [
+    "maison"
+   ]
+  },
+  {
+   "key": "czajnik",
+   "pl": "czajnik",
+   "fr": "la bouilloire",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Włącz czajnik, zrobię herbatę.",
+   "exampleFr": "Allume la bouilloire, je vais faire du thé.",
+   "note": null,
+   "decks": [
+    "maison"
+   ]
+  },
+  {
+   "key": "zmywarka",
+   "pl": "zmywarka",
+   "fr": "le lave-vaisselle",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Zmywarka znowu się zepsuła.",
+   "exampleFr": "Le lave-vaisselle est encore tombé en panne.",
+   "note": null,
+   "decks": [
+    "maison"
+   ]
+  },
+  {
+   "key": "pralka",
+   "pl": "pralka",
+   "fr": "la machine à laver",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Pralka bardzo hałasuje podczas wirowania.",
+   "exampleFr": "La machine à laver fait beaucoup de bruit pendant l'essorage.",
+   "note": null,
+   "decks": [
+    "maison"
+   ]
+  },
+  {
+   "key": "zamrażarka",
+   "pl": "zamrażarka",
+   "fr": "le congélateur",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Lody są w zamrażarce.",
+   "exampleFr": "Les glaces sont au congélateur.",
+   "note": null,
+   "decks": [
+    "maison"
+   ]
+  },
+  {
+   "key": "odkurzacz",
+   "pl": "odkurzacz",
+   "fr": "l'aspirateur",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Odkurzacz stoi w szafie w przedpokoju.",
+   "exampleFr": "L'aspirateur est dans le placard de l'entrée.",
+   "note": null,
+   "decks": [
+    "maison"
+   ]
+  },
+  {
+   "key": "żelazko",
+   "pl": "żelazko",
+   "fr": "le fer à repasser",
+   "kind": "NOUN",
+   "gender": "N",
+   "plPerfective": null,
+   "examplePl": "Uważaj, żelazko jest jeszcze gorące.",
+   "exampleFr": "Attention, le fer à repasser est encore chaud.",
+   "note": null,
+   "decks": [
+    "maison"
+   ]
+  },
+  {
+   "key": "deska do prasowania",
+   "pl": "deska do prasowania",
+   "fr": "la planche à repasser",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Deska do prasowania stoi za drzwiami.",
+   "exampleFr": "La planche à repasser est derrière la porte.",
+   "note": null,
+   "decks": [
+    "maison"
+   ]
+  },
+  {
+   "key": "kran",
+   "pl": "kran",
+   "fr": "le robinet",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Kran w łazience cieknie.",
+   "exampleFr": "Le robinet de la salle de bain fuit.",
+   "note": null,
+   "decks": [
+    "maison"
+   ]
+  },
+  {
+   "key": "zlew",
+   "pl": "zlew",
+   "fr": "l'évier",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "W zlewie jest pełno brudnych naczyń.",
+   "exampleFr": "L'évier est plein de vaisselle sale.",
+   "note": null,
+   "decks": [
+    "maison"
+   ]
+  },
+  {
+   "key": "wanna",
+   "pl": "wanna",
+   "fr": "la baignoire",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Wolę prysznic niż wannę.",
+   "exampleFr": "Je préfère la douche à la baignoire.",
+   "note": null,
+   "decks": [
+    "maison"
+   ]
+  },
+  {
+   "key": "prysznic",
+   "pl": "prysznic",
+   "fr": "la douche",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Prysznic jest zajęty, poczekaj chwilę.",
+   "exampleFr": "La douche est occupée, attends un peu.",
+   "note": "brać prysznic = prendre une douche",
+   "decks": [
+    "maison"
+   ]
+  },
+  {
+   "key": "ręcznik",
+   "pl": "ręcznik",
+   "fr": "la serviette (de bain)",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Czysty ręcznik leży na pralce.",
+   "exampleFr": "Une serviette propre est posée sur la machine à laver.",
+   "note": null,
+   "decks": [
+    "maison"
+   ]
+  },
+  {
+   "key": "pościel",
+   "pl": "pościel",
+   "fr": "le linge de lit",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Zmieniam pościel co tydzień.",
+   "exampleFr": "Je change les draps chaque semaine.",
+   "note": "féminin malgré la consonne finale",
+   "decks": [
+    "maison"
+   ]
+  },
+  {
+   "key": "poduszka",
+   "pl": "poduszka",
+   "fr": "l'oreiller",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Ta poduszka jest za twarda.",
+   "exampleFr": "Cet oreiller est trop dur.",
+   "note": "aussi « le coussin »",
+   "decks": [
+    "maison"
+   ]
+  },
+  {
+   "key": "kołdra",
+   "pl": "kołdra",
+   "fr": "la couette",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Zimą śpię pod grubą kołdrą.",
+   "exampleFr": "En hiver, je dors sous une couette épaisse.",
+   "note": null,
+   "decks": [
+    "maison"
+   ]
+  },
+  {
+   "key": "szuflada",
+   "pl": "szuflada",
+   "fr": "le tiroir",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Klucze są w górnej szufladzie.",
+   "exampleFr": "Les clés sont dans le tiroir du haut.",
+   "note": null,
+   "decks": [
+    "maison"
+   ]
+  },
+  {
+   "key": "półka",
+   "pl": "półka",
+   "fr": "l'étagère",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Postaw książki na półce.",
+   "exampleFr": "Pose les livres sur l'étagère.",
+   "note": null,
+   "decks": [
+    "maison"
+   ]
+  },
+  {
+   "key": "gniazdko",
+   "pl": "gniazdko",
+   "fr": "la prise (électrique)",
+   "kind": "NOUN",
+   "gender": "N",
+   "plPerfective": null,
+   "examplePl": "Przy łóżku nie ma wolnego gniazdka.",
+   "exampleFr": "Il n'y a pas de prise libre près du lit.",
+   "note": null,
+   "decks": [
+    "maison"
+   ]
+  },
+  {
+   "key": "żarówka",
+   "pl": "żarówka",
+   "fr": "l'ampoule",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Żarówka w kuchni się przepaliła.",
+   "exampleFr": "L'ampoule de la cuisine a grillé.",
+   "note": null,
+   "decks": [
+    "maison"
+   ]
+  },
+  {
+   "key": "czynsz",
+   "pl": "czynsz",
+   "fr": "le loyer",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Czynsz płacimy do dziesiątego każdego miesiąca.",
+   "exampleFr": "Nous payons le loyer au plus tard le dix de chaque mois.",
+   "note": null,
+   "decks": [
+    "maison"
+   ]
+  },
+  {
+   "key": "rachunek",
+   "pl": "rachunek",
+   "fr": "la facture (électricité, gaz, téléphone)",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Rachunek za prąd był w tym miesiącu wyższy.",
+   "exampleFr": "La facture d'électricité était plus élevée ce mois-ci.",
+   "note": "aussi « l'addition » au restaurant",
+   "decks": [
+    "maison"
+   ]
+  },
+  {
+   "key": "właściciel",
+   "pl": "właściciel",
+   "fr": "le propriétaire",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Właściciel obiecał naprawić ogrzewanie.",
+   "exampleFr": "Le propriétaire a promis de réparer le chauffage.",
+   "note": null,
+   "decks": [
+    "maison"
+   ]
+  },
+  {
+   "key": "ogrzewanie",
+   "pl": "ogrzewanie",
+   "fr": "le chauffage",
+   "kind": "NOUN",
+   "gender": "N",
+   "plPerfective": null,
+   "examplePl": "Ogrzewanie włącza się automatycznie w październiku.",
+   "exampleFr": "Le chauffage se met en marche automatiquement en octobre.",
+   "note": null,
+   "decks": [
+    "maison"
+   ]
+  },
+  {
+   "key": "kosz na śmieci",
+   "pl": "kosz na śmieci",
+   "fr": "la poubelle",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Kosz na śmieci jest pod zlewem.",
+   "exampleFr": "La poubelle est sous l'évier.",
+   "note": null,
+   "decks": [
+    "maison"
+   ]
+  },
+  {
+   "key": "sprzątanie",
+   "pl": "sprzątanie",
+   "fr": "le ménage",
+   "kind": "NOUN",
+   "gender": "N",
+   "plPerfective": null,
+   "examplePl": "W sobotę robimy generalne sprzątanie.",
+   "exampleFr": "Samedi, nous faisons le grand ménage.",
+   "note": null,
+   "decks": [
+    "maison"
+   ]
+  },
+  {
+   "key": "ścierka",
+   "pl": "ścierka",
+   "fr": "le torchon",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Wytrzyj stół wilgotną ścierką.",
+   "exampleFr": "Essuie la table avec un torchon humide.",
+   "note": null,
+   "decks": [
+    "maison"
+   ]
+  },
+  {
+   "key": "miotła",
+   "pl": "miotła",
+   "fr": "le balai",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Miotła stoi na balkonie.",
+   "exampleFr": "Le balai est sur le balcon.",
+   "note": null,
+   "decks": [
+    "maison"
+   ]
+  },
+  {
+   "key": "wieszak",
+   "pl": "wieszak",
+   "fr": "le portemanteau",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Powieś płaszcz na wieszaku.",
+   "exampleFr": "Accroche ton manteau au portemanteau.",
+   "note": "aussi « le cintre »",
+   "decks": [
+    "maison"
+   ]
+  },
+  {
+   "key": "klatka schodowa",
+   "pl": "klatka schodowa",
+   "fr": "la cage d'escalier",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Na klatce schodowej zawsze pachnie obiadem.",
+   "exampleFr": "Dans la cage d'escalier, ça sent toujours la cuisine.",
+   "note": null,
+   "decks": [
+    "maison"
+   ]
+  },
+  {
+   "key": "winda",
+   "pl": "winda",
+   "fr": "l'ascenseur",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Winda znowu nie działa.",
+   "exampleFr": "L'ascenseur est encore en panne.",
+   "note": null,
+   "decks": [
+    "maison"
+   ]
+  },
+  {
+   "key": "przytulny",
+   "pl": "przytulny",
+   "fr": "douillet, chaleureux",
+   "kind": "ADJ",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Macie bardzo przytulne mieszkanie.",
+   "exampleFr": "Votre appartement est très chaleureux.",
+   "note": null,
+   "decks": [
+    "maison"
+   ]
+  },
+  {
+   "key": "umeblowany",
+   "pl": "umeblowany",
+   "fr": "meublé",
+   "kind": "ADJ",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Szukam umeblowanego mieszkania w centrum.",
+   "exampleFr": "Je cherche un appartement meublé dans le centre.",
+   "note": null,
+   "decks": [
+    "maison"
+   ]
+  },
+  {
+   "key": "zepsuty",
+   "pl": "zepsuty",
+   "fr": "cassé, en panne",
+   "kind": "ADJ",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Zepsuty kran trzeba wymienić.",
+   "exampleFr": "Il faut remplacer le robinet cassé.",
+   "note": null,
+   "decks": [
+    "maison"
+   ]
+  },
+  {
+   "key": "sprzątać",
+   "pl": "sprzątać",
+   "fr": "ranger, faire le ménage",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "posprzątać",
+   "examplePl": "Muszę posprzątać pokój przed przyjazdem gości.",
+   "exampleFr": "Je dois ranger la chambre avant l'arrivée des invités.",
+   "note": null,
+   "decks": [
+    "maison"
+   ]
+  },
+  {
+   "key": "prać",
+   "pl": "prać",
+   "fr": "laver (le linge)",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "wyprać",
+   "examplePl": "Wyprałam już wszystkie ręczniki.",
+   "exampleFr": "J'ai déjà lavé toutes les serviettes.",
+   "note": "seulement pour le linge ; pour la vaisselle : zmywać",
+   "decks": [
+    "maison"
+   ]
+  },
+  {
+   "key": "prasować",
+   "pl": "prasować",
+   "fr": "repasser",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "wyprasować",
+   "examplePl": "Wyprasuj koszulę przed rozmową o pracę.",
+   "exampleFr": "Repasse ta chemise avant ton entretien d'embauche.",
+   "note": null,
+   "decks": [
+    "maison"
+   ]
+  },
+  {
+   "key": "zmywać",
+   "pl": "zmywać",
+   "fr": "faire la vaisselle",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "pozmywać",
+   "examplePl": "Dziś ty zmywasz naczynia.",
+   "exampleFr": "Aujourd'hui, c'est toi qui fais la vaisselle.",
+   "note": "zmywać naczynia ; zmyć = enlever en lavant (zmyć makijaż)",
+   "decks": [
+    "maison"
+   ]
+  },
+  {
+   "key": "wyrzucać",
+   "pl": "wyrzucać",
+   "fr": "jeter",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "wyrzucić",
+   "examplePl": "Wyrzuć śmieci, kiedy będziesz wychodził.",
+   "exampleFr": "Sors la poubelle en partant.",
+   "note": "wyrzucać śmieci = sortir les poubelles",
+   "decks": [
+    "maison"
+   ]
+  },
+  {
+   "key": "odkurzać",
+   "pl": "odkurzać",
+   "fr": "passer l'aspirateur",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "odkurzyć",
+   "examplePl": "Odkurzyłem cały salon.",
+   "exampleFr": "J'ai passé l'aspirateur dans tout le salon.",
+   "note": null,
+   "decks": [
+    "maison"
+   ]
+  },
+  {
+   "key": "czuj się jak u siebie w domu",
+   "pl": "Czuj się jak u siebie w domu.",
+   "fr": "Fais comme chez toi.",
+   "kind": "PHRASE",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Wejdź, rozgość się i czuj się jak u siebie w domu.",
+   "exampleFr": "Entre, installe-toi et fais comme chez toi.",
+   "note": null,
+   "decks": [
+    "maison"
+   ]
+  },
+  {
+   "key": "mieszkanie do wynajęcia",
+   "pl": "mieszkanie do wynajęcia",
+   "fr": "appartement à louer",
+   "kind": "PHRASE",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Na drzwiach wisiało ogłoszenie: mieszkanie do wynajęcia.",
+   "exampleFr": "Une annonce était accrochée à la porte : appartement à louer.",
+   "note": null,
+   "decks": [
+    "maison"
+   ]
+  },
+  {
+   "key": "gotować",
+   "pl": "gotować",
+   "fr": "cuisiner, faire cuire",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "ugotować",
+   "examplePl": "Wieczorem ugotuję zupę pomidorową.",
+   "exampleFr": "Ce soir, je vais faire une soupe à la tomate.",
+   "note": "aussi : faire bouillir",
+   "decks": [
+    "cuisine"
+   ]
+  },
+  {
+   "key": "smażyć",
+   "pl": "smażyć",
+   "fr": "faire frire",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "usmażyć",
+   "examplePl": "Usmażyłam jajka na maśle.",
+   "exampleFr": "J'ai fait frire des œufs au beurre.",
+   "note": null,
+   "decks": [
+    "cuisine"
+   ]
+  },
+  {
+   "key": "piec",
+   "pl": "piec",
+   "fr": "faire cuire au four",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "upiec",
+   "examplePl": "Babcia upiekła sernik na niedzielę.",
+   "exampleFr": "Grand-mère a préparé un gâteau au fromage pour dimanche.",
+   "note": "aussi : rôtir (viande)",
+   "decks": [
+    "cuisine"
+   ]
+  },
+  {
+   "key": "kroić",
+   "pl": "kroić",
+   "fr": "couper, découper",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "pokroić",
+   "examplePl": "Pokrój cebulę w kostkę.",
+   "exampleFr": "Coupe l'oignon en dés.",
+   "note": null,
+   "decks": [
+    "cuisine"
+   ]
+  },
+  {
+   "key": "mieszać",
+   "pl": "mieszać",
+   "fr": "mélanger",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "wymieszać",
+   "examplePl": "Wymieszaj mąkę z mlekiem.",
+   "exampleFr": "Mélange la farine avec le lait.",
+   "note": null,
+   "decks": [
+    "cuisine"
+   ]
+  },
+  {
+   "key": "obierać",
+   "pl": "obierać",
+   "fr": "éplucher",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "obrać",
+   "examplePl": "Obierz ziemniaki, a ja nastawię wodę.",
+   "exampleFr": "Épluche les pommes de terre, et moi je mets l'eau à chauffer.",
+   "note": null,
+   "decks": [
+    "cuisine"
+   ]
+  },
+  {
+   "key": "doprawiać",
+   "pl": "doprawiać",
+   "fr": "assaisonner",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "doprawić",
+   "examplePl": "Dopraw sos solą i pieprzem.",
+   "exampleFr": "Assaisonne la sauce avec du sel et du poivre.",
+   "note": "+ instrumental : doprawić czymś",
+   "decks": [
+    "cuisine"
+   ]
+  },
+  {
+   "key": "przepis",
+   "pl": "przepis",
+   "fr": "recette",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Masz dobry przepis na pierogi?",
+   "exampleFr": "Tu as une bonne recette de pierogi ?",
+   "note": "przepis na coś ; aussi : règlement",
+   "decks": [
+    "cuisine"
+   ]
+  },
+  {
+   "key": "składnik",
+   "pl": "składnik",
+   "fr": "ingrédient",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Najważniejszy składnik to świeże masło.",
+   "exampleFr": "L'ingrédient le plus important, c'est le beurre frais.",
+   "note": null,
+   "decks": [
+    "cuisine"
+   ]
+  },
+  {
+   "key": "przyprawa",
+   "pl": "przyprawa",
+   "fr": "épice, condiment",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Kminek to popularna przyprawa w Polsce.",
+   "exampleFr": "Le carvi est une épice courante en Pologne.",
+   "note": null,
+   "decks": [
+    "cuisine"
+   ]
+  },
+  {
+   "key": "patelnia",
+   "pl": "patelnia",
+   "fr": "poêle",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Rozgrzej olej na patelni.",
+   "exampleFr": "Fais chauffer l'huile dans la poêle.",
+   "note": null,
+   "decks": [
+    "cuisine"
+   ]
+  },
+  {
+   "key": "garnek",
+   "pl": "garnek",
+   "fr": "casserole, marmite",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Woda w garnku już się gotuje.",
+   "exampleFr": "L'eau bout déjà dans la casserole.",
+   "note": "génitif : garnka",
+   "decks": [
+    "cuisine"
+   ]
+  },
+  {
+   "key": "piekarnik",
+   "pl": "piekarnik",
+   "fr": "four",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Nagrzej piekarnik do dwustu stopni.",
+   "exampleFr": "Préchauffe le four à deux cents degrés.",
+   "note": null,
+   "decks": [
+    "cuisine"
+   ]
+  },
+  {
+   "key": "danie",
+   "pl": "danie",
+   "fr": "plat",
+   "kind": "NOUN",
+   "gender": "N",
+   "plPerfective": null,
+   "examplePl": "Bigos to tradycyjne polskie danie.",
+   "exampleFr": "Le bigos est un plat polonais traditionnel.",
+   "note": "danie główne : plat principal",
+   "decks": [
+    "cuisine"
+   ]
+  },
+  {
+   "key": "przystawka",
+   "pl": "przystawka",
+   "fr": "entrée (plat)",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Na przystawkę zamówiłem śledzia.",
+   "exampleFr": "En entrée, j'ai commandé du hareng.",
+   "note": null,
+   "decks": [
+    "cuisine"
+   ]
+  },
+  {
+   "key": "obiad",
+   "pl": "obiad",
+   "fr": "déjeuner (repas principal)",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "W niedzielę jemy obiad u rodziców.",
+   "exampleFr": "Le dimanche, nous déjeunons chez mes parents.",
+   "note": "repas chaud principal, souvent vers 14-15 h",
+   "decks": [
+    "cuisine"
+   ]
+  },
+  {
+   "key": "napiwek",
+   "pl": "napiwek",
+   "fr": "pourboire",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "W Polsce zwykle zostawia się dziesięć procent napiwku.",
+   "exampleFr": "En Pologne, on laisse généralement dix pour cent de pourboire.",
+   "note": "génitif : napiwku",
+   "decks": [
+    "cuisine"
+   ]
+  },
+  {
+   "key": "kelner",
+   "pl": "kelner",
+   "fr": "serveur",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Kelner polecił nam zupę dnia.",
+   "exampleFr": "Le serveur nous a recommandé la soupe du jour.",
+   "note": "féminin : kelnerka",
+   "decks": [
+    "cuisine"
+   ]
+  },
+  {
+   "key": "kolacja",
+   "pl": "kolacja",
+   "fr": "dîner (repas du soir)",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Zapraszam was na kolację w sobotę.",
+   "exampleFr": "Je vous invite à dîner samedi.",
+   "note": null,
+   "decks": [
+    "cuisine"
+   ]
+  },
+  {
+   "key": "przekąska",
+   "pl": "przekąska",
+   "fr": "en-cas, amuse-gueule",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Weź jakąś przekąskę na drogę.",
+   "exampleFr": "Prends un en-cas pour la route.",
+   "note": null,
+   "decks": [
+    "cuisine"
+   ]
+  },
+  {
+   "key": "mąka",
+   "pl": "mąka",
+   "fr": "farine",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Do ciasta potrzebujemy pół kilo mąki.",
+   "exampleFr": "Pour la pâte, il nous faut un demi-kilo de farine.",
+   "note": null,
+   "decks": [
+    "cuisine"
+   ]
+  },
+  {
+   "key": "twaróg",
+   "pl": "twaróg",
+   "fr": "fromage blanc",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Na śniadanie jem twaróg ze szczypiorkiem.",
+   "exampleFr": "Au petit-déjeuner, je mange du fromage blanc à la ciboulette.",
+   "note": "génitif : twarogu",
+   "decks": [
+    "cuisine"
+   ]
+  },
+  {
+   "key": "śmietana",
+   "pl": "śmietana",
+   "fr": "crème fraîche",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Dodaj do zupy łyżkę śmietany.",
+   "exampleFr": "Ajoute une cuillerée de crème fraîche à la soupe.",
+   "note": null,
+   "decks": [
+    "cuisine"
+   ]
+  },
+  {
+   "key": "czosnek",
+   "pl": "czosnek",
+   "fr": "ail",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Ten sos ma za dużo czosnku.",
+   "exampleFr": "Cette sauce contient trop d'ail.",
+   "note": "génitif : czosnku",
+   "decks": [
+    "cuisine"
+   ]
+  },
+  {
+   "key": "grzyb",
+   "pl": "grzyb",
+   "fr": "champignon",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Jesienią zbieramy grzyby w lesie.",
+   "exampleFr": "En automne, nous cueillons des champignons en forêt.",
+   "note": null,
+   "decks": [
+    "cuisine"
+   ]
+  },
+  {
+   "key": "wołowina",
+   "pl": "wołowina",
+   "fr": "bœuf (viande)",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Wolę wołowinę od wieprzowiny.",
+   "exampleFr": "Je préfère le bœuf au porc.",
+   "note": "wieprzowina : porc ; cielęcina : veau",
+   "decks": [
+    "cuisine"
+   ]
+  },
+  {
+   "key": "drób",
+   "pl": "drób",
+   "fr": "volaille",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Lekarz zalecił mi jeść więcej drobiu.",
+   "exampleFr": "Le médecin m'a conseillé de manger plus de volaille.",
+   "note": "génitif : drobiu",
+   "decks": [
+    "cuisine"
+   ]
+  },
+  {
+   "key": "pieróg",
+   "pl": "pieróg",
+   "fr": "chausson farci (pieróg)",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Ten pieróg jest z kapustą i grzybami.",
+   "exampleFr": "Ce pieróg est farci au chou et aux champignons.",
+   "note": "surtout au pluriel : pierogi",
+   "decks": [
+    "cuisine"
+   ]
+  },
+  {
+   "key": "surówka",
+   "pl": "surówka",
+   "fr": "salade de crudités",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Do kotleta podano surówkę z marchewki.",
+   "exampleFr": "La côtelette était servie avec des carottes râpées.",
+   "note": null,
+   "decks": [
+    "cuisine"
+   ]
+  },
+  {
+   "key": "kasza",
+   "pl": "kasza",
+   "fr": "céréales en grains (kacha)",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Kasza gryczana świetnie pasuje do gulaszu.",
+   "exampleFr": "Le sarrasin en grains va très bien avec le goulasch.",
+   "note": "kasza gryczana : sarrasin ; kasza jaglana : millet",
+   "decks": [
+    "cuisine"
+   ]
+  },
+  {
+   "key": "smak",
+   "pl": "smak",
+   "fr": "goût, saveur",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Ta zupa ma wyjątkowy smak.",
+   "exampleFr": "Cette soupe a un goût exceptionnel.",
+   "note": null,
+   "decks": [
+    "cuisine"
+   ]
+  },
+  {
+   "key": "smaczny",
+   "pl": "smaczny",
+   "fr": "savoureux, bon",
+   "kind": "ADJ",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "To była bardzo smaczna kolacja.",
+   "exampleFr": "C'était un très bon dîner.",
+   "note": null,
+   "decks": [
+    "cuisine"
+   ]
+  },
+  {
+   "key": "ostry",
+   "pl": "ostry",
+   "fr": "épicé, piquant",
+   "kind": "ADJ",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Uważaj, ta papryczka jest bardzo ostra.",
+   "exampleFr": "Attention, ce piment est très fort.",
+   "note": "aussi : tranchant (couteau)",
+   "decks": [
+    "cuisine"
+   ]
+  },
+  {
+   "key": "słony",
+   "pl": "słony",
+   "fr": "salé",
+   "kind": "ADJ",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Zupa wyszła trochę za słona.",
+   "exampleFr": "La soupe est un peu trop salée.",
+   "note": null,
+   "decks": [
+    "cuisine"
+   ]
+  },
+  {
+   "key": "gorzki",
+   "pl": "gorzki",
+   "fr": "amer",
+   "kind": "ADJ",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Gorzka czekolada jest zdrowsza od mlecznej.",
+   "exampleFr": "Le chocolat noir est plus sain que le chocolat au lait.",
+   "note": "gorzka czekolada : chocolat noir",
+   "decks": [
+    "cuisine"
+   ]
+  },
+  {
+   "key": "kwaśny",
+   "pl": "kwaśny",
+   "fr": "acide, aigre",
+   "kind": "ADJ",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Te jabłka są za kwaśne na szarlotkę.",
+   "exampleFr": "Ces pommes sont trop acides pour la tarte aux pommes.",
+   "note": null,
+   "decks": [
+    "cuisine"
+   ]
+  },
+  {
+   "key": "surowy",
+   "pl": "surowy",
+   "fr": "cru",
+   "kind": "ADJ",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Nie jedz surowego mięsa.",
+   "exampleFr": "Ne mange pas de viande crue.",
+   "note": "aussi : sévère (personne)",
+   "decks": [
+    "cuisine"
+   ]
+  },
+  {
+   "key": "tłusty",
+   "pl": "tłusty",
+   "fr": "gras",
+   "kind": "ADJ",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Wieczorem unikam tłustych potraw.",
+   "exampleFr": "Le soir, j'évite les plats gras.",
+   "note": null,
+   "decks": [
+    "cuisine"
+   ]
+  },
+  {
+   "key": "świeży",
+   "pl": "świeży",
+   "fr": "frais",
+   "kind": "ADJ",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Codziennie rano kupuję świeże pieczywo.",
+   "exampleFr": "Tous les matins, j'achète du pain frais.",
+   "note": null,
+   "decks": [
+    "cuisine"
+   ]
+  },
+  {
+   "key": "smacznego",
+   "pl": "Smacznego!",
+   "fr": "Bon appétit !",
+   "kind": "PHRASE",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Obiad na stole, smacznego!",
+   "exampleFr": "Le déjeuner est servi, bon appétit !",
+   "note": null,
+   "decks": [
+    "cuisine"
+   ]
+  },
+  {
+   "key": "nakrywać",
+   "pl": "nakrywać",
+   "fr": "mettre la table",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "nakryć",
+   "examplePl": "Nakryj do stołu, goście zaraz przyjdą.",
+   "exampleFr": "Mets la table, les invités vont arriver.",
+   "note": "nakrywać do stołu",
+   "decks": [
+    "cuisine"
+   ]
+  },
+  {
+   "key": "na wynos",
+   "pl": "na wynos",
+   "fr": "à emporter",
+   "kind": "PHRASE",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Poproszę dużą kawę na wynos.",
+   "exampleFr": "Un grand café à emporter, s'il vous plaît.",
+   "note": "sur place : na miejscu",
+   "decks": [
+    "cuisine"
+   ]
+  },
+  {
+   "key": "jestem na diecie",
+   "pl": "Jestem na diecie.",
+   "fr": "Je suis au régime.",
+   "kind": "PHRASE",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Dziękuję, nie jem ciasta, jestem na diecie.",
+   "exampleFr": "Merci, je ne prends pas de gâteau, je suis au régime.",
+   "note": null,
+   "decks": [
+    "cuisine"
+   ]
+  },
+  {
+   "key": "czy mogę prosić o menu",
+   "pl": "Czy mogę prosić o menu?",
+   "fr": "Puis-je avoir la carte ?",
+   "kind": "PHRASE",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Dzień dobry, czy mogę prosić o menu?",
+   "exampleFr": "Bonjour, puis-je avoir la carte, s'il vous plaît ?",
+   "note": null,
+   "decks": [
+    "cuisine"
+   ]
+  },
+  {
+   "key": "poproszę rachunek",
+   "pl": "Poproszę rachunek.",
+   "fr": "L'addition, s'il vous plaît.",
+   "kind": "PHRASE",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Było pyszne, dziękujemy. Poproszę rachunek.",
+   "exampleFr": "C'était délicieux, merci. L'addition, s'il vous plaît.",
+   "note": null,
+   "decks": [
+    "cuisine"
+   ]
+  },
+  {
+   "key": "urząd",
+   "pl": "urząd",
+   "fr": "l'administration (bureau public)",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Urząd jest czynny od ósmej do szesnastej.",
+   "exampleFr": "L'administration est ouverte de huit heures à seize heures.",
+   "note": "urząd miasta = la mairie ; urząd skarbowy = le centre des impôts",
+   "decks": [
+    "ville"
+   ]
+  },
+  {
+   "key": "urzędnik",
+   "pl": "urzędnik",
+   "fr": "le fonctionnaire",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Urzędnik poprosił mnie o dowód osobisty.",
+   "exampleFr": "Le fonctionnaire m'a demandé ma carte d'identité.",
+   "note": null,
+   "decks": [
+    "ville"
+   ]
+  },
+  {
+   "key": "dowód osobisty",
+   "pl": "dowód osobisty",
+   "fr": "la carte d'identité",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Zgubiłem dowód osobisty i muszę wyrobić nowy.",
+   "exampleFr": "J'ai perdu ma carte d'identité et je dois en faire refaire une.",
+   "note": "Souvent abrégé en « dowód ».",
+   "decks": [
+    "ville",
+    "voyages"
+   ]
+  },
+  {
+   "key": "wniosek",
+   "pl": "wniosek",
+   "fr": "la demande (dossier officiel)",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Złożyłem wniosek o nowy paszport.",
+   "exampleFr": "J'ai déposé une demande de nouveau passeport.",
+   "note": "wniosek o + accusatif ; aussi : la conclusion",
+   "decks": [
+    "ville"
+   ]
+  },
+  {
+   "key": "formularz",
+   "pl": "formularz",
+   "fr": "le formulaire",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Formularz można pobrać ze strony urzędu.",
+   "exampleFr": "On peut télécharger le formulaire sur le site de l'administration.",
+   "note": null,
+   "decks": [
+    "ville"
+   ]
+  },
+  {
+   "key": "zaświadczenie",
+   "pl": "zaświadczenie",
+   "fr": "l'attestation, le certificat",
+   "kind": "NOUN",
+   "gender": "N",
+   "plPerfective": null,
+   "examplePl": "Potrzebuję zaświadczenia o zarobkach od pracodawcy.",
+   "exampleFr": "J'ai besoin d'une attestation de salaire de mon employeur.",
+   "note": null,
+   "decks": [
+    "ville"
+   ]
+  },
+  {
+   "key": "umowa najmu",
+   "pl": "umowa najmu",
+   "fr": "le bail",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Właściciel przedłużył umowę najmu o rok.",
+   "exampleFr": "Le propriétaire a prolongé le bail d'un an.",
+   "note": null,
+   "decks": [
+    "ville"
+   ]
+  },
+  {
+   "key": "podpis",
+   "pl": "podpis",
+   "fr": "la signature",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Brakuje tu jeszcze Pana podpisu.",
+   "exampleFr": "Il manque encore votre signature ici, monsieur.",
+   "note": null,
+   "decks": [
+    "ville"
+   ]
+  },
+  {
+   "key": "kolejka",
+   "pl": "kolejka",
+   "fr": "la file d'attente",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Na poczcie była długa kolejka.",
+   "exampleFr": "Il y avait une longue file d'attente à la poste.",
+   "note": "aussi : le petit train ; kolejka linowa = le téléphérique",
+   "decks": [
+    "ville"
+   ]
+  },
+  {
+   "key": "okienko",
+   "pl": "okienko",
+   "fr": "le guichet",
+   "kind": "NOUN",
+   "gender": "N",
+   "plPerfective": null,
+   "examplePl": "Proszę podejść do okienka numer pięć.",
+   "exampleFr": "Veuillez vous présenter au guichet numéro cinq.",
+   "note": "diminutif de okno (la fenêtre)",
+   "decks": [
+    "ville"
+   ]
+  },
+  {
+   "key": "sprawa",
+   "pl": "sprawa",
+   "fr": "l'affaire, la démarche",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "W jakiej sprawie Pan dzwoni?",
+   "exampleFr": "C'est à quel sujet, monsieur ?",
+   "note": null,
+   "decks": [
+    "ville"
+   ]
+  },
+  {
+   "key": "opłata",
+   "pl": "opłata",
+   "fr": "les frais, la redevance",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Opłata za paszport wynosi sto czterdzieści złotych.",
+   "exampleFr": "Les frais de passeport s'élèvent à cent quarante zlotys.",
+   "note": null,
+   "decks": [
+    "ville"
+   ]
+  },
+  {
+   "key": "podatek",
+   "pl": "podatek",
+   "fr": "l'impôt, la taxe",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Do końca kwietnia trzeba rozliczyć podatek.",
+   "exampleFr": "Il faut faire sa déclaration d'impôts avant fin avril.",
+   "note": null,
+   "decks": [
+    "ville"
+   ]
+  },
+  {
+   "key": "list polecony",
+   "pl": "list polecony",
+   "fr": "la lettre recommandée",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Dostałem list polecony z urzędu skarbowego.",
+   "exampleFr": "J'ai reçu une lettre recommandée du centre des impôts.",
+   "note": null,
+   "decks": [
+    "ville"
+   ]
+  },
+  {
+   "key": "przesyłka",
+   "pl": "przesyłka",
+   "fr": "le colis, l'envoi",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Przesyłka czeka na mnie w paczkomacie.",
+   "exampleFr": "Le colis m'attend dans la consigne automatique.",
+   "note": null,
+   "decks": [
+    "ville"
+   ]
+  },
+  {
+   "key": "paczkomat",
+   "pl": "paczkomat",
+   "fr": "la consigne automatique à colis",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Paczkomat jest tuż obok sklepu.",
+   "exampleFr": "La consigne à colis est juste à côté du magasin.",
+   "note": "nom de marque devenu nom commun",
+   "decks": [
+    "ville"
+   ]
+  },
+  {
+   "key": "przychodnia",
+   "pl": "przychodnia",
+   "fr": "le centre médical, le dispensaire",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Zapisałem się do przychodni niedaleko domu.",
+   "exampleFr": "Je me suis inscrit au centre médical près de chez moi.",
+   "note": null,
+   "decks": [
+    "ville",
+    "sante"
+   ]
+  },
+  {
+   "key": "numer pesel",
+   "pl": "numer PESEL",
+   "fr": "le numéro PESEL (identifiant national)",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Do założenia konta w banku potrzebny jest numer PESEL.",
+   "exampleFr": "Pour ouvrir un compte en banque, il faut un numéro PESEL.",
+   "note": "équivalent du numéro de sécurité sociale",
+   "decks": [
+    "ville"
+   ]
+  },
+  {
+   "key": "ratusz",
+   "pl": "ratusz",
+   "fr": "l'hôtel de ville",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Ratusz stoi na środku rynku.",
+   "exampleFr": "L'hôtel de ville se trouve au milieu de la grand-place.",
+   "note": null,
+   "decks": [
+    "ville"
+   ]
+  },
+  {
+   "key": "dzielnica",
+   "pl": "dzielnica",
+   "fr": "le quartier, l'arrondissement",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Mokotów to jedna z największych dzielnic Warszawy.",
+   "exampleFr": "Mokotów est l'un des plus grands quartiers de Varsovie.",
+   "note": null,
+   "decks": [
+    "ville"
+   ]
+  },
+  {
+   "key": "osiedle",
+   "pl": "osiedle",
+   "fr": "le quartier résidentiel, la résidence",
+   "kind": "NOUN",
+   "gender": "N",
+   "plPerfective": null,
+   "examplePl": "Mieszkamy na nowym osiedlu na obrzeżach miasta.",
+   "exampleFr": "Nous habitons dans une nouvelle résidence en périphérie de la ville.",
+   "note": "on dit na osiedlu (et non w)",
+   "decks": [
+    "ville"
+   ]
+  },
+  {
+   "key": "mieszkaniec",
+   "pl": "mieszkaniec",
+   "fr": "l'habitant",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Mieszkańcy dzielnicy protestowali przeciwko nowej budowie.",
+   "exampleFr": "Les habitants du quartier ont protesté contre le nouveau chantier.",
+   "note": null,
+   "decks": [
+    "ville",
+    "societe"
+   ]
+  },
+  {
+   "key": "skrzyżowanie",
+   "pl": "skrzyżowanie",
+   "fr": "le carrefour",
+   "kind": "NOUN",
+   "gender": "N",
+   "plPerfective": null,
+   "examplePl": "Na skrzyżowaniu skręć w prawo.",
+   "exampleFr": "Au carrefour, tourne à droite.",
+   "note": null,
+   "decks": [
+    "ville",
+    "voyages"
+   ]
+  },
+  {
+   "key": "przejście dla pieszych",
+   "pl": "przejście dla pieszych",
+   "fr": "le passage piéton",
+   "kind": "NOUN",
+   "gender": "N",
+   "plPerfective": null,
+   "examplePl": "Przechodź przez ulicę tylko na przejściu dla pieszych.",
+   "exampleFr": "Ne traverse la rue qu'au passage piéton.",
+   "note": null,
+   "decks": [
+    "ville"
+   ]
+  },
+  {
+   "key": "bilet miesięczny",
+   "pl": "bilet miesięczny",
+   "fr": "l'abonnement mensuel (transports)",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Kupiłem bilet miesięczny na wszystkie linie.",
+   "exampleFr": "J'ai acheté un abonnement mensuel valable sur toutes les lignes.",
+   "note": null,
+   "decks": [
+    "ville"
+   ]
+  },
+  {
+   "key": "kierowca",
+   "pl": "kierowca",
+   "fr": "le conducteur, le chauffeur",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Kierowca autobusu był bardzo uprzejmy.",
+   "exampleFr": "Le chauffeur du bus était très aimable.",
+   "note": "masculin malgré la terminaison en -a",
+   "decks": [
+    "ville",
+    "voyages"
+   ]
+  },
+  {
+   "key": "remont",
+   "pl": "remont",
+   "fr": "les travaux (de rénovation)",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Ulica jest zamknięta z powodu remontu.",
+   "exampleFr": "La rue est fermée pour cause de travaux.",
+   "note": null,
+   "decks": [
+    "ville"
+   ]
+  },
+  {
+   "key": "objazd",
+   "pl": "objazd",
+   "fr": "la déviation",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Z powodu remontu tramwaje jeżdżą objazdem.",
+   "exampleFr": "À cause des travaux, les tramways empruntent une déviation.",
+   "note": null,
+   "decks": [
+    "ville"
+   ]
+  },
+  {
+   "key": "straż miejska",
+   "pl": "straż miejska",
+   "fr": "la police municipale",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Straż miejska odholowała mój samochód.",
+   "exampleFr": "La police municipale a fait enlever ma voiture.",
+   "note": null,
+   "decks": [
+    "ville"
+   ]
+  },
+  {
+   "key": "mandat",
+   "pl": "mandat",
+   "fr": "l'amende, la contravention",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Dostałem mandat za nieprawidłowe parkowanie.",
+   "exampleFr": "J'ai eu une amende pour stationnement gênant.",
+   "note": "aussi : le mandat (électif)",
+   "decks": [
+    "ville"
+   ]
+  },
+  {
+   "key": "ważny",
+   "pl": "ważny",
+   "fr": "valide (billet, document)",
+   "kind": "ADJ",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Twój paszport jest ważny jeszcze przez rok.",
+   "exampleFr": "Ton passeport est encore valide pendant un an.",
+   "note": "Aussi : important.",
+   "decks": [
+    "ville",
+    "voyages"
+   ]
+  },
+  {
+   "key": "zatłoczony",
+   "pl": "zatłoczony",
+   "fr": "bondé",
+   "kind": "ADJ",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Rano tramwaje są bardzo zatłoczone.",
+   "exampleFr": "Le matin, les trams sont bondés.",
+   "note": null,
+   "decks": [
+    "ville",
+    "voyages"
+   ]
+  },
+  {
+   "key": "miejski",
+   "pl": "miejski",
+   "fr": "municipal, urbain",
+   "kind": "ADJ",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Komunikacja miejska w Krakowie działa całkiem dobrze.",
+   "exampleFr": "Les transports en commun de Cracovie fonctionnent plutôt bien.",
+   "note": null,
+   "decks": [
+    "ville"
+   ]
+  },
+  {
+   "key": "gdzie mogę to załatwić",
+   "pl": "Gdzie mogę to załatwić?",
+   "fr": "Où est-ce que je peux faire cette démarche ?",
+   "kind": "PHRASE",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Przepraszam, gdzie mogę to załatwić? – W okienku numer trzy.",
+   "exampleFr": "Excusez-moi, où puis-je faire cette démarche ? – Au guichet numéro trois.",
+   "note": null,
+   "decks": [
+    "ville"
+   ]
+  },
+  {
+   "key": "jak dojść do",
+   "pl": "Jak dojść do…?",
+   "fr": "Comment aller à… (à pied) ?",
+   "kind": "PHRASE",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Przepraszam, jak dojść do dworca głównego?",
+   "exampleFr": "Excusez-moi, comment aller à la gare centrale à pied ?",
+   "note": "dojść = à pied ; dojechać = en véhicule",
+   "decks": [
+    "ville"
+   ]
+  },
+  {
+   "key": "czy muszę się umówić",
+   "pl": "Czy muszę się umówić?",
+   "fr": "Est-ce que je dois prendre rendez-vous ?",
+   "kind": "PHRASE",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Czy muszę się umówić, czy mogę przyjść bez zapisów?",
+   "exampleFr": "Est-ce que je dois prendre rendez-vous ou est-ce que je peux venir sans rendez-vous ?",
+   "note": null,
+   "decks": [
+    "ville"
+   ]
+  },
+  {
+   "key": "na kiedy to będzie gotowe",
+   "pl": "Na kiedy to będzie gotowe?",
+   "fr": "Ce sera prêt pour quand ?",
+   "kind": "PHRASE",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Na kiedy będzie gotowy mój dowód?",
+   "exampleFr": "Pour quand ma carte d'identité sera-t-elle prête ?",
+   "note": null,
+   "decks": [
+    "ville"
+   ]
+  },
+  {
+   "key": "wypełniać",
+   "pl": "wypełniać",
+   "fr": "remplir",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "wypełnić",
+   "examplePl": "Wypełniłem formularz przez internet.",
+   "exampleFr": "J'ai rempli le formulaire en ligne.",
+   "note": null,
+   "decks": [
+    "ville"
+   ]
+  },
+  {
+   "key": "odbierać",
+   "pl": "odbierać",
+   "fr": "récupérer, retirer",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "odebrać",
+   "examplePl": "Paszport można odebrać po miesiącu.",
+   "exampleFr": "On peut retirer le passeport au bout d'un mois.",
+   "note": null,
+   "decks": [
+    "ville"
+   ]
+  },
+  {
+   "key": "podpisywać",
+   "pl": "podpisywać",
+   "fr": "signer",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "podpisać",
+   "examplePl": "Proszę podpisać tutaj i tutaj.",
+   "exampleFr": "Signez ici et ici, s'il vous plaît.",
+   "note": null,
+   "decks": [
+    "ville"
+   ]
+  },
+  {
+   "key": "zgłaszać",
+   "pl": "zgłaszać",
+   "fr": "signaler, déclarer",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "zgłosić",
+   "examplePl": "Zgłosiłem kradzież roweru na policji.",
+   "exampleFr": "J'ai signalé le vol de mon vélo à la police.",
+   "note": null,
+   "decks": [
+    "ville"
+   ]
+  },
+  {
+   "key": "meldować się",
+   "pl": "meldować się",
+   "fr": "déclarer son domicile",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "zameldować się",
+   "examplePl": "Po przeprowadzce trzeba się zameldować pod nowym adresem.",
+   "exampleFr": "Après un déménagement, il faut déclarer son domicile à la nouvelle adresse.",
+   "note": null,
+   "decks": [
+    "ville"
+   ]
+  },
+  {
+   "key": "podróż",
+   "pl": "podróż",
+   "fr": "voyage",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Podróż trwała prawie dziesięć godzin.",
+   "exampleFr": "Le voyage a duré presque dix heures.",
+   "note": "Féminin malgré la consonne finale.",
+   "decks": [
+    "voyages"
+   ]
+  },
+  {
+   "key": "bilet",
+   "pl": "bilet",
+   "fr": "billet",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Kupiłem bilet na pociąg do Gdańska.",
+   "exampleFr": "J'ai acheté un billet de train pour Gdańsk.",
+   "note": null,
+   "decks": [
+    "voyages"
+   ]
+  },
+  {
+   "key": "rezerwacja",
+   "pl": "rezerwacja",
+   "fr": "réservation",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Mam rezerwację na dwie noce.",
+   "exampleFr": "J'ai une réservation pour deux nuits.",
+   "note": null,
+   "decks": [
+    "voyages"
+   ]
+  },
+  {
+   "key": "miejscówka",
+   "pl": "miejscówka",
+   "fr": "réservation de place (train)",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Do tego pociągu potrzebna jest miejscówka.",
+   "exampleFr": "Pour ce train, il faut une réservation de place.",
+   "note": "Familier : aussi « une bonne place, un bon coin ».",
+   "decks": [
+    "voyages"
+   ]
+  },
+  {
+   "key": "bagaż",
+   "pl": "bagaż",
+   "fr": "bagages",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Mój bagaż zaginął na lotnisku.",
+   "exampleFr": "Mes bagages ont été perdus à l'aéroport.",
+   "note": "Singulier collectif en polonais.",
+   "decks": [
+    "voyages"
+   ]
+  },
+  {
+   "key": "walizka",
+   "pl": "walizka",
+   "fr": "valise",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Spakowałam walizkę wieczorem.",
+   "exampleFr": "J'ai fait ma valise le soir.",
+   "note": null,
+   "decks": [
+    "voyages"
+   ]
+  },
+  {
+   "key": "lotnisko",
+   "pl": "lotnisko",
+   "fr": "aéroport",
+   "kind": "NOUN",
+   "gender": "N",
+   "plPerfective": null,
+   "examplePl": "Na lotnisko pojedziemy taksówką.",
+   "exampleFr": "Nous irons à l'aéroport en taxi.",
+   "note": null,
+   "decks": [
+    "voyages"
+   ]
+  },
+  {
+   "key": "dworzec",
+   "pl": "dworzec",
+   "fr": "gare",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Dworzec jest dziesięć minut stąd.",
+   "exampleFr": "La gare est à dix minutes d'ici.",
+   "note": "Masculin ; dworzec kolejowy / autobusowy.",
+   "decks": [
+    "voyages"
+   ]
+  },
+  {
+   "key": "peron",
+   "pl": "peron",
+   "fr": "quai (de gare)",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Pociąg odjeżdża z peronu trzeciego.",
+   "exampleFr": "Le train part du quai numéro trois.",
+   "note": null,
+   "decks": [
+    "voyages"
+   ]
+  },
+  {
+   "key": "przesiadka",
+   "pl": "przesiadka",
+   "fr": "correspondance",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Mam przesiadkę w Warszawie.",
+   "exampleFr": "J'ai une correspondance à Varsovie.",
+   "note": null,
+   "decks": [
+    "voyages"
+   ]
+  },
+  {
+   "key": "opóźnienie",
+   "pl": "opóźnienie",
+   "fr": "retard",
+   "kind": "NOUN",
+   "gender": "N",
+   "plPerfective": null,
+   "examplePl": "Pociąg ma dwadzieścia minut opóźnienia.",
+   "exampleFr": "Le train a vingt minutes de retard.",
+   "note": null,
+   "decks": [
+    "voyages",
+    "connecteurs"
+   ]
+  },
+  {
+   "key": "rozkład jazdy",
+   "pl": "rozkład jazdy",
+   "fr": "horaires (des transports)",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Sprawdź rozkład jazdy w aplikacji.",
+   "exampleFr": "Vérifie les horaires dans l'application.",
+   "note": null,
+   "decks": [
+    "voyages"
+   ]
+  },
+  {
+   "key": "odlot",
+   "pl": "odlot",
+   "fr": "départ (d'un avion)",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Odlot samolotu przesunięto na wieczór.",
+   "exampleFr": "Le départ de l'avion a été reporté au soir.",
+   "note": null,
+   "decks": [
+    "voyages"
+   ]
+  },
+  {
+   "key": "przylot",
+   "pl": "przylot",
+   "fr": "arrivée (d'un avion)",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Przylot planowany jest na godzinę dziewiętnastą.",
+   "exampleFr": "L'arrivée est prévue à dix-neuf heures.",
+   "note": null,
+   "decks": [
+    "voyages"
+   ]
+  },
+  {
+   "key": "odprawa",
+   "pl": "odprawa",
+   "fr": "enregistrement (à l'aéroport)",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Odprawa zaczyna się dwie godziny przed odlotem.",
+   "exampleFr": "L'enregistrement commence deux heures avant le départ.",
+   "note": null,
+   "decks": [
+    "voyages"
+   ]
+  },
+  {
+   "key": "karta pokładowa",
+   "pl": "karta pokładowa",
+   "fr": "carte d'embarquement",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Proszę przygotować kartę pokładową.",
+   "exampleFr": "Veuillez préparer votre carte d'embarquement.",
+   "note": null,
+   "decks": [
+    "voyages"
+   ]
+  },
+  {
+   "key": "granica",
+   "pl": "granica",
+   "fr": "frontière",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Na granicy nie było żadnej kolejki.",
+   "exampleFr": "Il n'y avait aucune file d'attente à la frontière.",
+   "note": null,
+   "decks": [
+    "voyages"
+   ]
+  },
+  {
+   "key": "ubezpieczenie",
+   "pl": "ubezpieczenie",
+   "fr": "assurance",
+   "kind": "NOUN",
+   "gender": "N",
+   "plPerfective": null,
+   "examplePl": "Przed wyjazdem wykupiłem ubezpieczenie podróżne.",
+   "exampleFr": "Avant le départ, j'ai souscrit une assurance voyage.",
+   "note": null,
+   "decks": [
+    "voyages"
+   ]
+  },
+  {
+   "key": "pasażer",
+   "pl": "pasażer",
+   "fr": "passager",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Każdy pasażer musi mieć ważny bilet.",
+   "exampleFr": "Chaque passager doit avoir un billet valide.",
+   "note": null,
+   "decks": [
+    "voyages"
+   ]
+  },
+  {
+   "key": "zniżka",
+   "pl": "zniżka",
+   "fr": "réduction",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Studenci mają zniżkę na bilety.",
+   "exampleFr": "Les étudiants ont une réduction sur les billets.",
+   "note": null,
+   "decks": [
+    "voyages"
+   ]
+  },
+  {
+   "key": "korek",
+   "pl": "korek",
+   "fr": "embouteillage",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Utknęliśmy w korku na autostradzie.",
+   "exampleFr": "Nous sommes restés coincés dans un embouteillage sur l'autoroute.",
+   "note": "Aussi : bouchon (de bouteille).",
+   "decks": [
+    "voyages"
+   ]
+  },
+  {
+   "key": "nocleg",
+   "pl": "nocleg",
+   "fr": "hébergement (pour la nuit)",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Szukamy taniego noclegu w centrum.",
+   "exampleFr": "Nous cherchons un hébergement bon marché dans le centre.",
+   "note": null,
+   "decks": [
+    "voyages"
+   ]
+  },
+  {
+   "key": "schronisko",
+   "pl": "schronisko",
+   "fr": "refuge (de montagne)",
+   "kind": "NOUN",
+   "gender": "N",
+   "plPerfective": null,
+   "examplePl": "Przenocowaliśmy w schronisku w Tatrach.",
+   "exampleFr": "Nous avons passé la nuit dans un refuge des Tatras.",
+   "note": "Aussi : auberge de jeunesse, refuge pour animaux.",
+   "decks": [
+    "voyages"
+   ]
+  },
+  {
+   "key": "wycieczka",
+   "pl": "wycieczka",
+   "fr": "excursion",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "W sobotę jedziemy na wycieczkę w góry.",
+   "exampleFr": "Samedi, nous partons en excursion à la montagne.",
+   "note": null,
+   "decks": [
+    "voyages"
+   ]
+  },
+  {
+   "key": "zwiedzanie",
+   "pl": "zwiedzanie",
+   "fr": "visite (touristique)",
+   "kind": "NOUN",
+   "gender": "N",
+   "plPerfective": null,
+   "examplePl": "Zwiedzanie zamku trwa około godziny.",
+   "exampleFr": "La visite du château dure environ une heure.",
+   "note": null,
+   "decks": [
+    "voyages"
+   ]
+  },
+  {
+   "key": "przewodnik",
+   "pl": "przewodnik",
+   "fr": "guide",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Przewodnik opowiadał o historii miasta.",
+   "exampleFr": "Le guide racontait l'histoire de la ville.",
+   "note": "La personne comme le livre.",
+   "decks": [
+    "voyages"
+   ]
+  },
+  {
+   "key": "pamiątka",
+   "pl": "pamiątka",
+   "fr": "souvenir (objet)",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Kupiłam pamiątkę z Zakopanego.",
+   "exampleFr": "J'ai acheté un souvenir de Zakopane.",
+   "note": null,
+   "decks": [
+    "voyages"
+   ]
+  },
+  {
+   "key": "podróżować",
+   "pl": "podróżować",
+   "fr": "voyager",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Lubię podróżować pociągiem.",
+   "exampleFr": "J'aime voyager en train.",
+   "note": "Pas de perfectif courant.",
+   "decks": [
+    "voyages"
+   ]
+  },
+  {
+   "key": "pakować się",
+   "pl": "pakować się",
+   "fr": "faire ses bagages",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "spakować się",
+   "examplePl": "Jeszcze się nie spakowałem.",
+   "exampleFr": "Je n'ai pas encore fait mes bagages.",
+   "note": null,
+   "decks": [
+    "voyages"
+   ]
+  },
+  {
+   "key": "wsiadać",
+   "pl": "wsiadać",
+   "fr": "monter (dans un véhicule)",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "wsiąść",
+   "examplePl": "Wsiadaj, bo zaraz odjeżdżamy!",
+   "exampleFr": "Monte, on part tout de suite !",
+   "note": "wsiadać do + génitif.",
+   "decks": [
+    "voyages"
+   ]
+  },
+  {
+   "key": "wysiadać",
+   "pl": "wysiadać",
+   "fr": "descendre (d'un véhicule)",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "wysiąść",
+   "examplePl": "Wysiadam na następnym przystanku.",
+   "exampleFr": "Je descends au prochain arrêt.",
+   "note": "wysiadać z + génitif.",
+   "decks": [
+    "voyages"
+   ]
+  },
+  {
+   "key": "przesiadać się",
+   "pl": "przesiadać się",
+   "fr": "changer (de train, de bus)",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "przesiąść się",
+   "examplePl": "W Krakowie musisz się przesiąść do autobusu.",
+   "exampleFr": "À Cracovie, tu dois changer et prendre le bus.",
+   "note": null,
+   "decks": [
+    "voyages"
+   ]
+  },
+  {
+   "key": "zwiedzać",
+   "pl": "zwiedzać",
+   "fr": "visiter (un lieu)",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "zwiedzić",
+   "examplePl": "Chcemy zwiedzić Stare Miasto.",
+   "exampleFr": "Nous voulons visiter la vieille ville.",
+   "note": "Pour une personne : odwiedzać / odwiedzić.",
+   "decks": [
+    "voyages"
+   ]
+  },
+  {
+   "key": "bezpośredni",
+   "pl": "bezpośredni",
+   "fr": "direct",
+   "kind": "ADJ",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Czy jest bezpośredni lot do Lizbony?",
+   "exampleFr": "Y a-t-il un vol direct pour Lisbonne ?",
+   "note": null,
+   "decks": [
+    "voyages"
+   ]
+  },
+  {
+   "key": "w jedną stronę",
+   "pl": "w jedną stronę",
+   "fr": "aller simple",
+   "kind": "PHRASE",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Poproszę bilet w jedną stronę do Poznania.",
+   "exampleFr": "Un aller simple pour Poznań, s'il vous plaît.",
+   "note": null,
+   "decks": [
+    "voyages"
+   ]
+  },
+  {
+   "key": "w obie strony",
+   "pl": "w obie strony",
+   "fr": "aller-retour",
+   "kind": "PHRASE",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Bilet w obie strony jest tańszy.",
+   "exampleFr": "Le billet aller-retour est moins cher.",
+   "note": null,
+   "decks": [
+    "voyages"
+   ]
+  },
+  {
+   "key": "szerokiej drogi",
+   "pl": "Szerokiej drogi!",
+   "fr": "Bonne route !",
+   "kind": "PHRASE",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Szerokiej drogi i dajcie znać, jak dojedziecie!",
+   "exampleFr": "Bonne route, et prévenez-nous quand vous serez arrivés !",
+   "note": "Souhait de bon voyage, surtout pour un trajet en voiture.",
+   "decks": [
+    "voyages"
+   ]
+  },
+  {
+   "key": "czy to miejsce jest wolne",
+   "pl": "Czy to miejsce jest wolne?",
+   "fr": "Cette place est-elle libre ?",
+   "kind": "PHRASE",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Przepraszam, czy to miejsce jest wolne? – Tak, proszę.",
+   "exampleFr": "Excusez-moi, cette place est libre ? – Oui, je vous en prie.",
+   "note": null,
+   "decks": [
+    "voyages"
+   ]
+  },
+  {
+   "key": "zdrowie",
+   "pl": "zdrowie",
+   "fr": "santé",
+   "kind": "NOUN",
+   "gender": "N",
+   "plPerfective": null,
+   "examplePl": "Zdrowie jest najważniejsze.",
+   "exampleFr": "La santé, c'est le plus important.",
+   "note": null,
+   "decks": [
+    "sante"
+   ]
+  },
+  {
+   "key": "lekarz",
+   "pl": "lekarz",
+   "fr": "médecin",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Jutro idę do lekarza rodzinnego.",
+   "exampleFr": "Demain, je vais chez le médecin généraliste.",
+   "note": "lekarz rodzinny = médecin généraliste",
+   "decks": [
+    "sante"
+   ]
+  },
+  {
+   "key": "pielęgniarka",
+   "pl": "pielęgniarka",
+   "fr": "infirmière",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Pielęgniarka zmierzyła mi temperaturę.",
+   "exampleFr": "L'infirmière a pris ma température.",
+   "note": null,
+   "decks": [
+    "sante"
+   ]
+  },
+  {
+   "key": "recepta",
+   "pl": "recepta",
+   "fr": "ordonnance",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Ten lek jest dostępny tylko na receptę.",
+   "exampleFr": "Ce médicament n'est disponible que sur ordonnance.",
+   "note": null,
+   "decks": [
+    "sante"
+   ]
+  },
+  {
+   "key": "lek",
+   "pl": "lek",
+   "fr": "médicament",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Muszę brać ten lek dwa razy dziennie.",
+   "exampleFr": "Je dois prendre ce médicament deux fois par jour.",
+   "note": "≠ lęk (l'angoisse)",
+   "decks": [
+    "sante"
+   ]
+  },
+  {
+   "key": "skierowanie",
+   "pl": "skierowanie",
+   "fr": "lettre d'orientation (vers un spécialiste)",
+   "kind": "NOUN",
+   "gender": "N",
+   "plPerfective": null,
+   "examplePl": "Lekarz dał mi skierowanie do kardiologa.",
+   "exampleFr": "Le médecin m'a donné une lettre d'orientation vers un cardiologue.",
+   "note": "Aussi pour des examens : skierowanie na badania.",
+   "decks": [
+    "sante"
+   ]
+  },
+  {
+   "key": "objaw",
+   "pl": "objaw",
+   "fr": "symptôme",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Jakie ma pan objawy?",
+   "exampleFr": "Quels sont vos symptômes ?",
+   "note": null,
+   "decks": [
+    "sante"
+   ]
+  },
+  {
+   "key": "gorączka",
+   "pl": "gorączka",
+   "fr": "fièvre",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Dziecko ma wysoką gorączkę od wczoraj.",
+   "exampleFr": "L'enfant a une forte fièvre depuis hier.",
+   "note": null,
+   "decks": [
+    "sante"
+   ]
+  },
+  {
+   "key": "kaszel",
+   "pl": "kaszel",
+   "fr": "toux",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Ten syrop pomaga na suchy kaszel.",
+   "exampleFr": "Ce sirop soulage la toux sèche.",
+   "note": null,
+   "decks": [
+    "sante"
+   ]
+  },
+  {
+   "key": "katar",
+   "pl": "katar",
+   "fr": "nez qui coule",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Mam katar i ciągle kicham.",
+   "exampleFr": "J'ai le nez qui coule et j'éternue sans arrêt.",
+   "note": "mieć katar = avoir le nez qui coule, être enrhumé",
+   "decks": [
+    "sante"
+   ]
+  },
+  {
+   "key": "ból",
+   "pl": "ból",
+   "fr": "douleur",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Czuję silny ból w klatce piersiowej.",
+   "exampleFr": "Je ressens une forte douleur dans la poitrine.",
+   "note": null,
+   "decks": [
+    "sante"
+   ]
+  },
+  {
+   "key": "przeziębienie",
+   "pl": "przeziębienie",
+   "fr": "rhume",
+   "kind": "NOUN",
+   "gender": "N",
+   "plPerfective": null,
+   "examplePl": "To tylko lekkie przeziębienie.",
+   "exampleFr": "Ce n'est qu'un petit rhume.",
+   "note": null,
+   "decks": [
+    "sante"
+   ]
+  },
+  {
+   "key": "zastrzyk",
+   "pl": "zastrzyk",
+   "fr": "piqûre",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Pielęgniarka zrobiła mi zastrzyk w ramię.",
+   "exampleFr": "L'infirmière m'a fait une piqûre dans le bras.",
+   "note": null,
+   "decks": [
+    "sante"
+   ]
+  },
+  {
+   "key": "szczepionka",
+   "pl": "szczepionka",
+   "fr": "vaccin",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Szczepionka przeciw grypie jest darmowa dla seniorów.",
+   "exampleFr": "Le vaccin contre la grippe est gratuit pour les seniors.",
+   "note": null,
+   "decks": [
+    "sante"
+   ]
+  },
+  {
+   "key": "badanie",
+   "pl": "badanie",
+   "fr": "examen (médical)",
+   "kind": "NOUN",
+   "gender": "N",
+   "plPerfective": null,
+   "examplePl": "Muszę zrobić badanie krwi na czczo.",
+   "exampleFr": "Je dois faire une prise de sang à jeun.",
+   "note": null,
+   "decks": [
+    "sante"
+   ]
+  },
+  {
+   "key": "ciśnienie",
+   "pl": "ciśnienie",
+   "fr": "tension (artérielle)",
+   "kind": "NOUN",
+   "gender": "N",
+   "plPerfective": null,
+   "examplePl": "Lekarz zmierzył mi ciśnienie.",
+   "exampleFr": "Le médecin m'a pris la tension.",
+   "note": "Aussi : pression (physique).",
+   "decks": [
+    "sante"
+   ]
+  },
+  {
+   "key": "uraz",
+   "pl": "uraz",
+   "fr": "blessure, traumatisme",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Miał poważny uraz kolana.",
+   "exampleFr": "Il a eu une grave blessure au genou.",
+   "note": null,
+   "decks": [
+    "sante"
+   ]
+  },
+  {
+   "key": "alergia",
+   "pl": "alergia",
+   "fr": "allergie",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Mam alergię na pyłki.",
+   "exampleFr": "Je suis allergique au pollen.",
+   "note": "alergia na + accusatif",
+   "decks": [
+    "sante"
+   ]
+  },
+  {
+   "key": "kręgosłup",
+   "pl": "kręgosłup",
+   "fr": "colonne vertébrale",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Po całym dniu przy komputerze boli mnie kręgosłup.",
+   "exampleFr": "Après une journée entière devant l'ordinateur, j'ai mal au dos.",
+   "note": null,
+   "decks": [
+    "sante"
+   ]
+  },
+  {
+   "key": "łokieć",
+   "pl": "łokieć",
+   "fr": "coude",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Oparł się łokciem o stół.",
+   "exampleFr": "Il s'est accoudé à la table.",
+   "note": null,
+   "decks": [
+    "sante"
+   ]
+  },
+  {
+   "key": "nadgarstek",
+   "pl": "nadgarstek",
+   "fr": "poignet",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Złamała nadgarstek na nartach.",
+   "exampleFr": "Elle s'est cassé le poignet au ski.",
+   "note": null,
+   "decks": [
+    "sante"
+   ]
+  },
+  {
+   "key": "kostka",
+   "pl": "kostka",
+   "fr": "cheville",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Skręciłem kostkę podczas biegania.",
+   "exampleFr": "Je me suis foulé la cheville en courant.",
+   "note": "Aussi : petit cube (kostka cukru = morceau de sucre).",
+   "decks": [
+    "sante"
+   ]
+  },
+  {
+   "key": "płuco",
+   "pl": "płuco",
+   "fr": "poumon",
+   "kind": "NOUN",
+   "gender": "N",
+   "plPerfective": null,
+   "examplePl": "Palenie niszczy płuca.",
+   "exampleFr": "Le tabac détruit les poumons.",
+   "note": null,
+   "decks": [
+    "sante"
+   ]
+  },
+  {
+   "key": "wątroba",
+   "pl": "wątroba",
+   "fr": "foie",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Alkohol szkodzi wątrobie.",
+   "exampleFr": "L'alcool nuit au foie.",
+   "note": null,
+   "decks": [
+    "sante"
+   ]
+  },
+  {
+   "key": "żołądek",
+   "pl": "żołądek",
+   "fr": "estomac",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Mam problemy z żołądkiem.",
+   "exampleFr": "J'ai des problèmes d'estomac.",
+   "note": null,
+   "decks": [
+    "sante"
+   ]
+  },
+  {
+   "key": "dawka",
+   "pl": "dawka",
+   "fr": "dose",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Nie przekraczaj zalecanej dawki.",
+   "exampleFr": "Ne dépasse pas la dose recommandée.",
+   "note": null,
+   "decks": [
+    "sante"
+   ]
+  },
+  {
+   "key": "blizna",
+   "pl": "blizna",
+   "fr": "cicatrice",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Po operacji została mi blizna.",
+   "exampleFr": "Il m'est resté une cicatrice après l'opération.",
+   "note": null,
+   "decks": [
+    "sante"
+   ]
+  },
+  {
+   "key": "chory",
+   "pl": "chory",
+   "fr": "malade",
+   "kind": "ADJ",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Jestem chory, więc zostaję dziś w domu.",
+   "exampleFr": "Je suis malade, alors je reste à la maison aujourd'hui.",
+   "note": null,
+   "decks": [
+    "sante"
+   ]
+  },
+  {
+   "key": "zdrowy",
+   "pl": "zdrowy",
+   "fr": "sain, en bonne santé",
+   "kind": "ADJ",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Prowadzi zdrowy tryb życia.",
+   "exampleFr": "Il mène une vie saine.",
+   "note": null,
+   "decks": [
+    "sante"
+   ]
+  },
+  {
+   "key": "przewlekły",
+   "pl": "przewlekły",
+   "fr": "chronique",
+   "kind": "ADJ",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Cierpi na przewlekłą chorobę.",
+   "exampleFr": "Il souffre d'une maladie chronique.",
+   "note": null,
+   "decks": [
+    "sante"
+   ]
+  },
+  {
+   "key": "bolesny",
+   "pl": "bolesny",
+   "fr": "douloureux",
+   "kind": "ADJ",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Zabieg był krótki, ale bolesny.",
+   "exampleFr": "L'intervention était courte, mais douloureuse.",
+   "note": null,
+   "decks": [
+    "sante"
+   ]
+  },
+  {
+   "key": "zakaźny",
+   "pl": "zakaźny",
+   "fr": "contagieux, infectieux",
+   "kind": "ADJ",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Ta choroba jest bardzo zakaźna.",
+   "exampleFr": "Cette maladie est très contagieuse.",
+   "note": null,
+   "decks": [
+    "sante"
+   ]
+  },
+  {
+   "key": "leczyć",
+   "pl": "leczyć",
+   "fr": "soigner",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "wyleczyć",
+   "examplePl": "Ten lekarz leczy dzieci od dwudziestu lat.",
+   "exampleFr": "Ce médecin soigne des enfants depuis vingt ans.",
+   "note": null,
+   "decks": [
+    "sante"
+   ]
+  },
+  {
+   "key": "chorować",
+   "pl": "chorować",
+   "fr": "être malade, tomber malade",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "zachorować",
+   "examplePl": "Zachorowałem tuż przed urlopem.",
+   "exampleFr": "Je suis tombé malade juste avant les vacances.",
+   "note": "chorować = être malade ; zachorować = tomber malade. chorować na + accusatif.",
+   "decks": [
+    "sante"
+   ]
+  },
+  {
+   "key": "badać",
+   "pl": "badać",
+   "fr": "examiner",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "zbadać",
+   "examplePl": "Lekarz dokładnie mnie zbadał.",
+   "exampleFr": "Le médecin m'a examiné attentivement.",
+   "note": null,
+   "decks": [
+    "sante"
+   ]
+  },
+  {
+   "key": "przepisywać",
+   "pl": "przepisywać",
+   "fr": "prescrire",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "przepisać",
+   "examplePl": "Lekarz przepisał mi antybiotyk.",
+   "exampleFr": "Le médecin m'a prescrit un antibiotique.",
+   "note": "Aussi : recopier (un texte).",
+   "decks": [
+    "sante"
+   ]
+  },
+  {
+   "key": "zdrowieć",
+   "pl": "zdrowieć",
+   "fr": "guérir, se rétablir",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "wyzdrowieć",
+   "examplePl": "Szybko wyzdrowiała po operacji.",
+   "exampleFr": "Elle s'est vite rétablie après l'opération.",
+   "note": null,
+   "decks": [
+    "sante"
+   ]
+  },
+  {
+   "key": "łamać",
+   "pl": "łamać",
+   "fr": "casser, fracturer",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "złamać",
+   "examplePl": "Złamał rękę, grając w piłkę.",
+   "exampleFr": "Il s'est cassé le bras en jouant au foot.",
+   "note": null,
+   "decks": [
+    "sante"
+   ]
+  },
+  {
+   "key": "przeziębiać się",
+   "pl": "przeziębiać się",
+   "fr": "s'enrhumer",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "przeziębić się",
+   "examplePl": "Ubierz się ciepło, bo się przeziębisz.",
+   "exampleFr": "Habille-toi chaudement, sinon tu vas t'enrhumer.",
+   "note": null,
+   "decks": [
+    "sante"
+   ]
+  },
+  {
+   "key": "boleć",
+   "pl": "boleć",
+   "fr": "faire mal",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Od rana boli mnie gardło.",
+   "exampleFr": "J'ai mal à la gorge depuis ce matin.",
+   "note": "Pas de partenaire perfectif usuel (rozboleć = commencer à faire mal). Boli mnie… = j'ai mal à…",
+   "decks": [
+    "sante"
+   ]
+  },
+  {
+   "key": "umówić się na wizytę",
+   "pl": "umówić się na wizytę",
+   "fr": "prendre rendez-vous (chez le médecin)",
+   "kind": "PHRASE",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Chciałbym umówić się na wizytę u okulisty.",
+   "exampleFr": "Je voudrais prendre rendez-vous chez l'ophtalmologue.",
+   "note": null,
+   "decks": [
+    "sante"
+   ]
+  },
+  {
+   "key": "co panu dolega",
+   "pl": "Co panu dolega?",
+   "fr": "Qu'est-ce qui vous amène ? (chez le médecin)",
+   "kind": "PHRASE",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Co panu dolega? – Od trzech dni mam gorączkę.",
+   "exampleFr": "Qu'est-ce qui vous amène ? – J'ai de la fièvre depuis trois jours.",
+   "note": "Littéralement : de quoi souffrez-vous ? (pani pour une femme)",
+   "decks": [
+    "sante"
+   ]
+  },
+  {
+   "key": "na zdrowie",
+   "pl": "Na zdrowie!",
+   "fr": "À vos souhaits !",
+   "kind": "PHRASE",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Apsik! – Na zdrowie!",
+   "exampleFr": "Atchoum ! – À vos souhaits !",
+   "note": "Après un éternuement ; aussi pour trinquer (Santé !).",
+   "decks": [
+    "sante"
+   ]
+  },
+  {
+   "key": "zazdrość",
+   "pl": "zazdrość",
+   "fr": "la jalousie",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Jego zazdrość niszczy ich związek.",
+   "exampleFr": "Sa jalousie détruit leur couple.",
+   "note": null,
+   "decks": [
+    "emotions"
+   ]
+  },
+  {
+   "key": "wstyd",
+   "pl": "wstyd",
+   "fr": "la honte",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Wstyd mi, że zapomniałem o jej urodzinach.",
+   "exampleFr": "J'ai honte d'avoir oublié son anniversaire.",
+   "note": null,
+   "decks": [
+    "emotions"
+   ]
+  },
+  {
+   "key": "duma",
+   "pl": "duma",
+   "fr": "la fierté",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Rodzice patrzyli na córkę z dumą.",
+   "exampleFr": "Les parents regardaient leur fille avec fierté.",
+   "note": null,
+   "decks": [
+    "emotions"
+   ]
+  },
+  {
+   "key": "ulga",
+   "pl": "ulga",
+   "fr": "le soulagement",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Kiedy zdałam egzamin, poczułam ogromną ulgę.",
+   "exampleFr": "Quand j'ai réussi l'examen, j'ai ressenti un immense soulagement.",
+   "note": null,
+   "decks": [
+    "emotions"
+   ]
+  },
+  {
+   "key": "tęsknota",
+   "pl": "tęsknota",
+   "fr": "le manque, la nostalgie",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Tęsknota za domem była silniejsza, niż myślał.",
+   "exampleFr": "Le mal du pays était plus fort qu'il ne le pensait.",
+   "note": "tęsknota za + instrumental",
+   "decks": [
+    "emotions"
+   ]
+  },
+  {
+   "key": "rozczarowanie",
+   "pl": "rozczarowanie",
+   "fr": "la déception",
+   "kind": "NOUN",
+   "gender": "N",
+   "plPerfective": null,
+   "examplePl": "Ten film to wielkie rozczarowanie.",
+   "exampleFr": "Ce film est une grosse déception.",
+   "note": null,
+   "decks": [
+    "emotions"
+   ]
+  },
+  {
+   "key": "zaufanie",
+   "pl": "zaufanie",
+   "fr": "la confiance",
+   "kind": "NOUN",
+   "gender": "N",
+   "plPerfective": null,
+   "examplePl": "Straciłem do niego zaufanie.",
+   "exampleFr": "J'ai perdu confiance en lui.",
+   "note": "zaufanie do + génitif",
+   "decks": [
+    "emotions"
+   ]
+  },
+  {
+   "key": "wdzięczność",
+   "pl": "wdzięczność",
+   "fr": "la gratitude, la reconnaissance",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Chciałabym wyrazić Państwu wdzięczność za pomoc.",
+   "exampleFr": "Je voudrais vous exprimer ma gratitude pour votre aide.",
+   "note": null,
+   "decks": [
+    "emotions"
+   ]
+  },
+  {
+   "key": "lęk",
+   "pl": "lęk",
+   "fr": "l'angoisse, l'anxiété",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Przed wystąpieniem publicznym zawsze czuje lęk.",
+   "exampleFr": "Avant de parler en public, il ressent toujours de l'angoisse.",
+   "note": "plus profond et diffus que « strach » (la peur)",
+   "decks": [
+    "emotions"
+   ]
+  },
+  {
+   "key": "złość",
+   "pl": "złość",
+   "fr": "la colère",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Nie mogła ukryć złości.",
+   "exampleFr": "Elle ne pouvait pas cacher sa colère.",
+   "note": null,
+   "decks": [
+    "emotions"
+   ]
+  },
+  {
+   "key": "samotność",
+   "pl": "samotność",
+   "fr": "la solitude",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Po przeprowadzce doskwierała mu samotność.",
+   "exampleFr": "Après le déménagement, la solitude lui pesait.",
+   "note": null,
+   "decks": [
+    "emotions"
+   ]
+  },
+  {
+   "key": "cierpliwość",
+   "pl": "cierpliwość",
+   "fr": "la patience",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Praca z dziećmi wymaga dużo cierpliwości.",
+   "exampleFr": "Travailler avec des enfants demande beaucoup de patience.",
+   "note": null,
+   "decks": [
+    "emotions"
+   ]
+  },
+  {
+   "key": "charakter",
+   "pl": "charakter",
+   "fr": "le caractère",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Ona ma bardzo silny charakter.",
+   "exampleFr": "Elle a un très fort caractère.",
+   "note": null,
+   "decks": [
+    "emotions"
+   ]
+  },
+  {
+   "key": "nastrój",
+   "pl": "nastrój",
+   "fr": "l'humeur",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Dzisiaj jestem w dobrym nastroju.",
+   "exampleFr": "Aujourd'hui, je suis de bonne humeur.",
+   "note": null,
+   "decks": [
+    "emotions"
+   ]
+  },
+  {
+   "key": "współczucie",
+   "pl": "współczucie",
+   "fr": "la compassion",
+   "kind": "NOUN",
+   "gender": "N",
+   "plPerfective": null,
+   "examplePl": "Okazał jej dużo współczucia.",
+   "exampleFr": "Il lui a témoigné beaucoup de compassion.",
+   "note": null,
+   "decks": [
+    "emotions"
+   ]
+  },
+  {
+   "key": "zachwyt",
+   "pl": "zachwyt",
+   "fr": "l'émerveillement, l'admiration",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Turyści patrzyli na góry z zachwytem.",
+   "exampleFr": "Les touristes regardaient les montagnes avec émerveillement.",
+   "note": null,
+   "decks": [
+    "emotions"
+   ]
+  },
+  {
+   "key": "obojętność",
+   "pl": "obojętność",
+   "fr": "l'indifférence",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Jego obojętność bardzo mnie zabolała.",
+   "exampleFr": "Son indifférence m'a fait très mal.",
+   "note": null,
+   "decks": [
+    "emotions"
+   ]
+  },
+  {
+   "key": "zazdrosny",
+   "pl": "zazdrosny",
+   "fr": "jaloux",
+   "kind": "ADJ",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Mój chłopak jest zazdrosny o mojego kolegę z pracy.",
+   "exampleFr": "Mon copain est jaloux de mon collègue.",
+   "note": "zazdrosny o + accusatif (une personne) ; envier quelque chose : zazdrościć komuś czegoś",
+   "decks": [
+    "emotions"
+   ]
+  },
+  {
+   "key": "dumny",
+   "pl": "dumny",
+   "fr": "fier",
+   "kind": "ADJ",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Jestem z ciebie bardzo dumny.",
+   "exampleFr": "Je suis très fier de toi.",
+   "note": "dumny z + génitif",
+   "decks": [
+    "emotions"
+   ]
+  },
+  {
+   "key": "nieśmiały",
+   "pl": "nieśmiały",
+   "fr": "timide",
+   "kind": "ADJ",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Jako dziecko był bardzo nieśmiały.",
+   "exampleFr": "Enfant, il était très timide.",
+   "note": null,
+   "decks": [
+    "emotions"
+   ]
+  },
+  {
+   "key": "leniwy",
+   "pl": "leniwy",
+   "fr": "paresseux",
+   "kind": "ADJ",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "W weekendy jestem trochę leniwy.",
+   "exampleFr": "Le week-end, je suis un peu paresseux.",
+   "note": null,
+   "decks": [
+    "emotions"
+   ]
+  },
+  {
+   "key": "uparty",
+   "pl": "uparty",
+   "fr": "têtu",
+   "kind": "ADJ",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Nie da się go przekonać, jest strasznie uparty.",
+   "exampleFr": "Impossible de le convaincre, il est terriblement têtu.",
+   "note": null,
+   "decks": [
+    "emotions"
+   ]
+  },
+  {
+   "key": "życzliwy",
+   "pl": "życzliwy",
+   "fr": "bienveillant",
+   "kind": "ADJ",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Sąsiedzi są dla nas bardzo życzliwi.",
+   "exampleFr": "Les voisins sont très bienveillants envers nous.",
+   "note": null,
+   "decks": [
+    "emotions"
+   ]
+  },
+  {
+   "key": "szczery",
+   "pl": "szczery",
+   "fr": "sincère, franc",
+   "kind": "ADJ",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Bądź ze mną szczery.",
+   "exampleFr": "Sois sincère avec moi.",
+   "note": null,
+   "decks": [
+    "emotions"
+   ]
+  },
+  {
+   "key": "zarozumiały",
+   "pl": "zarozumiały",
+   "fr": "prétentieux, arrogant",
+   "kind": "ADJ",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Nie lubię go, bo jest zarozumiały.",
+   "exampleFr": "Je ne l'aime pas parce qu'il est prétentieux.",
+   "note": null,
+   "decks": [
+    "emotions"
+   ]
+  },
+  {
+   "key": "wrażliwy",
+   "pl": "wrażliwy",
+   "fr": "sensible",
+   "kind": "ADJ",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Ona jest bardzo wrażliwa na krytykę.",
+   "exampleFr": "Elle est très sensible à la critique.",
+   "note": null,
+   "decks": [
+    "emotions"
+   ]
+  },
+  {
+   "key": "zdenerwowany",
+   "pl": "zdenerwowany",
+   "fr": "nerveux, énervé",
+   "kind": "ADJ",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Przed rozmową o pracę był bardzo zdenerwowany.",
+   "exampleFr": "Avant l'entretien d'embauche, il était très nerveux.",
+   "note": null,
+   "decks": [
+    "emotions"
+   ]
+  },
+  {
+   "key": "zaskoczony",
+   "pl": "zaskoczony",
+   "fr": "surpris",
+   "kind": "ADJ",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Byłam zaskoczona jego decyzją.",
+   "exampleFr": "J'ai été surprise par sa décision.",
+   "note": null,
+   "decks": [
+    "emotions"
+   ]
+  },
+  {
+   "key": "rozczarowany",
+   "pl": "rozczarowany",
+   "fr": "déçu",
+   "kind": "ADJ",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Kibice są rozczarowani wynikiem meczu.",
+   "exampleFr": "Les supporters sont déçus du résultat du match.",
+   "note": null,
+   "decks": [
+    "emotions"
+   ]
+  },
+  {
+   "key": "hojny",
+   "pl": "hojny",
+   "fr": "généreux",
+   "kind": "ADJ",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Mój dziadek był bardzo hojnym człowiekiem.",
+   "exampleFr": "Mon grand-père était un homme très généreux.",
+   "note": null,
+   "decks": [
+    "emotions"
+   ]
+  },
+  {
+   "key": "skąpy",
+   "pl": "skąpy",
+   "fr": "avare, radin",
+   "kind": "ADJ",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Jest tak skąpy, że nigdy nikomu nie stawia kawy.",
+   "exampleFr": "Il est si radin qu'il n'offre jamais de café à personne.",
+   "note": null,
+   "decks": [
+    "emotions"
+   ]
+  },
+  {
+   "key": "pracowity",
+   "pl": "pracowity",
+   "fr": "travailleur, assidu",
+   "kind": "ADJ",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "To pracowity uczeń, zawsze odrabia lekcje.",
+   "exampleFr": "C'est un élève travailleur, il fait toujours ses devoirs.",
+   "note": null,
+   "decks": [
+    "emotions"
+   ]
+  },
+  {
+   "key": "zmartwiony",
+   "pl": "zmartwiony",
+   "fr": "inquiet, soucieux",
+   "kind": "ADJ",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Dlaczego jesteś taki zmartwiony?",
+   "exampleFr": "Pourquoi es-tu si soucieux ?",
+   "note": null,
+   "decks": [
+    "emotions"
+   ]
+  },
+  {
+   "key": "martwić się",
+   "pl": "martwić się",
+   "fr": "s'inquiéter",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "zmartwić się",
+   "examplePl": "Mama zawsze się o nas martwi.",
+   "exampleFr": "Maman s'inquiète toujours pour nous.",
+   "note": "martwić się o + accusatif",
+   "decks": [
+    "emotions"
+   ]
+  },
+  {
+   "key": "obrażać się",
+   "pl": "obrażać się",
+   "fr": "se vexer, se fâcher",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "obrazić się",
+   "examplePl": "Obraziła się na mnie bez powodu.",
+   "exampleFr": "Elle s'est fâchée contre moi sans raison.",
+   "note": "obrażać się na + accusatif",
+   "decks": [
+    "emotions"
+   ]
+  },
+  {
+   "key": "wybaczać",
+   "pl": "wybaczać",
+   "fr": "pardonner",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "wybaczyć",
+   "examplePl": "Nigdy mu tego nie wybaczę.",
+   "exampleFr": "Je ne le lui pardonnerai jamais.",
+   "note": "wybaczać komuś coś (datif + accusatif ; génitif après négation)",
+   "decks": [
+    "emotions"
+   ]
+  },
+  {
+   "key": "uspokajać się",
+   "pl": "uspokajać się",
+   "fr": "se calmer",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "uspokoić się",
+   "examplePl": "Usiądź i spróbuj się uspokoić.",
+   "exampleFr": "Assieds-toi et essaie de te calmer.",
+   "note": null,
+   "decks": [
+    "emotions"
+   ]
+  },
+  {
+   "key": "mam tego dość",
+   "pl": "Mam tego dość!",
+   "fr": "J'en ai assez !",
+   "kind": "PHRASE",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Mam tego dość! Wychodzę.",
+   "exampleFr": "J'en ai assez ! Je m'en vais.",
+   "note": null,
+   "decks": [
+    "emotions"
+   ]
+  },
+  {
+   "key": "nie przejmuj się",
+   "pl": "Nie przejmuj się.",
+   "fr": "Ne t'en fais pas.",
+   "kind": "PHRASE",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Nie przejmuj się, to tylko jeden zły dzień.",
+   "exampleFr": "Ne t'en fais pas, ce n'est qu'une mauvaise journée.",
+   "note": null,
+   "decks": [
+    "emotions"
+   ]
+  },
+  {
+   "key": "jest mi przykro",
+   "pl": "Jest mi przykro.",
+   "fr": "Je suis désolé.",
+   "kind": "PHRASE",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Jest mi przykro, że tak wyszło.",
+   "exampleFr": "Je suis désolé que ça se soit passé comme ça.",
+   "note": null,
+   "decks": [
+    "emotions"
+   ]
+  },
+  {
+   "key": "trzymam kciuki",
+   "pl": "Trzymam kciuki!",
+   "fr": "Je croise les doigts !",
+   "kind": "PHRASE",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Jutro masz egzamin? Trzymam kciuki!",
+   "exampleFr": "Tu as un examen demain ? Je croise les doigts pour toi !",
+   "note": null,
+   "decks": [
+    "emotions"
+   ]
+  },
+  {
+   "key": "mam doła",
+   "pl": "Mam doła.",
+   "fr": "J'ai le cafard.",
+   "kind": "PHRASE",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Od rana mam doła, nic mi się nie chce.",
+   "exampleFr": "J'ai le cafard depuis ce matin, je n'ai envie de rien.",
+   "note": "familier",
+   "decks": [
+    "emotions"
+   ]
+  },
+  {
+   "key": "wszystko mi jedno",
+   "pl": "Wszystko mi jedno.",
+   "fr": "Ça m'est égal.",
+   "kind": "PHRASE",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Pizza czy makaron? Wszystko mi jedno.",
+   "exampleFr": "Pizza ou pâtes ? Ça m'est égal.",
+   "note": null,
+   "decks": [
+    "emotions"
+   ]
+  },
+  {
+   "key": "wiadomość",
+   "pl": "wiadomość",
+   "fr": "la nouvelle, le message",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Usłyszałem tę wiadomość w radiu.",
+   "exampleFr": "J'ai entendu cette nouvelle à la radio.",
+   "note": null,
+   "decks": [
+    "societe"
+   ]
+  },
+  {
+   "key": "dziennikarz",
+   "pl": "dziennikarz",
+   "fr": "le journaliste",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Dziennikarz zadał ministrowi trudne pytanie.",
+   "exampleFr": "Le journaliste a posé une question difficile au ministre.",
+   "note": null,
+   "decks": [
+    "societe"
+   ]
+  },
+  {
+   "key": "czasopismo",
+   "pl": "czasopismo",
+   "fr": "la revue, le magazine",
+   "kind": "NOUN",
+   "gender": "N",
+   "plPerfective": null,
+   "examplePl": "Prenumeruję czasopismo popularnonaukowe.",
+   "exampleFr": "Je suis abonné à une revue de vulgarisation scientifique.",
+   "note": null,
+   "decks": [
+    "societe"
+   ]
+  },
+  {
+   "key": "artykuł",
+   "pl": "artykuł",
+   "fr": "l'article",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Przeczytałam ciekawy artykuł o klimacie.",
+   "exampleFr": "J'ai lu un article intéressant sur le climat.",
+   "note": null,
+   "decks": [
+    "societe"
+   ]
+  },
+  {
+   "key": "nagłówek",
+   "pl": "nagłówek",
+   "fr": "le titre (d'un article), la manchette",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Ten nagłówek był bardzo sensacyjny.",
+   "exampleFr": "Ce titre était très sensationnaliste.",
+   "note": null,
+   "decks": [
+    "societe"
+   ]
+  },
+  {
+   "key": "reklama",
+   "pl": "reklama",
+   "fr": "la publicité",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Ta reklama jest wszędzie w internecie.",
+   "exampleFr": "Cette publicité est partout sur internet.",
+   "note": null,
+   "decks": [
+    "societe"
+   ]
+  },
+  {
+   "key": "sondaż",
+   "pl": "sondaż",
+   "fr": "le sondage",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Według najnowszego sondażu partia traci poparcie.",
+   "exampleFr": "Selon le dernier sondage, le parti perd du soutien.",
+   "note": null,
+   "decks": [
+    "societe"
+   ]
+  },
+  {
+   "key": "kampania wyborcza",
+   "pl": "kampania wyborcza",
+   "fr": "la campagne électorale",
+   "kind": "PHRASE",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Kampania wyborcza trwa już od miesiąca.",
+   "exampleFr": "La campagne électorale dure depuis déjà un mois.",
+   "note": "les élections = « wybory » (pluriel uniquement)",
+   "decks": [
+    "societe"
+   ]
+  },
+  {
+   "key": "rząd",
+   "pl": "rząd",
+   "fr": "le gouvernement",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Rząd ogłosił nowe przepisy.",
+   "exampleFr": "Le gouvernement a annoncé de nouvelles réglementations.",
+   "note": null,
+   "decks": [
+    "societe"
+   ]
+  },
+  {
+   "key": "społeczeństwo",
+   "pl": "społeczeństwo",
+   "fr": "la société",
+   "kind": "NOUN",
+   "gender": "N",
+   "plPerfective": null,
+   "examplePl": "Starzejące się społeczeństwo to duże wyzwanie.",
+   "exampleFr": "Une société vieillissante est un grand défi.",
+   "note": "la société au sens de communauté ; une entreprise se dit « firma » ou « spółka »",
+   "decks": [
+    "societe"
+   ]
+  },
+  {
+   "key": "obywatel",
+   "pl": "obywatel",
+   "fr": "le citoyen",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Każdy obywatel ma prawo głosu.",
+   "exampleFr": "Chaque citoyen a le droit de vote.",
+   "note": null,
+   "decks": [
+    "societe"
+   ]
+  },
+  {
+   "key": "ustawa",
+   "pl": "ustawa",
+   "fr": "la loi",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Sejm uchwalił nową ustawę.",
+   "exampleFr": "La Diète a adopté une nouvelle loi.",
+   "note": null,
+   "decks": [
+    "societe"
+   ]
+  },
+  {
+   "key": "bezrobocie",
+   "pl": "bezrobocie",
+   "fr": "le chômage",
+   "kind": "NOUN",
+   "gender": "N",
+   "plPerfective": null,
+   "examplePl": "Bezrobocie w regionie spadło.",
+   "exampleFr": "Le chômage a baissé dans la région.",
+   "note": null,
+   "decks": [
+    "societe"
+   ]
+  },
+  {
+   "key": "nierówność",
+   "pl": "nierówność",
+   "fr": "l'inégalité",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Nierówność dochodów ciągle rośnie.",
+   "exampleFr": "L'inégalité des revenus ne cesse de croître.",
+   "note": null,
+   "decks": [
+    "societe"
+   ]
+  },
+  {
+   "key": "środowisko",
+   "pl": "środowisko",
+   "fr": "l'environnement",
+   "kind": "NOUN",
+   "gender": "N",
+   "plPerfective": null,
+   "examplePl": "Wszyscy musimy chronić środowisko.",
+   "exampleFr": "Nous devons tous protéger l'environnement.",
+   "note": "aussi « le milieu »",
+   "decks": [
+    "societe",
+    "nature"
+   ]
+  },
+  {
+   "key": "zmiany klimatu",
+   "pl": "zmiany klimatu",
+   "fr": "le changement climatique",
+   "kind": "PHRASE",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Zmiany klimatu dotyczą nas wszystkich.",
+   "exampleFr": "Le changement climatique nous concerne tous.",
+   "note": "au pluriel en polonais",
+   "decks": [
+    "societe",
+    "nature"
+   ]
+  },
+  {
+   "key": "rzecznik",
+   "pl": "rzecznik",
+   "fr": "le porte-parole",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Rzecznik rządu odmówił komentarza.",
+   "exampleFr": "Le porte-parole du gouvernement a refusé de commenter.",
+   "note": null,
+   "decks": [
+    "societe"
+   ]
+  },
+  {
+   "key": "widz",
+   "pl": "widz",
+   "fr": "le spectateur, le téléspectateur",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Ten serial przyciągnął wielu widzów.",
+   "exampleFr": "Cette série a attiré de nombreux téléspectateurs.",
+   "note": null,
+   "decks": [
+    "societe"
+   ]
+  },
+  {
+   "key": "dezinformacja",
+   "pl": "dezinformacja",
+   "fr": "la désinformation",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Dezinformacja szybko rozprzestrzenia się w sieci.",
+   "exampleFr": "La désinformation se propage vite sur internet.",
+   "note": null,
+   "decks": [
+    "societe"
+   ]
+  },
+  {
+   "key": "prywatność",
+   "pl": "prywatność",
+   "fr": "la vie privée",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Dbam o swoją prywatność w internecie.",
+   "exampleFr": "Je fais attention à ma vie privée sur internet.",
+   "note": null,
+   "decks": [
+    "societe"
+   ]
+  },
+  {
+   "key": "wolność słowa",
+   "pl": "wolność słowa",
+   "fr": "la liberté d'expression",
+   "kind": "PHRASE",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Wolność słowa to podstawa demokracji.",
+   "exampleFr": "La liberté d'expression est le fondement de la démocratie.",
+   "note": null,
+   "decks": [
+    "societe"
+   ]
+  },
+  {
+   "key": "media społecznościowe",
+   "pl": "media społecznościowe",
+   "fr": "les réseaux sociaux",
+   "kind": "PHRASE",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Spędzam za dużo czasu w mediach społecznościowych.",
+   "exampleFr": "Je passe trop de temps sur les réseaux sociaux.",
+   "note": "s'emploie au pluriel ; « w mediach społecznościowych » = sur les réseaux sociaux",
+   "decks": [
+    "societe"
+   ]
+  },
+  {
+   "key": "sztuczna inteligencja",
+   "pl": "sztuczna inteligencja",
+   "fr": "l'intelligence artificielle",
+   "kind": "PHRASE",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Sztuczna inteligencja zmienia rynek pracy.",
+   "exampleFr": "L'intelligence artificielle transforme le marché du travail.",
+   "note": null,
+   "decks": [
+    "societe"
+   ]
+  },
+  {
+   "key": "aplikacja",
+   "pl": "aplikacja",
+   "fr": "l'application",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Pobrałem nową aplikację do nauki języków.",
+   "exampleFr": "J'ai téléchargé une nouvelle application pour apprendre les langues.",
+   "note": null,
+   "decks": [
+    "societe"
+   ]
+  },
+  {
+   "key": "hasło",
+   "pl": "hasło",
+   "fr": "le mot de passe",
+   "kind": "NOUN",
+   "gender": "N",
+   "plPerfective": null,
+   "examplePl": "Zapomniałam hasła do poczty.",
+   "exampleFr": "J'ai oublié le mot de passe de ma messagerie.",
+   "note": "signifie aussi « slogan »",
+   "decks": [
+    "societe"
+   ]
+  },
+  {
+   "key": "użytkownik",
+   "pl": "użytkownik",
+   "fr": "l'utilisateur",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Użytkownik musi zaakceptować regulamin.",
+   "exampleFr": "L'utilisateur doit accepter les conditions d'utilisation.",
+   "note": null,
+   "decks": [
+    "societe"
+   ]
+  },
+  {
+   "key": "urządzenie",
+   "pl": "urządzenie",
+   "fr": "l'appareil",
+   "kind": "NOUN",
+   "gender": "N",
+   "plPerfective": null,
+   "examplePl": "To urządzenie działa na baterie.",
+   "exampleFr": "Cet appareil fonctionne à piles.",
+   "note": null,
+   "decks": [
+    "societe"
+   ]
+  },
+  {
+   "key": "ładowarka",
+   "pl": "ładowarka",
+   "fr": "le chargeur",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Czy masz ładowarkę do telefonu?",
+   "exampleFr": "As-tu un chargeur de téléphone ?",
+   "note": null,
+   "decks": [
+    "societe"
+   ]
+  },
+  {
+   "key": "sieć",
+   "pl": "sieć",
+   "fr": "le réseau",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Sieć komórkowa jest dziś przeciążona.",
+   "exampleFr": "Le réseau mobile est surchargé aujourd'hui.",
+   "note": "« w sieci » = sur internet",
+   "decks": [
+    "societe"
+   ]
+  },
+  {
+   "key": "zasięg",
+   "pl": "zasięg",
+   "fr": "la couverture réseau, la portée",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "W tej wsi nie mam zasięgu.",
+   "exampleFr": "Dans ce village, je n'ai pas de réseau.",
+   "note": null,
+   "decks": [
+    "societe"
+   ]
+  },
+  {
+   "key": "plik",
+   "pl": "plik",
+   "fr": "le fichier",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Wyślij mi ten plik mailem.",
+   "exampleFr": "Envoie-moi ce fichier par mail.",
+   "note": null,
+   "decks": [
+    "societe"
+   ]
+  },
+  {
+   "key": "aktualny",
+   "pl": "aktualny",
+   "fr": "actuel, d'actualité, à jour",
+   "kind": "ADJ",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Czy ta informacja jest jeszcze aktualna?",
+   "exampleFr": "Cette information est-elle encore d'actualité ?",
+   "note": null,
+   "decks": [
+    "societe"
+   ]
+  },
+  {
+   "key": "bezpłatny",
+   "pl": "bezpłatny",
+   "fr": "gratuit",
+   "kind": "ADJ",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Ta aplikacja jest całkowicie bezpłatna.",
+   "exampleFr": "Cette application est entièrement gratuite.",
+   "note": null,
+   "decks": [
+    "societe"
+   ]
+  },
+  {
+   "key": "wiarygodny",
+   "pl": "wiarygodny",
+   "fr": "fiable, crédible",
+   "kind": "ADJ",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "To nie jest wiarygodne źródło.",
+   "exampleFr": "Ce n'est pas une source fiable.",
+   "note": null,
+   "decks": [
+    "societe"
+   ]
+  },
+  {
+   "key": "społeczny",
+   "pl": "społeczny",
+   "fr": "social",
+   "kind": "ADJ",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "To poważny problem społeczny.",
+   "exampleFr": "C'est un grave problème social.",
+   "note": null,
+   "decks": [
+    "societe"
+   ]
+  },
+  {
+   "key": "pobierać",
+   "pl": "pobierać",
+   "fr": "télécharger",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "pobrać",
+   "examplePl": "Właśnie pobieram aktualizację systemu.",
+   "exampleFr": "Je suis en train de télécharger la mise à jour du système.",
+   "note": null,
+   "decks": [
+    "societe"
+   ]
+  },
+  {
+   "key": "udostępniać",
+   "pl": "udostępniać",
+   "fr": "partager",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "udostępnić",
+   "examplePl": "Udostępnił zdjęcia znajomym.",
+   "exampleFr": "Il a partagé les photos avec ses amis.",
+   "note": null,
+   "decks": [
+    "societe"
+   ]
+  },
+  {
+   "key": "głosować",
+   "pl": "głosować",
+   "fr": "voter",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "zagłosować",
+   "examplePl": "Na kogo zagłosujesz w niedzielę?",
+   "exampleFr": "Pour qui vas-tu voter dimanche ?",
+   "note": "głosować na + accusatif",
+   "decks": [
+    "societe"
+   ]
+  },
+  {
+   "key": "ogłaszać",
+   "pl": "ogłaszać",
+   "fr": "annoncer",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "ogłosić",
+   "examplePl": "Firma ogłosiła wyniki finansowe.",
+   "exampleFr": "L'entreprise a annoncé ses résultats financiers.",
+   "note": null,
+   "decks": [
+    "societe"
+   ]
+  },
+  {
+   "key": "zapisywać",
+   "pl": "zapisywać",
+   "fr": "enregistrer, sauvegarder",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "zapisać",
+   "examplePl": "Nie zapomnij zapisać pliku!",
+   "exampleFr": "N'oublie pas d'enregistrer le fichier !",
+   "note": "aussi « noter » ; zapisać się = s'inscrire",
+   "decks": [
+    "societe"
+   ]
+  },
+  {
+   "key": "logować się",
+   "pl": "logować się",
+   "fr": "se connecter",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "zalogować się",
+   "examplePl": "Nie mogę się zalogować do bankowości internetowej.",
+   "exampleFr": "Je n'arrive pas à me connecter à ma banque en ligne.",
+   "note": null,
+   "decks": [
+    "societe"
+   ]
+  },
+  {
+   "key": "relacjonować",
+   "pl": "relacjonować",
+   "fr": "couvrir (un événement), rendre compte",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "zrelacjonować",
+   "examplePl": "Telewizja relacjonuje protesty na żywo.",
+   "exampleFr": "La télévision couvre les manifestations en direct.",
+   "note": null,
+   "decks": [
+    "societe"
+   ]
+  },
+  {
+   "key": "burza",
+   "pl": "burza",
+   "fr": "l'orage",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "W nocy była silna burza z piorunami.",
+   "exampleFr": "Cette nuit, il y a eu un violent orage.",
+   "note": null,
+   "decks": [
+    "nature"
+   ]
+  },
+  {
+   "key": "piorun",
+   "pl": "piorun",
+   "fr": "la foudre",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Piorun uderzył w stare drzewo.",
+   "exampleFr": "La foudre est tombée sur un vieil arbre.",
+   "note": null,
+   "decks": [
+    "nature"
+   ]
+  },
+  {
+   "key": "mgła",
+   "pl": "mgła",
+   "fr": "le brouillard",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Rano nad jeziorem unosiła się gęsta mgła.",
+   "exampleFr": "Le matin, un épais brouillard flottait au-dessus du lac.",
+   "note": null,
+   "decks": [
+    "nature"
+   ]
+  },
+  {
+   "key": "ulewa",
+   "pl": "ulewa",
+   "fr": "l'averse",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "W drodze do domu złapała nas ulewa.",
+   "exampleFr": "Sur le chemin du retour, nous avons été surpris par une averse.",
+   "note": "pluie battante et soudaine",
+   "decks": [
+    "nature"
+   ]
+  },
+  {
+   "key": "upał",
+   "pl": "upał",
+   "fr": "la forte chaleur",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "W lipcu upał był nie do zniesienia.",
+   "exampleFr": "En juillet, la chaleur était insupportable.",
+   "note": "la canicule : fala upałów",
+   "decks": [
+    "nature"
+   ]
+  },
+  {
+   "key": "mróz",
+   "pl": "mróz",
+   "fr": "le gel",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Wczoraj w nocy był silny mróz.",
+   "exampleFr": "La nuit dernière, il a fortement gelé.",
+   "note": "froid sous zéro",
+   "decks": [
+    "nature"
+   ]
+  },
+  {
+   "key": "szron",
+   "pl": "szron",
+   "fr": "le givre",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Rano trawa była pokryta szronem.",
+   "exampleFr": "Le matin, l'herbe était couverte de givre.",
+   "note": null,
+   "decks": [
+    "nature"
+   ]
+  },
+  {
+   "key": "prognoza pogody",
+   "pl": "prognoza pogody",
+   "fr": "les prévisions météo",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Według prognozy pogody jutro będzie padać.",
+   "exampleFr": "D'après la météo, il va pleuvoir demain.",
+   "note": null,
+   "decks": [
+    "nature"
+   ]
+  },
+  {
+   "key": "zachmurzenie",
+   "pl": "zachmurzenie",
+   "fr": "la couverture nuageuse",
+   "kind": "NOUN",
+   "gender": "N",
+   "plPerfective": null,
+   "examplePl": "Na jutro zapowiadają duże zachmurzenie.",
+   "exampleFr": "Pour demain, on annonce un ciel très nuageux.",
+   "note": null,
+   "decks": [
+    "nature"
+   ]
+  },
+  {
+   "key": "tęcza",
+   "pl": "tęcza",
+   "fr": "l'arc-en-ciel",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Po deszczu na niebie pojawiła się tęcza.",
+   "exampleFr": "Après la pluie, un arc-en-ciel est apparu dans le ciel.",
+   "note": null,
+   "decks": [
+    "nature"
+   ]
+  },
+  {
+   "key": "susza",
+   "pl": "susza",
+   "fr": "la sécheresse",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Tegoroczna susza zniszczyła dużą część plonów.",
+   "exampleFr": "La sécheresse de cette année a détruit une grande partie des récoltes.",
+   "note": null,
+   "decks": [
+    "nature"
+   ]
+  },
+  {
+   "key": "powódź",
+   "pl": "powódź",
+   "fr": "l'inondation",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Powódź zalała całą wieś.",
+   "exampleFr": "L'inondation a submergé tout le village.",
+   "note": null,
+   "decks": [
+    "nature"
+   ]
+  },
+  {
+   "key": "klimat",
+   "pl": "klimat",
+   "fr": "le climat",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Klimat w Polsce staje się coraz cieplejszy.",
+   "exampleFr": "Le climat en Pologne devient de plus en plus chaud.",
+   "note": null,
+   "decks": [
+    "nature"
+   ]
+  },
+  {
+   "key": "zanieczyszczenie",
+   "pl": "zanieczyszczenie",
+   "fr": "la pollution",
+   "kind": "NOUN",
+   "gender": "N",
+   "plPerfective": null,
+   "examplePl": "Zimą zanieczyszczenie powietrza w Krakowie jest bardzo wysokie.",
+   "exampleFr": "En hiver, la pollution de l'air à Cracovie est très élevée.",
+   "note": null,
+   "decks": [
+    "nature"
+   ]
+  },
+  {
+   "key": "przyroda",
+   "pl": "przyroda",
+   "fr": "la nature",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Lubię spędzać weekendy na łonie przyrody.",
+   "exampleFr": "J'aime passer mes week-ends en pleine nature.",
+   "note": "na łonie przyrody : en pleine nature",
+   "decks": [
+    "nature"
+   ]
+  },
+  {
+   "key": "puszcza",
+   "pl": "puszcza",
+   "fr": "la forêt primaire",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Puszcza Białowieska jest jednym z ostatnich lasów pierwotnych w Europie.",
+   "exampleFr": "La forêt de Białowieża est l'une des dernières forêts primaires d'Europe.",
+   "note": "grande forêt sauvage, ≠ las (forêt ordinaire)",
+   "decks": [
+    "nature"
+   ]
+  },
+  {
+   "key": "łąka",
+   "pl": "łąka",
+   "fr": "la prairie",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Krowy pasą się na łące.",
+   "exampleFr": "Les vaches paissent dans la prairie.",
+   "note": null,
+   "decks": [
+    "nature"
+   ]
+  },
+  {
+   "key": "wzgórze",
+   "pl": "wzgórze",
+   "fr": "la colline",
+   "kind": "NOUN",
+   "gender": "N",
+   "plPerfective": null,
+   "examplePl": "Ze wzgórza rozciąga się piękny widok na dolinę.",
+   "exampleFr": "De la colline, on a une belle vue sur la vallée.",
+   "note": null,
+   "decks": [
+    "nature"
+   ]
+  },
+  {
+   "key": "dolina",
+   "pl": "dolina",
+   "fr": "la vallée",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Rzeka płynie przez szeroką dolinę.",
+   "exampleFr": "La rivière traverse une large vallée.",
+   "note": null,
+   "decks": [
+    "nature"
+   ]
+  },
+  {
+   "key": "brzeg",
+   "pl": "brzeg",
+   "fr": "la rive",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Usiedliśmy na brzegu rzeki.",
+   "exampleFr": "Nous nous sommes assis au bord de la rivière.",
+   "note": "aussi « le bord », « la côte »",
+   "decks": [
+    "nature"
+   ]
+  },
+  {
+   "key": "jaskinia",
+   "pl": "jaskinia",
+   "fr": "la grotte",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "W Tatrach jest wiele jaskiń.",
+   "exampleFr": "Il y a beaucoup de grottes dans les Tatras.",
+   "note": null,
+   "decks": [
+    "nature"
+   ]
+  },
+  {
+   "key": "szczyt",
+   "pl": "szczyt",
+   "fr": "le sommet",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Weszliśmy na szczyt przed południem.",
+   "exampleFr": "Nous avons atteint le sommet avant midi.",
+   "note": null,
+   "decks": [
+    "nature"
+   ]
+  },
+  {
+   "key": "krajobraz",
+   "pl": "krajobraz",
+   "fr": "le paysage",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Krajobraz Mazur jest wyjątkowo malowniczy.",
+   "exampleFr": "Le paysage de la Mazurie est particulièrement pittoresque.",
+   "note": null,
+   "decks": [
+    "nature"
+   ]
+  },
+  {
+   "key": "gatunek",
+   "pl": "gatunek",
+   "fr": "l'espèce",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "Ten gatunek ptaków jest zagrożony wyginięciem.",
+   "exampleFr": "Cette espèce d'oiseau est menacée d'extinction.",
+   "note": "aussi « le genre » (film, musique)",
+   "decks": [
+    "nature"
+   ]
+  },
+  {
+   "key": "chroniony",
+   "pl": "chroniony",
+   "fr": "protégé",
+   "kind": "ADJ",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Wilk jest w Polsce gatunkiem chronionym.",
+   "exampleFr": "En Pologne, le loup est une espèce protégée.",
+   "note": null,
+   "decks": [
+    "nature"
+   ]
+  },
+  {
+   "key": "pochmurny",
+   "pl": "pochmurny",
+   "fr": "nuageux",
+   "kind": "ADJ",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Dzień był pochmurny i chłodny.",
+   "exampleFr": "La journée était nuageuse et fraîche.",
+   "note": null,
+   "decks": [
+    "nature"
+   ]
+  },
+  {
+   "key": "wilgotny",
+   "pl": "wilgotny",
+   "fr": "humide",
+   "kind": "ADJ",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Nad morzem powietrze jest bardzo wilgotne.",
+   "exampleFr": "Au bord de la mer, l'air est très humide.",
+   "note": null,
+   "decks": [
+    "nature"
+   ]
+  },
+  {
+   "key": "duszny",
+   "pl": "duszny",
+   "fr": "lourd (temps étouffant)",
+   "kind": "ADJ",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Był duszny wieczór, zanosiło się na burzę.",
+   "exampleFr": "C'était une soirée lourde, un orage se préparait.",
+   "note": null,
+   "decks": [
+    "nature"
+   ]
+  },
+  {
+   "key": "leje jak z cebra",
+   "pl": "leje jak z cebra",
+   "fr": "il pleut des cordes",
+   "kind": "PHRASE",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Nie wychodź teraz, leje jak z cebra!",
+   "exampleFr": "Ne sors pas maintenant, il pleut des cordes !",
+   "note": null,
+   "decks": [
+    "nature"
+   ]
+  },
+  {
+   "key": "zanosi się na deszcz",
+   "pl": "zanosi się na deszcz",
+   "fr": "on dirait qu'il va pleuvoir",
+   "kind": "PHRASE",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Weź parasol, zanosi się na deszcz.",
+   "exampleFr": "Prends un parapluie, on dirait qu'il va pleuvoir.",
+   "note": "zanosić się na + acc. : s'annoncer",
+   "decks": [
+    "nature"
+   ]
+  },
+  {
+   "key": "zanieczyszczać",
+   "pl": "zanieczyszczać",
+   "fr": "polluer",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "zanieczyścić",
+   "examplePl": "Ta fabryka zanieczyszcza rzekę.",
+   "exampleFr": "Cette usine pollue la rivière.",
+   "note": null,
+   "decks": [
+    "nature"
+   ]
+  },
+  {
+   "key": "chronić",
+   "pl": "chronić",
+   "fr": "protéger",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "ochronić",
+   "examplePl": "Park narodowy chroni rzadkie gatunki roślin.",
+   "exampleFr": "Le parc national protège des espèces de plantes rares.",
+   "note": "chronić przed + instr. : protéger de",
+   "decks": [
+    "nature"
+   ]
+  },
+  {
+   "key": "segregować",
+   "pl": "segregować",
+   "fr": "trier (les déchets)",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "posegregować",
+   "examplePl": "W naszym bloku wszyscy segregują śmieci.",
+   "exampleFr": "Dans notre immeuble, tout le monde trie ses déchets.",
+   "note": null,
+   "decks": [
+    "nature"
+   ]
+  },
+  {
+   "key": "marznąć",
+   "pl": "marznąć",
+   "fr": "avoir froid",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "zmarznąć",
+   "examplePl": "Ubierz się ciepło, bo zmarzniesz.",
+   "exampleFr": "Habille-toi chaudement, sinon tu vas avoir froid.",
+   "note": "aussi « geler »",
+   "decks": [
+    "nature"
+   ]
+  },
+  {
+   "key": "topnieć",
+   "pl": "topnieć",
+   "fr": "fondre",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "stopnieć",
+   "examplePl": "Wiosną śnieg w górach szybko topnieje.",
+   "exampleFr": "Au printemps, la neige fond vite en montagne.",
+   "note": null,
+   "decks": [
+    "nature"
+   ]
+  },
+  {
+   "key": "przejaśniać się",
+   "pl": "przejaśniać się",
+   "fr": "s'éclaircir",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "przejaśnić się",
+   "examplePl": "Po południu niebo się przejaśniło.",
+   "exampleFr": "L'après-midi, le ciel s'est éclairci.",
+   "note": "se dit du ciel, du temps",
+   "decks": [
+    "nature"
+   ]
+  },
+  {
+   "key": "wymierać",
+   "pl": "wymierać",
+   "fr": "s'éteindre (espèce)",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "wymrzeć",
+   "examplePl": "Wiele gatunków owadów powoli wymiera.",
+   "exampleFr": "De nombreuses espèces d'insectes disparaissent peu à peu.",
+   "note": null,
+   "decks": [
+    "nature"
+   ]
+  },
+  {
+   "key": "doba",
+   "pl": "doba",
+   "fr": "jour (24 heures)",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Recepcja hotelu jest czynna całą dobę.",
+   "exampleFr": "La réception de l'hôtel est ouverte 24 heures sur 24.",
+   "note": "Période de 24 heures ; « całą dobę » = 24 h/24.",
+   "decks": [
+    "connecteurs"
+   ]
+  },
+  {
+   "key": "pora",
+   "pl": "pora",
+   "fr": "moment, heure (propice)",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Już pora wracać do domu.",
+   "exampleFr": "Il est temps de rentrer à la maison.",
+   "note": "« pora roku » = saison.",
+   "decks": [
+    "connecteurs"
+   ]
+  },
+  {
+   "key": "chwila",
+   "pl": "chwila",
+   "fr": "instant",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Masz chwilę? Chciałbym o coś zapytać.",
+   "exampleFr": "Tu as un instant ? J'aimerais te demander quelque chose.",
+   "note": null,
+   "decks": [
+    "connecteurs"
+   ]
+  },
+  {
+   "key": "północ",
+   "pl": "północ",
+   "fr": "minuit",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Wróciliśmy do domu po północy.",
+   "exampleFr": "Nous sommes rentrés après minuit.",
+   "note": "Signifie aussi « le nord ».",
+   "decks": [
+    "connecteurs"
+   ]
+  },
+  {
+   "key": "południe",
+   "pl": "południe",
+   "fr": "midi",
+   "kind": "NOUN",
+   "gender": "N",
+   "plPerfective": null,
+   "examplePl": "Spotkajmy się w południe przed biurem.",
+   "exampleFr": "Retrouvons-nous à midi devant le bureau.",
+   "note": "Signifie aussi « le sud ».",
+   "decks": [
+    "connecteurs"
+   ]
+  },
+  {
+   "key": "przyszłość",
+   "pl": "przyszłość",
+   "fr": "avenir",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "Nikt nie wie, co przyniesie przyszłość.",
+   "exampleFr": "Personne ne sait ce que l'avenir nous réserve.",
+   "note": null,
+   "decks": [
+    "connecteurs"
+   ]
+  },
+  {
+   "key": "przeszłość",
+   "pl": "przeszłość",
+   "fr": "passé",
+   "kind": "NOUN",
+   "gender": "F",
+   "plPerfective": null,
+   "examplePl": "To już przeszłość, nie myśl o tym.",
+   "exampleFr": "C'est du passé, n'y pense plus.",
+   "note": null,
+   "decks": [
+    "connecteurs"
+   ]
+  },
+  {
+   "key": "okres",
+   "pl": "okres",
+   "fr": "période",
+   "kind": "NOUN",
+   "gender": "M",
+   "plPerfective": null,
+   "examplePl": "W tym okresie mam bardzo dużo pracy.",
+   "exampleFr": "En cette période, j'ai énormément de travail.",
+   "note": null,
+   "decks": [
+    "connecteurs"
+   ]
+  },
+  {
+   "key": "zazwyczaj",
+   "pl": "zazwyczaj",
+   "fr": "d'habitude",
+   "kind": "OTHER",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Zazwyczaj wstaję o siódmej.",
+   "exampleFr": "D'habitude, je me lève à sept heures.",
+   "note": null,
+   "decks": [
+    "connecteurs"
+   ]
+  },
+  {
+   "key": "czasami",
+   "pl": "czasami",
+   "fr": "parfois",
+   "kind": "OTHER",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Czasami pracuję z domu.",
+   "exampleFr": "Parfois, je travaille de chez moi.",
+   "note": "Variante : « czasem ».",
+   "decks": [
+    "connecteurs"
+   ]
+  },
+  {
+   "key": "rzadko",
+   "pl": "rzadko",
+   "fr": "rarement",
+   "kind": "OTHER",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Rzadko chodzę do kina.",
+   "exampleFr": "Je vais rarement au cinéma.",
+   "note": null,
+   "decks": [
+    "connecteurs"
+   ]
+  },
+  {
+   "key": "nigdy",
+   "pl": "nigdy",
+   "fr": "jamais",
+   "kind": "OTHER",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Nigdy nie byłem w Gdańsku.",
+   "exampleFr": "Je ne suis jamais allé à Gdańsk.",
+   "note": "Toujours avec « nie » (double négation).",
+   "decks": [
+    "connecteurs"
+   ]
+  },
+  {
+   "key": "wkrótce",
+   "pl": "wkrótce",
+   "fr": "bientôt",
+   "kind": "OTHER",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Wkrótce otworzą nową linię tramwajową.",
+   "exampleFr": "Une nouvelle ligne de tram ouvrira bientôt.",
+   "note": null,
+   "decks": [
+    "connecteurs"
+   ]
+  },
+  {
+   "key": "niedawno",
+   "pl": "niedawno",
+   "fr": "récemment",
+   "kind": "OTHER",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Niedawno przeprowadziłem się do Krakowa.",
+   "exampleFr": "J'ai récemment déménagé à Cracovie.",
+   "note": null,
+   "decks": [
+    "connecteurs"
+   ]
+  },
+  {
+   "key": "wreszcie",
+   "pl": "wreszcie",
+   "fr": "enfin",
+   "kind": "OTHER",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Wreszcie jest piątek!",
+   "exampleFr": "Enfin vendredi !",
+   "note": null,
+   "decks": [
+    "connecteurs"
+   ]
+  },
+  {
+   "key": "nadal",
+   "pl": "nadal",
+   "fr": "toujours (encore maintenant)",
+   "kind": "OTHER",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Nadal mieszkam w tym samym mieszkaniu.",
+   "exampleFr": "J'habite toujours dans le même appartement.",
+   "note": "Continuité ; « toujours » au sens d'« à chaque fois » = « zawsze ».",
+   "decks": [
+    "connecteurs"
+   ]
+  },
+  {
+   "key": "dopiero",
+   "pl": "dopiero",
+   "fr": "seulement (pas avant)",
+   "kind": "OTHER",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Wrócę dopiero w poniedziałek.",
+   "exampleFr": "Je ne rentrerai que lundi.",
+   "note": "Indique que c'est plus tard (ou moins) que prévu.",
+   "decks": [
+    "connecteurs"
+   ]
+  },
+  {
+   "key": "natychmiast",
+   "pl": "natychmiast",
+   "fr": "immédiatement",
+   "kind": "OTHER",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Proszę natychmiast zadzwonić po lekarza.",
+   "exampleFr": "Appelez immédiatement un médecin, s'il vous plaît.",
+   "note": null,
+   "decks": [
+    "connecteurs"
+   ]
+  },
+  {
+   "key": "tymczasem",
+   "pl": "tymczasem",
+   "fr": "pendant ce temps, en attendant",
+   "kind": "OTHER",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Ja gotuję obiad, a ty tymczasem nakryj do stołu.",
+   "exampleFr": "Je prépare le déjeuner ; pendant ce temps, mets la table.",
+   "note": null,
+   "decks": [
+    "connecteurs"
+   ]
+  },
+  {
+   "key": "przedwczoraj",
+   "pl": "przedwczoraj",
+   "fr": "avant-hier",
+   "kind": "OTHER",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Przedwczoraj byłem u dentysty.",
+   "exampleFr": "Avant-hier, j'étais chez le dentiste.",
+   "note": null,
+   "decks": [
+    "connecteurs"
+   ]
+  },
+  {
+   "key": "pojutrze",
+   "pl": "pojutrze",
+   "fr": "après-demain",
+   "kind": "OTHER",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Wyjeżdżamy pojutrze rano.",
+   "exampleFr": "Nous partons après-demain matin.",
+   "note": null,
+   "decks": [
+    "connecteurs"
+   ]
+  },
+  {
+   "key": "wcześniej",
+   "pl": "wcześniej",
+   "fr": "plus tôt, auparavant",
+   "kind": "OTHER",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Dzisiaj muszę wyjść wcześniej z pracy.",
+   "exampleFr": "Aujourd'hui, je dois quitter le travail plus tôt.",
+   "note": null,
+   "decks": [
+    "connecteurs"
+   ]
+  },
+  {
+   "key": "później",
+   "pl": "później",
+   "fr": "plus tard",
+   "kind": "OTHER",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Zadzwonię do ciebie później.",
+   "exampleFr": "Je t'appellerai plus tard.",
+   "note": null,
+   "decks": [
+    "connecteurs"
+   ]
+  },
+  {
+   "key": "jednak",
+   "pl": "jednak",
+   "fr": "pourtant, cependant",
+   "kind": "OTHER",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Plan był dobry, jednak nie zadziałał.",
+   "exampleFr": "Le plan était bon ; pourtant, il n'a pas fonctionné.",
+   "note": null,
+   "decks": [
+    "connecteurs"
+   ]
+  },
+  {
+   "key": "chociaż",
+   "pl": "chociaż",
+   "fr": "même si",
+   "kind": "OTHER",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Poszedłem do pracy, chociaż byłem chory.",
+   "exampleFr": "Je suis allé au travail même si j'étais malade.",
+   "note": null,
+   "decks": [
+    "connecteurs"
+   ]
+  },
+  {
+   "key": "mimo że",
+   "pl": "mimo że",
+   "fr": "bien que",
+   "kind": "OTHER",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Mimo że padało, poszliśmy na spacer.",
+   "exampleFr": "Bien qu'il pleuve, nous sommes allés nous promener.",
+   "note": "Suivi de l'indicatif en polonais (pas de subjonctif).",
+   "decks": [
+    "connecteurs"
+   ]
+  },
+  {
+   "key": "dlatego",
+   "pl": "dlatego",
+   "fr": "c'est pourquoi",
+   "kind": "OTHER",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Byłem zmęczony, dlatego wcześnie poszedłem spać.",
+   "exampleFr": "J'étais fatigué, c'est pourquoi je me suis couché tôt.",
+   "note": null,
+   "decks": [
+    "connecteurs"
+   ]
+  },
+  {
+   "key": "ponieważ",
+   "pl": "ponieważ",
+   "fr": "parce que",
+   "kind": "OTHER",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Nie przyszedł, ponieważ był chory.",
+   "exampleFr": "Il n'est pas venu parce qu'il était malade.",
+   "note": "Plus soutenu que « bo ».",
+   "decks": [
+    "connecteurs"
+   ]
+  },
+  {
+   "key": "natomiast",
+   "pl": "natomiast",
+   "fr": "en revanche",
+   "kind": "OTHER",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Ja lubię kawę, natomiast moja żona woli herbatę.",
+   "exampleFr": "J'aime le café ; ma femme, en revanche, préfère le thé.",
+   "note": null,
+   "decks": [
+    "connecteurs"
+   ]
+  },
+  {
+   "key": "zanim",
+   "pl": "zanim",
+   "fr": "avant de, avant que",
+   "kind": "OTHER",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Zanim wyjdziesz, zamknij okno.",
+   "exampleFr": "Avant de sortir, ferme la fenêtre.",
+   "note": null,
+   "decks": [
+    "connecteurs"
+   ]
+  },
+  {
+   "key": "odkąd",
+   "pl": "odkąd",
+   "fr": "depuis que",
+   "kind": "OTHER",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Odkąd mieszkam w Krakowie, jeżdżę do pracy rowerem.",
+   "exampleFr": "Depuis que j'habite à Cracovie, je vais au travail à vélo.",
+   "note": null,
+   "decks": [
+    "connecteurs"
+   ]
+  },
+  {
+   "key": "w końcu",
+   "pl": "w końcu",
+   "fr": "finalement",
+   "kind": "PHRASE",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "W końcu znalazłem klucze.",
+   "exampleFr": "J'ai finalement trouvé les clés.",
+   "note": null,
+   "decks": [
+    "connecteurs"
+   ]
+  },
+  {
+   "key": "poza tym",
+   "pl": "poza tym",
+   "fr": "en plus, par ailleurs",
+   "kind": "PHRASE",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Jest już późno, a poza tym jestem zmęczony.",
+   "exampleFr": "Il est déjà tard, et en plus je suis fatigué.",
+   "note": null,
+   "decks": [
+    "connecteurs"
+   ]
+  },
+  {
+   "key": "na razie",
+   "pl": "na razie",
+   "fr": "pour l'instant",
+   "kind": "PHRASE",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Na razie wszystko idzie dobrze.",
+   "exampleFr": "Pour l'instant, tout va bien.",
+   "note": "Familier : aussi « à plus ! » pour se quitter.",
+   "decks": [
+    "connecteurs"
+   ]
+  },
+  {
+   "key": "od czasu do czasu",
+   "pl": "od czasu do czasu",
+   "fr": "de temps en temps",
+   "kind": "PHRASE",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Od czasu do czasu gramy razem w tenisa.",
+   "exampleFr": "De temps en temps, nous jouons au tennis ensemble.",
+   "note": null,
+   "decks": [
+    "connecteurs"
+   ]
+  },
+  {
+   "key": "z góry",
+   "pl": "z góry",
+   "fr": "d'avance",
+   "kind": "PHRASE",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Dziękuję z góry za pomoc.",
+   "exampleFr": "Merci d'avance pour votre aide.",
+   "note": null,
+   "decks": [
+    "connecteurs"
+   ]
+  },
+  {
+   "key": "przede wszystkim",
+   "pl": "przede wszystkim",
+   "fr": "avant tout, surtout",
+   "kind": "PHRASE",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Przede wszystkim musimy naprawić ten błąd.",
+   "exampleFr": "Avant tout, nous devons corriger ce bug.",
+   "note": null,
+   "decks": [
+    "connecteurs"
+   ]
+  },
+  {
+   "key": "raz w tygodniu",
+   "pl": "raz w tygodniu",
+   "fr": "une fois par semaine",
+   "kind": "PHRASE",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Chodzę na basen raz w tygodniu.",
+   "exampleFr": "Je vais à la piscine une fois par semaine.",
+   "note": "Aussi « raz na tydzień ».",
+   "decks": [
+    "connecteurs"
+   ]
+  },
+  {
+   "key": "zdążać",
+   "pl": "zdążać",
+   "fr": "arriver à temps, avoir le temps",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "zdążyć",
+   "examplePl": "Czy zdążymy na ostatni autobus?",
+   "exampleFr": "Est-ce qu'on arrivera à temps pour le dernier bus ?",
+   "note": "Le perfectif « zdążyć » est de loin le plus courant.",
+   "decks": [
+    "connecteurs"
+   ]
+  },
+  {
+   "key": "trwać",
+   "pl": "trwać",
+   "fr": "durer",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": null,
+   "examplePl": "Spotkanie trwało prawie dwie godziny.",
+   "exampleFr": "La réunion a duré presque deux heures.",
+   "note": "Pas de vrai partenaire perfectif ; « potrwać » = durer un certain temps (to potrwa = ça va prendre du temps).",
+   "decks": [
+    "connecteurs"
+   ]
+  },
+  {
+   "key": "przyspieszać",
+   "pl": "przyspieszać",
+   "fr": "accélérer",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "przyspieszyć",
+   "examplePl": "Kierowca przyspieszył na autostradzie.",
+   "exampleFr": "Le conducteur a accéléré sur l'autoroute.",
+   "note": null,
+   "decks": [
+    "connecteurs"
+   ]
+  }
+ ]
+}

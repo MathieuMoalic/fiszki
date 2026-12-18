@@ -58,7 +58,7 @@ class AppContainer(context: Context) {
     val wordService by lazy { WordService(wordRepository, cardRepository, transactionRunner, clock) }
     val proposalImporter by lazy { ProposalImporter(wordRepository, cardRepository, transactionRunner, clock) }
     val duplicateService by lazy {
-        DuplicateService(wordRepository, cardRepository, reviewLogRepository, duplicateDismissalRepository, transactionRunner)
+        DuplicateService(wordRepository, cardRepository, reviewLogRepository, duplicateDismissalRepository, transactionRunner, clock)
     }
     val starterDeckSeeder by lazy {
         StarterDeckSeeder(wordRepository, deckRepository, cardRepository, settingsRepository, transactionRunner, clock)

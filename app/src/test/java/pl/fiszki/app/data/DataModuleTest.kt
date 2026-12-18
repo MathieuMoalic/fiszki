@@ -42,7 +42,7 @@ class DataModuleTest {
     @Test
     fun bundledAssetLoadsAndStartupIsSafeToRepeat() = runTest {
         val module = module(null)
-        needsCore {
+        run {
             module.runStartupTasks { module.seeder() }
             val afterFirst = module.wordRepository.getAllWords().size
             module.runStartupTasks { module.seeder() }
@@ -53,7 +53,7 @@ class DataModuleTest {
     @Test
     fun startupSeedsANewerAsset() = runTest {
         val module = module("data/starter_deck_v1.json")
-        needsCore {
+        run {
             module.runStartupTasks { module.seeder() }
             assertEquals(6, module.wordRepository.getAllWords().size)
             assertEquals(1, module.settingsRepository.getSeededStarterVersion())

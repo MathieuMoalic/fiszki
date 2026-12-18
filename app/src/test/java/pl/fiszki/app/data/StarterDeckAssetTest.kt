@@ -30,7 +30,8 @@ class StarterDeckAssetTest {
 
     @Test
     fun bundledAssetIsStructurallyValid() {
-        assertTrue("version must not be negative", bundled.version >= 0)
+        assertTrue("the bundled deck must be built (scripts/build_starter_deck.py)", bundled.version >= 1)
+        assertTrue("starter deck too small: ${bundled.words.size}", bundled.words.size >= 400)
         val deckIds = bundled.decks.map { it.id }
         assertEquals("duplicate deck ids", deckIds.size, deckIds.toSet().size)
         assertTrue("blank deck name", bundled.decks.all { it.name.isNotBlank() && it.id.isNotBlank() })
@@ -52,7 +53,7 @@ class StarterDeckAssetTest {
     }
 
     @Test
-    fun bundledKeysAreNormalizedPolishAndThereAreNoExactDuplicates() = needsCore {
+    fun bundledKeysAreNormalizedPolishAndThereAreNoExactDuplicates() = run {
         val badKeys = bundled.words.filter { it.key != TextNormalizer.normalize(it.pl) }.map { "${it.key} vs ${it.pl}" }
         assertTrue("keys must be normalize(pl): $badKeys", badKeys.isEmpty())
 
