@@ -11,6 +11,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import pl.fiszki.app.ui.study.fakes.RegisterComponentActivityRule
 import pl.fiszki.app.ui.theme.FiszkiTheme
 import pl.fiszki.core.model.CardStateCounts
 import pl.fiszki.core.stats.DayCount
@@ -19,7 +20,10 @@ import pl.fiszki.core.stats.StudyStats
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], application = Application::class, qualifiers = "w411dp-h891dp-xxhdpi")
 class StatsScreenContentTest {
-    @get:Rule
+    @get:Rule(order = 0)
+    val registerActivity = RegisterComponentActivityRule()
+
+    @get:Rule(order = 1)
     val compose = createComposeRule()
 
     private fun stats(perDay: (Int) -> Int) = StudyStats(

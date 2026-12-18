@@ -3,6 +3,7 @@ package pl.fiszki.app.ui.stats
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.material3.MaterialTheme
@@ -72,6 +73,7 @@ fun ReviewsChart(days: List<DayCount>, modifier: Modifier = Modifier) {
             style = MaterialTheme.typography.labelLarge,
             color = if (selectedDay != null) selectedColor else MaterialTheme.colorScheme.onSurfaceVariant,
         )
+        Spacer(Modifier.height(12.dp))
         Canvas(
             Modifier
                 .fillMaxWidth()
@@ -140,10 +142,10 @@ fun ReviewsChart(days: List<DayCount>, modifier: Modifier = Modifier) {
     }
 }
 
-/** Rounds the chart's top up to 5, 10, 20, 25, 50, 100… so grid labels are round numbers. */
+/** Rounds the chart's top up to a round number (…, 25, 30, 40, 50, 60, 80, 100, 150…) for the grid labels. */
 internal fun niceCeiling(value: Int): Int {
     if (value <= 5) return 5
     var magnitude = 1
     while (magnitude * 10 < value) magnitude *= 10
-    return listOf(1.0, 2.0, 2.5, 5.0, 10.0).map { (it * magnitude).toInt() }.first { it >= value }
+    return listOf(1.0, 1.5, 2.0, 2.5, 3.0, 4.0, 5.0, 6.0, 8.0, 10.0).map { (it * magnitude).toInt() }.first { it >= value }
 }

@@ -52,3 +52,17 @@ object Samples {
         word = word,
     )
 }
+
+/**
+ * Registers ComponentActivity with Robolectric's package manager so Compose tests also run on the
+ * release unit-test variant, whose manifest lacks the debug-only ui-test-manifest activity.
+ * Must run before the compose rule: use `@get:Rule(order = 0)`.
+ */
+class RegisterComponentActivityRule : TestWatcher() {
+    override fun starting(description: Description) {
+        val context = androidx.test.core.app.ApplicationProvider.getApplicationContext<android.content.Context>()
+        org.robolectric.Shadows.shadowOf(context.packageManager).addActivityIfNotPresent(
+            android.content.ComponentName(context, androidx.activity.ComponentActivity::class.java),
+        )
+    }
+}

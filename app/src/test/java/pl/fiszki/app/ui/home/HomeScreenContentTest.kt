@@ -16,6 +16,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import pl.fiszki.app.ui.study.fakes.Samples
+import pl.fiszki.app.ui.study.fakes.RegisterComponentActivityRule
 import pl.fiszki.app.ui.theme.FiszkiTheme
 import pl.fiszki.core.model.Deck
 import pl.fiszki.core.model.DeckSelection
@@ -27,7 +28,10 @@ import pl.fiszki.core.study.TodayCounts
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], application = Application::class, qualifiers = "w411dp-h891dp-xxhdpi")
 class HomeScreenContentTest {
-    @get:Rule
+    @get:Rule(order = 0)
+    val registerActivity = RegisterComponentActivityRule()
+
+    @get:Rule(order = 1)
     val compose = createComposeRule()
 
     private val decks = listOf(
