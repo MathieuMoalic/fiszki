@@ -97,7 +97,7 @@ class HomeScreenContentTest {
                 )
             }
         }
-        compose.onNodeWithText("Tout est à jour. À demain !").assertDoesNotExist()
+        compose.onNodeWithText("Tout est à jour. À demain\u202F!").assertDoesNotExist()
         compose.onNodeWithText("Ces paquets sont vides", substring = true).performClick()
         assertEquals(1, all)
     }
@@ -112,7 +112,7 @@ class HomeScreenContentTest {
                 )
             }
         }
-        compose.onNodeWithText("Tout est à jour. À demain !").assertIsDisplayed().assertIsNotEnabled()
+        compose.onNodeWithText("Tout est à jour. À demain\u202F!").assertIsDisplayed().assertIsNotEnabled()
         compose.onNodeWithText("Réviser").assertDoesNotExist()
         compose.onNodeWithText("Tous").assertIsSelected()
     }

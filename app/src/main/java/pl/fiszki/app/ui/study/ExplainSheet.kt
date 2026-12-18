@@ -35,6 +35,7 @@ import androidx.compose.ui.unit.dp
 import pl.fiszki.app.R
 import pl.fiszki.app.ui.generate.aiErrorText
 import pl.fiszki.core.ports.MistakeExplanation
+import pl.fiszki.core.text.FrenchTypography
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -111,7 +112,7 @@ fun ExplainSheetContent(
 @Composable
 private fun ExplanationBody(status: ExplainStatus.Ready, onSave: () -> Unit) {
     val explanation: MistakeExplanation = status.explanation
-    Text(explanation.explanation, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface)
+    Text(FrenchTypography.apply(explanation.explanation), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface)
     explanation.mnemonic?.takeIf { it.isNotBlank() }?.let { mnemonic ->
         Spacer(Modifier.height(16.dp))
         Surface(
@@ -124,7 +125,7 @@ private fun ExplanationBody(status: ExplainStatus.Ready, onSave: () -> Unit) {
                 Icon(Icons.Outlined.Lightbulb, contentDescription = null, tint = MaterialTheme.colorScheme.tertiary)
                 Column {
                     Text(stringResource(R.string.study_explain_mnemonic), style = MaterialTheme.typography.labelLarge)
-                    Text(mnemonic, style = MaterialTheme.typography.bodyMedium)
+                    Text(FrenchTypography.apply(mnemonic), style = MaterialTheme.typography.bodyMedium)
                 }
             }
         }

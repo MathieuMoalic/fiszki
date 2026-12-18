@@ -30,9 +30,9 @@ class AiErrorMessagesTest {
     @Test
     fun detailsAreFormattedIn() {
         assertEquals("Trop de requêtes (429). Réessayez dans 30 s.", AiError.RateLimited(30).message(resources))
-        assertTrue(AiError.ModelNotFound("openai/gpt-x").message(resources).contains("« openai/gpt-x »"))
+        assertTrue(AiError.ModelNotFound("openai/gpt-x").message(resources).contains("«\u00A0openai/gpt-x\u00A0»"))
         assertEquals(
-            "Erreur du serveur (502). Réessayez plus tard.\nDétail du fournisseur : Upstream down",
+            "Erreur du serveur (502). Réessayez plus tard.\nDétail du fournisseur\u00A0: Upstream down",
             AiError.Server(502, "Upstream down").message(resources),
         )
         assertTrue("403 does not speak of 401", !AiError.Forbidden.message(resources).contains("401"))

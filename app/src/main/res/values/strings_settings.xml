@@ -22,8 +22,8 @@
     <string name="settings_autoplay">Lecture automatique</string>
     <string name="settings_autoplay_desc">Prononcer le polonais quand il s’affiche</string>
     <string name="settings_reset_study">Rétablir les valeurs par défaut</string>
-    <string name="settings_decrease">Diminuer : %1$s</string>
-    <string name="settings_increase">Augmenter : %1$s</string>
+    <string name="settings_decrease">Diminuer\u00A0: %1$s</string>
+    <string name="settings_increase">Augmenter\u00A0: %1$s</string>
 
     <!-- Collection -->
     <string name="settings_section_collection">Collection</string>
@@ -47,14 +47,14 @@
     <string name="settings_ai_key_saved">Clé API enregistrée.</string>
     <string name="settings_ai_key_removed">Clé API supprimée.</string>
     <string name="settings_ai_test">Tester la connexion</string>
-    <string name="settings_ai_test_ok">Connexion réussie (modèle : %1$s).</string>
+    <string name="settings_ai_test_ok">Connexion réussie (modèle\u00A0: %1$s).</string>
 
     <!-- Audio -->
     <string name="settings_section_audio">Audio</string>
     <string name="settings_tts_checking">Vérification de la synthèse vocale…</string>
     <string name="settings_tts_ready">Voix polonaise disponible.</string>
-    <string name="settings_tts_missing_voice">Aucune voix polonaise installée : les boutons d’écoute sont masqués.</string>
-    <string name="settings_tts_unavailable">Synthèse vocale indisponible : les boutons d’écoute sont masqués.</string>
+    <string name="settings_tts_missing_voice">Aucune voix polonaise installée\u00A0: les boutons d’écoute sont masqués.</string>
+    <string name="settings_tts_unavailable">Synthèse vocale indisponible\u00A0: les boutons d’écoute sont masqués.</string>
     <string name="settings_tts_install">Installer la voix polonaise</string>
     <string name="settings_tts_sample">Écouter un exemple</string>
     <string name="settings_tts_no_installer">Aucune application de synthèse vocale trouvée.</string>
@@ -68,24 +68,24 @@
     <string name="settings_backup_read_failed">Impossible de lire ce fichier.</string>
     <string name="settings_backup_invalid">Ce fichier n’est pas une sauvegarde Fiszki valide.</string>
     <string name="settings_backup_write_failed">L’export a échoué.</string>
-    <string name="settings_backup_import_failed">L’import a échoué : votre collection n’a pas été modifiée.</string>
+    <string name="settings_backup_import_failed">L’import a échoué\u00A0: votre collection n’a pas été modifiée.</string>
     <plurals name="settings_exported">
         <item quantity="one">Sauvegarde exportée (%1$d mot).</item>
         <item quantity="many">Sauvegarde exportée (%1$d mots).</item>
         <item quantity="other">Sauvegarde exportée (%1$d mots).</item>
     </plurals>
     <plurals name="settings_imported">
-        <item quantity="one">Import terminé : %1$d mot ajouté.</item>
-        <item quantity="many">Import terminé : %1$d mots ajoutés.</item>
-        <item quantity="other">Import terminé : %1$d mots ajoutés.</item>
+        <item quantity="one">Import terminé\u00A0: %1$d mot ajouté.</item>
+        <item quantity="many">Import terminé\u00A0: %1$d mots ajoutés.</item>
+        <item quantity="other">Import terminé\u00A0: %1$d mots ajoutés.</item>
     </plurals>
     <plurals name="settings_imported_present">
         <item quantity="one">%1$d déjà présent.</item>
         <item quantity="many">%1$d déjà présents.</item>
         <item quantity="other">%1$d déjà présents.</item>
     </plurals>
-    <string name="settings_import_title">Importer la sauvegarde ?</string>
-    <string name="settings_import_summary">Sauvegarde du %3$s : %1$s et %2$s.</string>
+    <string name="settings_import_title">Importer la sauvegarde\u202F?</string>
+    <string name="settings_import_summary">Sauvegarde du %3$s\u00A0: %1$s et %2$s.</string>
     <plurals name="settings_import_summary_words">
         <item quantity="one">%1$d mot</item>
         <item quantity="many">%1$d mots</item>
@@ -108,7 +108,7 @@
     </plurals>
     <string name="settings_imported_ai_url_kept">Adresse de l’API conservée, car votre clé est liée à ce serveur.</string>
     <string name="settings_import_merge">Fusionner</string>
-    <string name="settings_import_merge_desc">Fusionner : ajoute les mots absents avec leur progression. Pour un mot déjà présent, la progression la plus avancée (la vôtre ou celle du fichier) est conservée, et les notes et exemples du fichier sont ajoutés.</string>
+    <string name="settings_import_merge_desc">Fusionner\u00A0: ajoute les mots absents avec leur progression. Pour un mot déjà présent, la progression la plus avancée (la vôtre ou celle du fichier) est conservée, et les notes et exemples du fichier sont ajoutés.</string>
     <string name="settings_import_replace">Remplacer</string>
-    <string name="settings_import_replace_desc">Remplacer : efface toute votre collection actuelle et la remplace par le fichier. La clé API reste sur l’appareil ; le modèle IA du fichier est repris, et son adresse d’API seulement si elle désigne le même serveur ou si aucune clé n’est enregistrée.</string>
+    <string name="settings_import_replace_desc">Remplacer\u00A0: efface toute votre collection actuelle et la remplace par le fichier. La clé API reste sur l’appareil\u202F; le modèle IA du fichier est repris, et son adresse d’API seulement si elle désigne le même serveur ou si aucune clé n’est enregistrée.</string>
 </resources>

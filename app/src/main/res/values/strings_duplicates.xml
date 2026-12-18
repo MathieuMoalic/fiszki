@@ -16,17 +16,17 @@
         <item quantity="other">%1$d révisions</item>
     </plurals>
     <string name="duplicates_kept">Conservé</string>
-    <string name="duplicates_keep_hint">Une fusion garde « %1$s », le mot le plus avancé.</string>
-    <string name="duplicates_keep_hint_older">Une fusion garde « %1$s », le plus ancien des deux.</string>
+    <string name="duplicates_keep_hint">Une fusion garde «\u00A0%1$s\u00A0», le mot le plus avancé.</string>
+    <string name="duplicates_keep_hint_older">Une fusion garde «\u00A0%1$s\u00A0», le plus ancien des deux.</string>
     <string name="duplicates_merge">Fusionner</string>
     <string name="duplicates_dismiss">Pas un doublon</string>
-    <string name="duplicates_merge_title">Fusionner ces mots ?</string>
-    <string name="duplicates_merge_keep">« %1$s » est conservé, « %2$s » est supprimé.</string>
+    <string name="duplicates_merge_title">Fusionner ces mots\u202F?</string>
+    <string name="duplicates_merge_keep">«\u00A0%1$s\u00A0» est conservé, «\u00A0%2$s\u00A0» est supprimé.</string>
     <string name="duplicates_merge_rule_decks">• Les paquets des deux mots sont réunis.</string>
     <string name="duplicates_merge_rule_cards">• Pour chaque sens (PL → FR et FR → PL), la carte la plus avancée est gardée.</string>
     <string name="duplicates_merge_rule_history">• Tout l’historique de révision est conservé.</string>
-    <string name="duplicates_merge_rule_fields">• Les champs vides de « %1$s » (exemple, note…) sont complétés.</string>
-    <string name="duplicates_merged">Fusion faite : « %1$s » est conservé.</string>
+    <string name="duplicates_merge_rule_fields">• Les champs vides de «\u00A0%1$s\u00A0» (exemple, note…) sont complétés.</string>
+    <string name="duplicates_merged">Fusion faite\u00A0: «\u00A0%1$s\u00A0» est conservé.</string>
     <string name="duplicates_failed">L’opération a échoué. Réessayez.</string>
     <string name="duplicates_empty_title">Aucun doublon détecté</string>
     <string name="duplicates_empty_body">Les mots identiques ou proches (mêmes lettres sans accents, même sens en français) apparaîtront ici.</string>

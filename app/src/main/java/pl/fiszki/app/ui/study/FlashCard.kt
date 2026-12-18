@@ -49,6 +49,7 @@ import pl.fiszki.core.model.Direction
 import pl.fiszki.core.model.FsrsState
 import pl.fiszki.core.model.Gender
 import pl.fiszki.core.model.Word
+import pl.fiszki.core.text.FrenchTypography
 import pl.fiszki.core.model.WordKind
 
 /**
@@ -153,7 +154,7 @@ private fun FrenchPrompt(word: Word) {
     KindLine(word, showGender = false)
     Spacer(Modifier.height(12.dp))
     Text(
-        text = word.fr,
+        text = FrenchTypography.apply(word.fr),
         style = promptStyle(word.fr),
         textAlign = TextAlign.Center,
         color = MaterialTheme.colorScheme.onSurface,
@@ -171,7 +172,7 @@ private fun FrenchPrompt(word: Word) {
 @Composable
 private fun FrenchAnswer(word: Word) {
     Text(
-        text = word.fr,
+        text = FrenchTypography.apply(word.fr),
         style = answerStyle(word.fr),
         textAlign = TextAlign.Center,
         color = MaterialTheme.colorScheme.secondary,
@@ -214,8 +215,8 @@ private fun AspectLine(label: String, form: String) {
 @Composable
 private fun WordExtras(word: Word, audioAvailable: Boolean, onSpeak: (String) -> Unit) {
     val examplePl = word.examplePl?.takeIf { it.isNotBlank() }
-    val exampleFr = word.exampleFr?.takeIf { it.isNotBlank() }
-    val note = word.note?.takeIf { it.isNotBlank() }
+    val exampleFr = word.exampleFr?.takeIf { it.isNotBlank() }?.let(FrenchTypography::apply)
+    val note = word.note?.takeIf { it.isNotBlank() }?.let(FrenchTypography::apply)
     if (examplePl != null || exampleFr != null) {
         Spacer(Modifier.height(20.dp))
         Surface(

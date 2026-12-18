@@ -18,8 +18,8 @@
         <item quantity="many">%1$d mots</item>
         <item quantity="other">%1$d mots</item>
     </plurals>
-    <string name="decks_delete_title">Supprimer « %1$s » ?</string>
-    <string name="decks_delete_body">Seul le paquet est supprimé : ses mots et leur progression restent dans vos autres paquets, ou dans « Sans paquet ».</string>
+    <string name="decks_delete_title">Supprimer «\u00A0%1$s\u00A0»\u202F?</string>
+    <string name="decks_delete_body">Seul le paquet est supprimé\u00A0: ses mots et leur progression restent dans vos autres paquets, ou dans «\u00A0Sans paquet\u00A0».</string>
     <string name="decks_empty_title">Aucun paquet</string>
     <string name="decks_empty_body">Créez un paquet pour ranger vos mots. Un mot peut appartenir à plusieurs paquets.</string>
     <string name="decks_failed">L’opération a échoué. Réessayez.</string>

@@ -122,7 +122,7 @@ class ScreensContentTest {
                 onOpenDecks = {}, onOpenGenerate = {}, onOpenDuplicates = {},
             )
         }
-        compose.onNodeWithText("Aucun résultat pour « zolw »").assertIsDisplayed()
+        compose.onNodeWithText("Aucun résultat pour «\u00A0zolw\u00A0»").assertIsDisplayed()
     }
 
     @Test
@@ -162,7 +162,7 @@ class ScreensContentTest {
             )
         }
         compose.onNodeWithTag("duplicate_near").performScrollTo()
-        compose.onNodeWithText("Doublon possible ?").assertIsDisplayed()
+        compose.onNodeWithText("Doublon possible\u202F?").assertIsDisplayed()
         compose.onNodeWithText("même sens en français").assertIsDisplayed()
         compose.onNodeWithText("féminin").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Au nominatif singulier").performScrollTo().assertIsDisplayed()
@@ -203,7 +203,7 @@ class ScreensContentTest {
         compose.onNodeWithText("Enregistrer 2 mots").assertIsDisplayed()
         compose.onNodeWithTag("generate_list").performScrollToNode(hasTestTag("generate_already_present"))
         compose.onNodeWithText("1 mot déjà présent a été masqué.").assertIsDisplayed()
-        compose.onNodeWithTag("generate_list").performScrollToNode(hasText("Doublon possible ?", substring = true))
+        compose.onNodeWithTag("generate_list").performScrollToNode(hasText("Doublon possible\u202F?", substring = true))
         compose.onNodeWithTag("generate_near_2", useUnmergedTree = true).assertIsDisplayed()
         compose.onNodeWithText("Enregistrer 2 mots").assertIsDisplayed()
         compose.onNodeWithTag("generate_list").performScrollToNode(hasText("pić / wypić"))
@@ -236,8 +236,8 @@ class ScreensContentTest {
         val other = Word(id = 9, pl = "Kawa", fr = "café", kind = WordKind.NOUN)
         val item = DuplicatePairItem(DuplicatePair(kawa, other, DuplicateKind.EXACT), keep = kawa, drop = other, keepReviews = 5, dropReviews = 0)
         show { DuplicatesContent(state = DuplicatesUiState(loading = false, items = listOf(item), confirmMerge = item)) }
-        compose.onNodeWithText("Fusionner ces mots ?").assertIsDisplayed()
-        compose.onNodeWithText("« kawa » est conservé, « Kawa » est supprimé.").assertIsDisplayed()
+        compose.onNodeWithText("Fusionner ces mots\u202F?").assertIsDisplayed()
+        compose.onNodeWithText("«\u00A0kawa\u00A0» est conservé, «\u00A0Kawa\u00A0» est supprimé.").assertIsDisplayed()
         compose.onNodeWithText("• Tout l’historique de révision est conservé.").assertIsDisplayed()
     }
 
@@ -245,9 +245,9 @@ class ScreensContentTest {
     fun deleteDeckDialogSaysWordsStay() {
         val deck = DeckWithCount(cafe, 3)
         show { DecksContent(state = DecksUiState(loading = false, decks = listOf(deck), dialog = DeckDialog.Delete(deck))) }
-        compose.onNodeWithText("Supprimer « Café » ?").assertIsDisplayed()
+        compose.onNodeWithText("Supprimer «\u00A0Café\u00A0»\u202F?").assertIsDisplayed()
         compose.onNodeWithText(
-            "Seul le paquet est supprimé : ses mots et leur progression restent dans vos autres paquets, ou dans « Sans paquet ».",
+            "Seul le paquet est supprimé\u00A0: ses mots et leur progression restent dans vos autres paquets, ou dans «\u00A0Sans paquet\u00A0».",
         ).assertIsDisplayed()
     }
 }

@@ -29,8 +29,8 @@
     <string name="words_empty_deck_body">Ajoutez-y des mots ou générez-en avec l’IA.</string>
     <string name="words_empty_unassigned_title">Tous vos mots sont rangés</string>
     <string name="words_empty_unassigned_body">Aucun mot n’est en dehors d’un paquet.</string>
-    <string name="words_empty_search_title">Aucun résultat pour « %1$s »</string>
-    <string name="words_empty_search_body">La recherche ignore les accents : « zolw » trouve « żółw ».</string>
+    <string name="words_empty_search_title">Aucun résultat pour «\u00A0%1$s\u00A0»</string>
+    <string name="words_empty_search_body">La recherche ignore les accents\u00A0: «\u00A0zolw\u00A0» trouve «\u00A0żółw\u00A0».</string>
 
     <!-- Ajouter / Modifier un mot -->
     <string name="word_kind">Type</string>
@@ -43,8 +43,8 @@
     <string name="word_fr">Français</string>
     <string name="word_required">Champ obligatoire</string>
     <string name="word_decks">Paquets</string>
-    <string name="word_no_decks">Aucun paquet pour l’instant : le mot ira dans « Sans paquet ».</string>
-    <string name="word_no_deck_selected">Aucun paquet choisi : le mot ira dans « Sans paquet ».</string>
+    <string name="word_no_decks">Aucun paquet pour l’instant\u00A0: le mot ira dans «\u00A0Sans paquet\u00A0».</string>
+    <string name="word_no_deck_selected">Aucun paquet choisi\u00A0: le mot ira dans «\u00A0Sans paquet\u00A0».</string>
     <string name="word_example">Exemple</string>
     <string name="word_example_pl">Phrase en polonais</string>
     <string name="word_example_fr">Traduction en français</string>
@@ -55,16 +55,16 @@
     <string name="word_open">Ouvrir</string>
     <string name="word_add_to_this_deck">Ajouter à ce paquet</string>
     <string name="word_add_to_these_decks">Ajouter à ces paquets</string>
-    <string name="word_add_to_deck_named">Paquet : %1$s</string>
-    <string name="word_added_to_decks">« %1$s » ajouté à %2$s</string>
-    <string name="word_near_title">Doublon possible ?</string>
+    <string name="word_add_to_deck_named">Paquet\u00A0: %1$s</string>
+    <string name="word_added_to_decks">«\u00A0%1$s\u00A0» ajouté à %2$s</string>
+    <string name="word_near_title">Doublon possible\u202F?</string>
     <string name="word_near_hint">Vous pouvez tout de même enregistrer ce mot.</string>
-    <string name="word_near_confirm_body">Ce mot ressemble à :</string>
+    <string name="word_near_confirm_body">Ce mot ressemble à\u00A0:</string>
     <string name="word_save_anyway">Enregistrer quand même</string>
-    <string name="word_discard_title">Abandonner les modifications ?</string>
+    <string name="word_discard_title">Abandonner les modifications\u202F?</string>
     <string name="word_discard_body">Ce que vous avez saisi n’est pas enregistré et sera perdu.</string>
     <string name="word_discard_confirm">Abandonner</string>
     <string name="word_discard_keep">Continuer la saisie</string>
-    <string name="word_delete_title">Supprimer « %1$s » ?</string>
+    <string name="word_delete_title">Supprimer «\u00A0%1$s\u00A0»\u202F?</string>
     <string name="word_delete_body">Ses deux cartes et son historique de révision seront supprimés. Cette action est définitive.</string>
 </resources>

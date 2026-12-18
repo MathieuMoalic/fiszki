@@ -57,7 +57,7 @@
     </plurals>
 
     <!-- Encore -> Expliquer -->
-    <string name="study_missed">Raté : %s</string>
+    <string name="study_missed">Raté\u00A0: %s</string>
     <string name="study_explain">Expliquer</string>
     <string name="study_explain_title">Expliquer mon erreur</string>
     <string name="study_explain_loading">L’IA prépare une explication…</string>
@@ -66,12 +66,12 @@
     <string name="study_explain_save">Enregistrer dans la note</string>
     <string name="study_explain_saved">Enregistré dans la note</string>
     <string name="study_explain_save_failed">L’enregistrement a échoué. Réessayez.</string>
-    <string name="study_explain_disclaimer">Généré par l’IA : vérifiez en cas de doute.</string>
+    <string name="study_explain_disclaimer">Généré par l’IA\u00A0: vérifiez en cas de doute.</string>
 
     <!-- Messages -->
-    <string name="study_msg_handed_over">Bravo ! « %s » passe en FR → PL</string>
-    <string name="study_msg_reactivated">« %s » revient aussi en PL → FR pour consolider</string>
-    <string name="study_msg_retired">« %s » : PL → FR de nouveau acquis</string>
+    <string name="study_msg_handed_over">Bravo\u202F! «\u00A0%s\u00A0» passe en FR → PL</string>
+    <string name="study_msg_reactivated">«\u00A0%s\u00A0» revient aussi en PL → FR pour consolider</string>
+    <string name="study_msg_retired">«\u00A0%s\u00A0»\u00A0: PL → FR de nouveau acquis</string>
     <string name="study_msg_rate_failed">La note n’a pas pu être enregistrée. Réessayez.</string>
     <string name="study_msg_undo_failed">Impossible d’annuler la dernière note.</string>
 
@@ -79,7 +79,7 @@
     <string name="study_load_failed">Impossible de charger les cartes.</string>
 
     <!-- End of session -->
-    <string name="study_done_title">Séance terminée !</string>
+    <string name="study_done_title">Séance terminée\u202F!</string>
     <string name="study_nothing_title">Rien à réviser pour l’instant</string>
     <string name="study_nothing_body">Toutes les cartes de cette sélection sont à jour.</string>
     <plurals name="study_done_cards">
@@ -89,9 +89,9 @@
     </plurals>
     <string name="study_done_success">%d %% de réussite</string>
     <plurals name="study_done_today">
-        <item quantity="one">Aujourd’hui : %d révision</item>
-        <item quantity="many">Aujourd’hui : %d révisions</item>
-        <item quantity="other">Aujourd’hui : %d révisions</item>
+        <item quantity="one">Aujourd’hui\u00A0: %d révision</item>
+        <item quantity="many">Aujourd’hui\u00A0: %d révisions</item>
+        <item quantity="other">Aujourd’hui\u00A0: %d révisions</item>
     </plurals>
     <string name="study_next_due">D’autres cartes reviennent à %s</string>
     <string name="study_refresh">Actualiser</string>

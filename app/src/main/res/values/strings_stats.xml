@@ -27,12 +27,12 @@
         <item quantity="other">%d révisions au total</item>
     </plurals>
     <plurals name="stats_reviews_on_day">
-        <item quantity="one">%2$s : %1$d révision</item>
-        <item quantity="many">%2$s : %1$d révisions</item>
-        <item quantity="other">%2$s : %1$d révisions</item>
+        <item quantity="one">%2$s\u00A0: %1$d révision</item>
+        <item quantity="many">%2$s\u00A0: %1$d révisions</item>
+        <item quantity="other">%2$s\u00A0: %1$d révisions</item>
     </plurals>
-    <string name="stats_reviews_today">Aujourd’hui : %d</string>
-    <string name="stats_reviews_average">Moyenne : %s par jour</string>
+    <string name="stats_reviews_today">Aujourd’hui\u00A0: %d</string>
+    <string name="stats_reviews_average">Moyenne\u00A0: %s par jour</string>
     <string name="stats_chart_description">Graphique des révisions par jour sur 30 jours, maximum %1$d le %2$s, aujourd’hui %3$d</string>
     <string name="stats_chart_empty">Aucune révision ces 30 derniers jours.</string>
 

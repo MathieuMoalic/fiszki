@@ -151,7 +151,7 @@ class StudyScreenContentTest {
             ),
             StudyActions(onExplain = { explained++ }),
         )
-        compose.onNodeWithText("Raté : kawa").assertIsDisplayed()
+        compose.onNodeWithText("Raté\u00A0: kawa").assertIsDisplayed()
         compose.onNodeWithText("Expliquer").performClick()
         assertEquals(1, explained)
     }
@@ -166,10 +166,10 @@ class StudyScreenContentTest {
             ),
             StudyActions(onExit = { finished++ }),
         )
-        compose.onNodeWithText("Séance terminée !").assertIsDisplayed()
+        compose.onNodeWithText("Séance terminée\u202F!").assertIsDisplayed()
         compose.onNodeWithText("4 cartes révisées").assertIsDisplayed()
         compose.onNodeWithText("75 % de réussite").assertIsDisplayed()
-        compose.onNodeWithText("Aujourd’hui : 12 révisions").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Aujourd’hui\u00A0: 12 révisions").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Actualiser").assertDoesNotExist()
         compose.onNodeWithText("Terminer").performScrollTo().performClick()
         assertEquals(1, finished)
@@ -197,11 +197,11 @@ class StudyScreenContentTest {
         val explain = ExplainState(
             item = Samples.card(1, Samples.kawa),
             status = ExplainStatus.Ready(
-                MistakeExplanation("« Kawa » est féminin.", "Une kawa bien chaude.", listOf(Confusable("kawał", "la blague"))),
+                MistakeExplanation("«\u00A0Kawa\u00A0» est féminin.", "Une kawa bien chaude.", listOf(Confusable("kawał", "la blague"))),
             ),
         )
         compose.setContent { FiszkiTheme { ExplainSheetContent(explain, onRetry = {}, onSave = { saved++ }) } }
-        compose.onNodeWithText("« Kawa » est féminin.").assertIsDisplayed()
+        compose.onNodeWithText("«\u00A0Kawa\u00A0» est féminin.").assertIsDisplayed()
         compose.onNodeWithText("Une kawa bien chaude.").assertIsDisplayed()
         compose.onNodeWithText("kawał").assertIsDisplayed()
         compose.onNodeWithText("Enregistrer dans la note").performClick()
@@ -212,7 +212,7 @@ class StudyScreenContentTest {
     fun explanationErrorsAreInFrench() {
         val explain = ExplainState(Samples.card(1, Samples.kawa), ExplainStatus.Error(AiError.NoApiKey))
         compose.setContent { FiszkiTheme { ExplainSheetContent(explain, onRetry = {}, onSave = {}) } }
-        compose.onNodeWithText("Aucune clé API : ajoutez-la dans Réglages › IA.").assertIsDisplayed()
+        compose.onNodeWithText("Aucune clé API\u00A0: ajoutez-la dans Réglages › IA.").assertIsDisplayed()
         compose.onNodeWithText("Réessayer").assertIsDisplayed()
     }
 }

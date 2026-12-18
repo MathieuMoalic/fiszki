@@ -12,14 +12,14 @@
     <string name="home_start_study">Réviser</string>
     <string name="home_start_study_count">Réviser (%d)</string>
     <string name="home_next_due">Prochaine carte à %s</string>
-    <string name="home_selection_empty">Ces paquets sont vides : touchez pour réviser « Tous », ou ajoutez-y des mots.</string>
-    <string name="home_come_back_tomorrow">Tout est à jour. À demain !</string>
+    <string name="home_selection_empty">Ces paquets sont vides\u00A0: touchez pour réviser «\u00A0Tous\u00A0», ou ajoutez-y des mots.</string>
+    <string name="home_come_back_tomorrow">Tout est à jour. À demain\u202F!</string>
     <plurals name="home_streak">
         <item quantity="one">%d jour de suite</item>
         <item quantity="many">%d jours de suite</item>
         <item quantity="other">%d jours de suite</item>
     </plurals>
-    <string name="home_streak_none">Pas encore de série : lancez-vous !</string>
+    <string name="home_streak_none">Pas encore de série\u00A0: lancez-vous\u202F!</string>
     <string name="home_counts_failed">Impossible de calculer les cartes du jour.</string>
 
     <!-- Decks -->

@@ -44,7 +44,7 @@ class StatsScreenContentTest {
         compose.onNodeWithText("sur 480").assertIsDisplayed()
         compose.onNodeWithText("87 %").assertIsDisplayed()
         compose.onNodeWithText("5 jours").assertIsDisplayed()
-        compose.onNodeWithText("30 révisions au total · Moyenne : 1 par jour").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("30 révisions au total · Moyenne\u00A0: 1 par jour").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Verrouillées (FR → PL à venir)").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("430").performScrollTo().assertIsDisplayed()
     }
