@@ -60,6 +60,10 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.positionInParent
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
@@ -92,6 +96,8 @@ import pl.fiszki.core.ports.SpeakerAvailability
 fun SettingsScreen(
     onOpenDuplicates: () -> Unit,
     onOpenDecks: () -> Unit,
+    onBack: (() -> Unit)? = null,
+    scrollToAi: Boolean = false,
 ) {
     val context = LocalContext.current
     val vm = fiszkiViewModel { c, _ ->
@@ -139,6 +145,7 @@ fun SettingsScreen(
                 SettingsEvent.EndpointSaved -> res.getString(R.string.settings_ai_endpoint_saved)
                 SettingsEvent.KeySaved -> res.getString(R.string.settings_ai_key_saved)
                 SettingsEvent.KeyRemoved -> res.getString(R.string.settings_ai_key_removed)
+                SettingsEvent.KeyClearedForNewHost -> res.getString(R.string.settings_ai_key_cleared_new_host)
                 SettingsEvent.SaveFailed -> res.getString(R.string.settings_save_failed)
             }
             snackbar.showSnackbar(message)
@@ -156,6 +163,8 @@ fun SettingsScreen(
     SettingsContent(
         state = state,
         snackbar = snackbar,
+        onBack = onBack,
+        scrollToAi = scrollToAi,
         actions = SettingsActions(
             onNewPerDay = vm::setNewPerDay,
             onReviewCap = vm::setReviewCap,
@@ -228,9 +237,32 @@ fun SettingsContent(
     state: SettingsUiState,
     actions: SettingsActions,
     snackbar: SnackbarHostState = remember { SnackbarHostState() },
+    onBack: (() -> Unit)? = null,
+    scrollToAi: Boolean = false,
 ) {
+    val scroll = rememberScrollState()
+    var aiTop by remember { mutableStateOf<Int?>(null) }
+    var scrolledToAi by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(scrollToAi, aiTop) {
+        val top = aiTop ?: return@LaunchedEffect
+        if (scrollToAi && !scrolledToAi) {
+            scrolledToAi = true
+            scroll.animateScrollTo(top)
+        }
+    }
     Scaffold(
-        topBar = { TopAppBar(title = { Text(stringResource(R.string.settings_title)) }) },
+        topBar = {
+            TopAppBar(
+                title = { Text(stringResource(R.string.settings_title)) },
+                navigationIcon = {
+                    if (onBack != null) {
+                        IconButton(onClick = onBack) {
+                            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.common_back))
+                        }
+                    }
+                },
+            )
+        },
         snackbarHost = { SnackbarHost(snackbar) },
     ) { padding ->
         Column(
@@ -238,14 +270,16 @@ fun SettingsContent(
                 .fillMaxSize()
                 .padding(padding)
                 .imePadding()
-                .verticalScroll(rememberScrollState())
+                .verticalScroll(scroll)
                 .padding(bottom = 24.dp),
         ) {
             StudySection(state.study, actions)
             SectionDivider()
             CollectionSection(actions)
             SectionDivider()
-            AiSection(state, actions)
+            Column(Modifier.onGloballyPositioned { aiTop = it.positionInParent().y.toInt() }) {
+                AiSection(state, actions)
+            }
             SectionDivider()
             TtsSection(state.tts, actions)
             SectionDivider()
@@ -360,7 +394,13 @@ private fun AiSection(state: SettingsUiState, actions: SettingsActions) {
             onValueChange = actions.onBaseUrlChange,
             label = { Text(stringResource(R.string.settings_ai_base_url)) },
             isError = state.baseUrlInvalid,
-            supportingText = if (state.baseUrlInvalid) ({ Text(stringResource(R.string.ai_error_invalid_base_url)) }) else null,
+            supportingText = when {
+                state.baseUrlInvalid -> ({ Text(stringResource(R.string.ai_error_invalid_base_url)) })
+                state.keyBelongsToOtherHost -> ({
+                    Text(stringResource(R.string.settings_ai_key_other_host), color = MaterialTheme.colorScheme.tertiary)
+                })
+                else -> null
+            },
             singleLine = true,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri),
             modifier = Modifier.fillMaxWidth().testTag("ai_base_url"),

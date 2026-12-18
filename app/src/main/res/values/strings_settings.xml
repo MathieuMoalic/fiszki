@@ -36,7 +36,7 @@
     <string name="settings_ai_base_url">Adresse de l’API</string>
     <string name="settings_ai_model">Modèle</string>
     <string name="settings_ai_model_hint">Identifiant du modèle chez le fournisseur</string>
-    <string name="settings_ai_reset">OpenRouter par défaut</string>
+    <string name="settings_ai_reset">Revenir à OpenRouter (adresse et modèle)</string>
     <string name="settings_ai_endpoint_saved">Adresse et modèle enregistrés.</string>
     <string name="settings_ai_key">Clé API</string>
     <string name="settings_ai_key_replace">Remplacer la clé API</string>
@@ -46,6 +46,8 @@
     <string name="settings_ai_key_remove">Supprimer la clé</string>
     <string name="settings_ai_key_saved">Clé API enregistrée.</string>
     <string name="settings_ai_key_removed">Clé API supprimée.</string>
+    <string name="settings_ai_key_other_host">Autre serveur : la clé enregistrée sera retirée, saisissez celle de ce serveur.</string>
+    <string name="settings_ai_key_cleared_new_host">Adresse enregistrée. La clé enregistrée concernait un autre serveur : elle a été retirée.</string>
     <string name="settings_ai_test">Tester la connexion</string>
     <string name="settings_ai_test_ok">Connexion réussie (modèle\u00A0: %1$s).</string>
 

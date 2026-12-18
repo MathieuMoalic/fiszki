@@ -2,7 +2,6 @@ package pl.fiszki.app.ui.settings
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import java.net.URI
 import java.time.Instant
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.channels.Channel
@@ -66,6 +65,10 @@ data class SettingsUiState(
 ) {
     val endpointDirty: Boolean
         get() = baseUrlDraft.trim().trimEnd('/') != ai.baseUrl || modelDraft.trim() != ai.model
+
+    /** Saving the typed address would drop the stored key, which belongs to another server. */
+    val keyBelongsToOtherHost: Boolean
+        get() = ai.hasApiKey && baseUrlDraft.isNotBlank() && !AiSettings.sameHost(baseUrlDraft, ai.baseUrl)
 }
 
 sealed interface SettingsEvent {
@@ -75,6 +78,8 @@ sealed interface SettingsEvent {
     data object EndpointSaved : SettingsEvent
     data object KeySaved : SettingsEvent
     data object KeyRemoved : SettingsEvent
+    /** The address moved to another server, so the key entered for the old one was removed. */
+    data object KeyClearedForNewHost : SettingsEvent
     data object SaveFailed : SettingsEvent
 }
 
@@ -92,22 +97,23 @@ class SettingsViewModel(
     private val events = Channel<SettingsEvent>(Channel.BUFFERED)
     val eventFlow: Flow<SettingsEvent> = events.receiveAsFlow()
 
-    private var draftsInitialised = false
-
     init {
         viewModelScope.launch {
             settings.studySettings.collect { s -> _state.update { it.copy(study = s) } }
         }
         viewModelScope.launch {
+            var first = true
             settings.aiSettings.collect { a ->
                 _state.update {
-                    if (draftsInitialised) {
-                        it.copy(ai = a)
-                    } else {
-                        draftsInitialised = true
+                    // Fields the user is not editing follow the store (an import, another screen), so the
+                    // address on screen is always the one the key is sent to.
+                    if (first || !it.endpointDirty) {
                         it.copy(ai = a, baseUrlDraft = a.baseUrl, modelDraft = a.model)
+                    } else {
+                        it.copy(ai = a)
                     }
                 }
+                first = false
             }
         }
         viewModelScope.launch {
@@ -156,12 +162,16 @@ class SettingsViewModel(
 
     fun saveEndpoint() {
         viewModelScope.launch {
-            runCatchingIo { if (persistEndpoint()) events.send(SettingsEvent.EndpointSaved) }
+            runCatchingIo { if (persistEndpoint(newKey = false)) events.send(SettingsEvent.EndpointSaved) }
         }
     }
 
-    /** Returns false when the URL is invalid (the field is then shown in error). */
-    private suspend fun persistEndpoint(): Boolean {
+    /**
+     * Saves the typed address and model. When the address moves to another host and no [newKey] is
+     * saved with it, the stored key is removed rather than sent to a server it was not entered for.
+     * Returns false when the URL is invalid (the field is then shown in error).
+     */
+    private suspend fun persistEndpoint(newKey: Boolean): Boolean {
         val s = _state.value
         val baseUrl = s.baseUrlDraft.trim().trimEnd('/')
         if (!isValidBaseUrl(baseUrl)) {
@@ -169,8 +179,13 @@ class SettingsViewModel(
             return false
         }
         val model = s.modelDraft.trim().ifEmpty { AiSettings.DEFAULT_MODEL }
+        val stored = settings.getAiSettings()
         _state.update { it.copy(baseUrlDraft = baseUrl, modelDraft = model) }
-        if (baseUrl != s.ai.baseUrl || model != s.ai.model) {
+        if (baseUrl != stored.baseUrl || model != stored.model) {
+            if (!newKey && stored.hasApiKey && !AiSettings.sameHost(baseUrl, stored.baseUrl)) {
+                settings.setApiKey(null)
+                events.send(SettingsEvent.KeyClearedForNewHost)
+            }
             settings.updateAiSettings(baseUrl, model)
         }
         return true
@@ -187,11 +202,13 @@ class SettingsViewModel(
         return key
     }
 
+    /** Saves the address on screen with the key, so the key always goes where the screen says. */
     fun saveApiKey() {
         val key = draftKeyOrFlag()
         if (key.isNullOrEmpty()) return
         viewModelScope.launch {
             runCatchingIo {
+                if (!persistEndpoint(newKey = true)) return@runCatchingIo
                 settings.setApiKey(key)
                 _state.update { it.copy(apiKeyDraft = "", connection = ConnectionTest.Idle) }
                 events.send(SettingsEvent.KeySaved)
@@ -215,19 +232,16 @@ class SettingsViewModel(
         _state.update { it.copy(connection = ConnectionTest.Running) }
         viewModelScope.launch {
             val result = try {
-                if (!persistEndpoint()) {
-                    AiResult.Failure(AiError.InvalidBaseUrl)
-                } else {
-                    val key = draftKeyOrFlag()
-                    when {
-                        key == null -> AiResult.Failure(AiError.InvalidApiKey)
-                        else -> {
-                            if (key.isNotEmpty()) {
-                                settings.setApiKey(key)
-                                _state.update { it.copy(apiKeyDraft = "") }
-                            }
-                            ai.testConnection()
+                val key = draftKeyOrFlag()
+                when {
+                    key == null -> AiResult.Failure(AiError.InvalidApiKey)
+                    !persistEndpoint(newKey = key.isNotEmpty()) -> AiResult.Failure(AiError.InvalidBaseUrl)
+                    else -> {
+                        if (key.isNotEmpty()) {
+                            settings.setApiKey(key)
+                            _state.update { it.copy(apiKeyDraft = "") }
                         }
+                        ai.testConnection()
                     }
                 }
             } catch (e: CancellationException) {
@@ -304,6 +318,8 @@ class SettingsViewModel(
         viewModelScope.launch {
             try {
                 val result = backup.import(pending.file, mode)
+                val ai = settings.getAiSettings()
+                _state.update { it.copy(ai = ai, baseUrlDraft = ai.baseUrl, modelDraft = ai.model, baseUrlInvalid = false) }
                 events.send(SettingsEvent.Imported(result, mode))
             } catch (e: CancellationException) {
                 throw e
@@ -338,12 +354,6 @@ class SettingsViewModel(
     companion object {
         const val TTS_SAMPLE = "Dzień dobry! Miło mi cię poznać."
 
-        /** https only: Android blocks cleartext http://, and it would send the key unencrypted anyway. */
-        fun isValidBaseUrl(url: String): Boolean = try {
-            val uri = URI(url)
-            uri.scheme == "https" && !uri.host.isNullOrBlank()
-        } catch (e: Exception) {
-            false
-        }
+        fun isValidBaseUrl(url: String): Boolean = AiSettings.isValidBaseUrl(url)
     }
 }

@@ -220,6 +220,82 @@ class SettingsViewModelTest {
     }
 
     @Test
+    fun anImportRefreshesTheAddressAndModelOnScreen() = runTest {
+        store.settingsRepository.updateAiSettings("https://llm.example.com/v1", "file/model")
+        files.stored["content://doc/in"] = backup.export()
+        store.settingsRepository.updateAiSettings(AiSettings.DEFAULT_BASE_URL, AiSettings.DEFAULT_MODEL)
+
+        val vm = vm()
+        advanceUntilIdle()
+        vm.onModelChange("half-typed")
+        vm.onImportFilePicked("content://doc/in")
+        advanceUntilIdle()
+        vm.confirmImport(ImportMode.REPLACE)
+        advanceUntilIdle()
+
+        assertEquals("https://llm.example.com/v1", vm.state.value.baseUrlDraft)
+        assertEquals("file/model", vm.state.value.modelDraft)
+        assertFalse(vm.state.value.endpointDirty)
+
+        vm.onApiKeyChange("sk-new")
+        vm.testConnection()
+        advanceUntilIdle()
+        assertEquals("the test must not undo the import", "https://llm.example.com/v1", store.settingsRepository.getAiSettings().baseUrl)
+    }
+
+    @Test
+    fun fieldsNotBeingEditedFollowTheStore() = runTest {
+        val vm = vm()
+        advanceUntilIdle()
+        store.settingsRepository.updateAiSettings("https://other.example.com/v1", "x/y")
+        advanceUntilIdle()
+        assertEquals("https://other.example.com/v1", vm.state.value.baseUrlDraft)
+        assertEquals("x/y", vm.state.value.modelDraft)
+    }
+
+    @Test
+    fun movingTheAddressToAnotherHostRemovesTheStoredKey() = runTest {
+        store.settingsRepository.setApiKey("sk-openrouter")
+        val vm = vm()
+        val events = events(vm, backgroundScope)
+        advanceUntilIdle()
+
+        vm.onBaseUrlChange("https://openrouter.ai/api/v2")
+        assertFalse(vm.state.value.keyBelongsToOtherHost)
+        vm.saveEndpoint()
+        advanceUntilIdle()
+        assertEquals("same host keeps the key", "sk-openrouter", store.settingsRepository.storedApiKey)
+
+        vm.onBaseUrlChange("https://llm.example.com/v1")
+        assertTrue(vm.state.value.keyBelongsToOtherHost)
+        vm.testConnection()
+        advanceUntilIdle()
+        assertNull(store.settingsRepository.storedApiKey)
+        assertEquals("https://llm.example.com/v1", store.settingsRepository.getAiSettings().baseUrl)
+        assertEquals(listOf(SettingsEvent.EndpointSaved, SettingsEvent.KeyClearedForNewHost), events)
+    }
+
+    @Test
+    fun aNewKeyTypedWithANewHostIsKeptAndSavedWithTheAddressOnScreen() = runTest {
+        store.settingsRepository.setApiKey("sk-openrouter")
+        val vm = vm()
+        advanceUntilIdle()
+        vm.onBaseUrlChange("https://llm.example.com/v1")
+        vm.onApiKeyChange("sk-gateway")
+        vm.saveApiKey()
+        advanceUntilIdle()
+        assertEquals("sk-gateway", store.settingsRepository.storedApiKey)
+        assertEquals("https://llm.example.com/v1", store.settingsRepository.getAiSettings().baseUrl)
+
+        vm.onBaseUrlChange("nope")
+        vm.onApiKeyChange("sk-third")
+        vm.saveApiKey()
+        advanceUntilIdle()
+        assertTrue(vm.state.value.baseUrlInvalid)
+        assertEquals("sk-gateway", store.settingsRepository.storedApiKey)
+    }
+
+    @Test
     fun unreadableOrInvalidFilesAreReported() = runTest {
         val vm = vm()
         val events = events(vm, backgroundScope)
