@@ -10,6 +10,7 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.core.stringSetPreferencesKey
 import java.io.IOException
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
@@ -98,6 +99,12 @@ class DataStoreSettingsRepository(
         store.edit { it[SEEDED_STARTER_VERSION] = version }
     }
 
+    override suspend fun getSeededStarterKeys(): Set<String> = prefs.first()[SEEDED_STARTER_KEYS].orEmpty()
+
+    override suspend fun setSeededStarterKeys(keys: Set<String>) {
+        store.edit { it[SEEDED_STARTER_KEYS] = keys }
+    }
+
     private fun Preferences.toStudySettings(): StudySettings {
         val defaults = StudySettings()
         return StudySettings(
@@ -130,6 +137,7 @@ class DataStoreSettingsRepository(
         private val API_KEY = stringPreferencesKey("ai.apiKey.encrypted")
         private val DECK_SELECTION = stringPreferencesKey("home.deckSelection")
         private val SEEDED_STARTER_VERSION = intPreferencesKey("starter.seededVersion")
+        private val SEEDED_STARTER_KEYS = stringSetPreferencesKey("starter.seededKeys")
 
         private const val ALL = "all"
         private const val UNASSIGNED = "u"

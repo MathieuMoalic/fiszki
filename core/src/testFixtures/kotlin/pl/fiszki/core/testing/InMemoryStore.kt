@@ -48,6 +48,7 @@ class InMemoryStore(
         val apiKey: String? = null,
         val deckSelection: DeckSelection = DeckSelection.All,
         val seededStarterVersion: Int = 0,
+        val seededStarterKeys: Set<String> = emptySet(),
         val nextId: Long = 1,
     )
 
@@ -349,6 +350,12 @@ class InMemoryStore(
 
         override suspend fun setSeededStarterVersion(version: Int) {
             update { it.copy(seededStarterVersion = version) }
+        }
+
+        override suspend fun getSeededStarterKeys(): Set<String> = state.value.seededStarterKeys
+
+        override suspend fun setSeededStarterKeys(keys: Set<String>) {
+            update { it.copy(seededStarterKeys = keys) }
         }
     }
 

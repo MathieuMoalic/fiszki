@@ -27,7 +27,7 @@ class DataModuleTest {
         starterAsset = if (assetPath == null) StarterDeckAsset(h.context.assets) else StarterDeckAsset { resourceText(assetPath).byteInputStream() },
     )
 
-    private fun DataModule.seeder() = StarterDeckSeeder(wordRepository, deckRepository, cardRepository, settingsRepository, transactionRunner, h.clock)
+    private fun DataModule.seeder() = StarterDeckSeeder(wordRepository, deckRepository, cardRepository, settingsRepository, duplicateDismissalRepository, transactionRunner, h.clock)
 
     @Test
     fun upToDateStarterDeckDoesNotRunTheSeeder() = runTest {

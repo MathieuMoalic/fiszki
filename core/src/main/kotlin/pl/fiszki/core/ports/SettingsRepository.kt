@@ -34,4 +34,12 @@ interface SettingsRepository {
     suspend fun getSeededStarterVersion(): Int
 
     suspend fun setSeededStarterVersion(version: Int)
+
+    /**
+     * Keys of every starter word and deck any seeding has already offered ([pl.fiszki.core.starter.StarterDeckSeeder.wordKey],
+     * [pl.fiszki.core.starter.StarterDeckSeeder.deckKey]), so a later asset version never brings back one the user deleted or merged away.
+     */
+    suspend fun getSeededStarterKeys(): Set<String>
+
+    suspend fun setSeededStarterKeys(keys: Set<String>)
 }

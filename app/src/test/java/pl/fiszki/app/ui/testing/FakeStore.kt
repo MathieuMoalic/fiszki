@@ -342,4 +342,10 @@ class FakeSettingsRepository : SettingsRepository {
     override suspend fun setSeededStarterVersion(version: Int) {
         seeded = version
     }
+
+    var seededKeys: Set<String> = emptySet()
+    override suspend fun getSeededStarterKeys(): Set<String> = seededKeys
+    override suspend fun setSeededStarterKeys(keys: Set<String>) {
+        seededKeys = keys
+    }
 }

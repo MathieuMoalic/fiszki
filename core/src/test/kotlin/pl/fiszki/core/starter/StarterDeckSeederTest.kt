@@ -15,7 +15,7 @@ import pl.fiszki.core.testing.InMemoryStore
 class StarterDeckSeederTest {
     private val clock = FixedClock()
     private val store = InMemoryStore()
-    private val seeder = StarterDeckSeeder(store.words, store.decks, store.cards, store.settings, store.transactions, clock)
+    private val seeder = StarterDeckSeeder(store.words, store.decks, store.cards, store.settings, store.dismissals, store.transactions, clock)
 
     private fun sw(key: String, pl: String, fr: String, decks: List<String>, kind: WordKind = WordKind.NOUN, perf: String? = null) =
         StarterWord(key = key, pl = pl, fr = fr, kind = kind, gender = if (kind == WordKind.NOUN) Gender.M else null, plPerfective = perf, decks = decks)
@@ -53,7 +53,7 @@ class StarterDeckSeederTest {
     fun `a new version adds only missing words and never touches edits or renamed decks`() = runTest {
         seeder.seedIfNeeded(v1)
         val biuro = store.words.findByBuiltinKey("biuro")!!
-        store.words.update(biuro.copy(fr = "le bureau (lieu)", note = "ma note"))
+        store.words.update(biuro.copy(fr = "le bureau (lieu)", note = "ma note", updatedAt = biuro.createdAt + 1))
         val travail = store.decks.findByBuiltinKey("travail")!!
         store.decks.rename(travail.id, "Boulot")
         store.words.removeFromDeck(biuro.id, travail.id)
@@ -70,6 +70,62 @@ class StarterDeckSeederTest {
         assertTrue(store.words.getDeckIds(biuro.id).isEmpty(), "removing a starter word from a deck sticks")
         assertEquals(2, store.words.getDeckIds(store.words.findByBuiltinKey("dom")!!.id).size)
         assertEquals(2, store.settings.getSeededStarterVersion())
+    }
+
+    @Test
+    fun `a new version never brings back deleted or merged-away starter words and decks`() = runTest {
+        seeder.seedIfNeeded(v1)
+        store.words.delete(store.words.findByBuiltinKey("kawa")!!.id)
+        store.decks.delete(store.decks.findByBuiltinKey("cafe")!!.id)
+        val v2 = v1.copy(
+            version = 2,
+            words = v1.words + sw("dom", "dom", "la maison", listOf("cafe", "travail")),
+        )
+        val r = seeder.seedIfNeeded(v2)
+        assertEquals(1, r.wordsInserted)
+        assertEquals(0, r.decksCreated)
+        assertEquals(null, store.words.findByBuiltinKey("kawa"))
+        assertEquals(null, store.decks.findByBuiltinKey("cafe"))
+        val dom = store.words.findByBuiltinKey("dom")!!
+        assertEquals(setOf(store.decks.findByBuiltinKey("travail")!!.id), store.words.getDeckIds(dom.id))
+    }
+
+    @Test
+    fun `a new version corrects untouched starter words only`() = runTest {
+        seeder.seedIfNeeded(v1)
+        val kawa = store.words.findByBuiltinKey("kawa")!!
+        val biuro = store.words.findByBuiltinKey("biuro")!!
+        store.words.update(biuro.copy(note = "ma note", updatedAt = biuro.createdAt + 1))
+        val v2 = v1.copy(
+            version = 2,
+            words = v1.words.map {
+                when (it.key) {
+                    "kawa" -> it.copy(fr = "le café (boisson)", note = "nouveau")
+                    "biuro" -> it.copy(fr = "le bureau (pièce)")
+                    else -> it
+                }
+            },
+        )
+        val r = seeder.seedIfNeeded(v2)
+        assertEquals(1, r.wordsRefreshed)
+        val refreshed = store.words.getWord(kawa.id)!!
+        assertEquals("le café (boisson)", refreshed.fr)
+        assertEquals("nouveau", refreshed.note)
+        assertEquals(kawa.createdAt, refreshed.updatedAt, "still counts as untouched")
+        assertEquals("le bureau", store.words.getWord(biuro.id)!!.fr)
+    }
+
+    @Test
+    fun `near duplicates between two starter words are dismissed, not offered for merge`() = runTest {
+        val deck = v1.copy(words = v1.words + sw("lek", "lek", "le médicament", listOf("travail")) + sw("lęk", "lęk", "l'angoisse", listOf("travail")))
+        val mine = store.words.insert(Word(pl = "kawą", fr = "avec du café", kind = WordKind.PHRASE))
+        val r = seeder.seedIfNeeded(deck)
+        assertEquals(1, r.starterPairsDismissed)
+        val lek = store.words.findByBuiltinKey("lek")!!.id
+        val lęk = store.words.findByBuiltinKey("lęk")!!.id
+        assertEquals(setOf(pl.fiszki.core.duplicates.WordPair.of(lek, lęk)), store.dismissals.getDismissed())
+        val remaining = pl.fiszki.core.duplicates.DuplicateChecker(store.words.getAllWords()).findPairs(store.dismissals.getDismissed())
+        assertEquals(listOf(mine), remaining.map { it.first.id }, "a pair with a user word is still reported")
     }
 
     @Test
@@ -95,7 +151,7 @@ class StarterDeckSeederTest {
                 if (++calls == 3) error("disk full")
                 return failingStore.cards.insert(cards)
             }
-        }, failingStore.settings, failingStore.transactions, clock)
+        }, failingStore.settings, failingStore.dismissals, failingStore.transactions, clock)
         runCatching { failingSeeder.seedIfNeeded(broken) }
         assertTrue(failingStore.words.getAllWords().isEmpty())
         assertTrue(failingStore.decks.getDecks().isEmpty())

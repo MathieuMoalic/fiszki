@@ -82,6 +82,8 @@ class FakeSettingsRepository(
     override suspend fun setDeckSelection(selection: DeckSelection) { selectionFlow.value = selection }
     override suspend fun getSeededStarterVersion(): Int = 0
     override suspend fun setSeededStarterVersion(version: Int) = unused()
+    override suspend fun getSeededStarterKeys(): Set<String> = emptySet()
+    override suspend fun setSeededStarterKeys(keys: Set<String>) = unused()
 }
 
 class FakeDeckRepository(decks: List<DeckWithCount> = emptyList(), unassigned: Int = 0) : DeckRepository {
