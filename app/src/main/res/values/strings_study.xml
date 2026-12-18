@@ -93,7 +93,7 @@
         <item quantity="many">Aujourd’hui : %d révisions</item>
         <item quantity="other">Aujourd’hui : %d révisions</item>
     </plurals>
-    <string name="study_next_due">Des cartes en apprentissage reviennent à %s</string>
+    <string name="study_next_due">D’autres cartes reviennent à %s</string>
     <string name="study_refresh">Actualiser</string>
     <string name="study_finish">Terminer</string>
 </resources>

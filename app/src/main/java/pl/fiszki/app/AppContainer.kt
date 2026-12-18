@@ -73,6 +73,7 @@ class AppContainer(context: Context) {
         )
     }
     val statsCalculator by lazy { StatsCalculator() }
+    val studyMemory = pl.fiszki.app.ui.study.StudyMemory()
 
     fun newStudySession(selection: DeckSelection): StudySession = StudySession(
         selection = selection,

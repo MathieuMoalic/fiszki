@@ -201,6 +201,33 @@ class StudySessionTest {
     }
 
     @Test
+    fun `undo survives into a new session while its rating is the latest of the card`() = runTest {
+        addWord("dom", "la maison")
+        addWord("kot", "le chat")
+        val old = session()
+        val rated = old.rateShown(Rating.AGAIN)
+        val token = assertNotNull(old.lastUndo).encode()
+
+        val restored = session()
+        assertTrue(restored.restoreUndo(assertNotNull(UndoEntry.decode(token))))
+        assertTrue(restored.canUndo)
+        val back = assertNotNull(restored.undo())
+        assertEquals(rated.card.id, back.card.id)
+        assertEquals(FsrsState.NEW, card(back.card.wordId, Direction.PL_FR).state)
+        assertTrue(store.logs.getAll().isEmpty())
+        assertFalse(session().restoreUndo(UndoEntry.decode(token)!!), "its log is gone")
+        assertNull(UndoEntry.decode("not json"))
+
+        val s = session()
+        val first = s.rateShown(Rating.AGAIN)
+        val entry = s.lastUndo!!
+        clock.advanceMinutes(2)
+        s.next()
+        s.rate(first.card.id, Rating.GOOD, 1_000)
+        assertFalse(session().restoreUndo(entry), "a later rating of that card wins")
+    }
+
+    @Test
     fun `a new session resumes after process death without losing ratings`() = runTest {
         repeat(3) { addWord("słowo$it", "mot $it") }
         val s1 = session()
@@ -253,6 +280,44 @@ class StudySessionTest {
         assertEquals(FsrsState.NEW, fresh.item.card.state)
     }
 
+    private suspend fun oneDayReviewCard(pl: String, lastReview: Long, stability: Double = 1.377, difficulty: Double = 6.0): Card {
+        val id = addWord(pl, pl)
+        val c = card(id, Direction.PL_FR).copy(
+            state = FsrsState.REVIEW, stability = stability, difficulty = difficulty, lastReview = lastReview,
+            due = lastReview + 86_400_000L, scheduledDays = 1, reps = 2,
+        )
+        store.cards.update(c)
+        return c
+    }
+
+    @Test
+    fun `a 1 day card reviewed in the evening is not offered the next morning`() = runTest {
+        val evening = Instant.parse("2026-12-18T19:15:00Z").toEpochMilli()
+        val c = oneDayReviewCard("dom", evening)
+        clock.now = Instant.parse("2026-12-19T07:00:00Z").toEpochMilli()
+        val morning = assertIs<NextCard.Finished>(session().next())
+        assertEquals(c.due, morning.nextDue, "announced for later today")
+        clock.now = c.due
+        val out = session().rateShown(Rating.GOOD)
+        assertEquals(1, out.log.elapsedDays)
+        assertTrue(out.card.stability!! > 3.0, "a full review, not a same-day update: ${out.card.stability}")
+        assertTrue(out.card.scheduledDays > 1)
+    }
+
+    @Test
+    fun `a hard rating at 03_50 does not come back when the study day starts at 04_00`() = runTest {
+        val start = Instant.parse("2026-12-18T02:50:00Z").toEpochMilli()
+        oneDayReviewCard("kot", start, stability = 0.3, difficulty = 9.0)
+        clock.now = start + 86_400_000L
+        val s = session()
+        val hard = s.rateShown(Rating.HARD)
+        assertEquals(1, hard.card.scheduledDays)
+        clock.now = Instant.parse("2026-12-19T03:00:00Z").toEpochMilli()
+        assertIs<NextCard.Finished>(s.next(), "04:00 Warsaw: not due before 03:50 tomorrow")
+        clock.now = hard.card.due
+        assertEquals(1, s.rateShown(Rating.GOOD).log.elapsedDays)
+    }
+
     @Test
     fun `overlapping decks give each card once and selection filters`() = runTest {
         val travel = store.decks.insert(Deck(name = "Voyage"))
@@ -264,9 +329,10 @@ class StudySessionTest {
         addWord("luźny", "libre")
         addWord("praca", "le travail", setOf(other))
         val both = session(DeckSelection.Some(setOf(travel, food))).overview()
-        assertEquals(listOf("kawa", "chleb", "pociąg"), both.queue.items.map { it.word.pl })
+        assertEquals(setOf("kawa", "chleb", "pociąg"), both.queue.items.map { it.word.pl }.toSet())
+        assertEquals(3, both.queue.size)
         val unassigned = session(DeckSelection.Some(setOf(food), includeUnassigned = true)).overview()
-        assertEquals(listOf("kawa", "chleb", "luźny"), unassigned.queue.items.map { it.word.pl })
+        assertEquals(listOf("kawa", "chleb", "luźny").sorted(), unassigned.queue.items.map { it.word.pl }.sorted())
         assertEquals(5, session().overview().queue.size)
         assertTrue(session(DeckSelection.Some(emptySet())).overview().queue.isEmpty)
     }
@@ -355,6 +421,6 @@ class StudySessionTest {
         assertEquals(1, o.streakDays)
         assertEquals(1, o.today.totalReviews)
         assertEquals(1, o.queue.size, "the rated card waits for its 10 minute step")
-        assertEquals(clock.now + 10 * 60_000L, o.queue.nextLearningDue)
+        assertEquals(clock.now + 10 * 60_000L, o.queue.nextDue)
     }
 }

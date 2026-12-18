@@ -57,6 +57,7 @@ class StudyViewModelTest {
     private fun TestScope.viewModel(
         store: FakeReviewSession.Store,
         handle: SavedStateHandle = SavedStateHandle(),
+        memory: StudyMemory = StudyMemory(),
     ): StudyViewModel {
         val vm = StudyViewModel(
             session = FakeReviewSession(store),
@@ -66,6 +67,7 @@ class StudyViewModelTest {
             studySettings = settings,
             clock = clock,
             handle = handle,
+            memory = memory,
         )
         runCurrent()
         return vm
@@ -372,6 +374,77 @@ class StudyViewModelTest {
         advanceUntilIdle()
         assertEquals(14_000, store.rated.last().durationMs)
         assertEquals(listOf(Rating.GOOD, Rating.HARD), second.state.value.tally.ratings)
+    }
+
+    @Test
+    fun undoAndExplainSurviveProcessDeath() = runTest(main.dispatcher) {
+        val store = FakeReviewSession.Store(listOf(kawa, dom))
+        val handle = SavedStateHandle()
+        val first = viewModel(store, handle)
+        first.reveal()
+        first.rate(Rating.AGAIN)
+        advanceUntilIdle()
+
+        val restoredHandle = SavedStateHandle(handle.keys().associateWith { handle.get<Any>(it) })
+        val second = viewModel(store, restoredHandle)
+        advanceUntilIdle()
+        assertTrue(second.state.value.canUndo)
+        assertEquals(kawa, second.state.value.lastFailed)
+
+        second.undo()
+        advanceUntilIdle()
+        assertTrue(store.rated.isEmpty())
+        assertEquals(kawa, second.reviewing().item)
+        assertFalse(second.state.value.canUndo)
+    }
+
+    @Test
+    fun aNewVisitToRevisionCanStillUndoTheLastRating() = runTest(main.dispatcher) {
+        val store = FakeReviewSession.Store(listOf(kawa, dom))
+        val memory = StudyMemory()
+        val first = viewModel(store, memory = memory)
+        first.reveal()
+        first.rate(Rating.GOOD)
+        advanceUntilIdle()
+
+        val second = viewModel(store, memory = memory)
+        advanceUntilIdle()
+        assertTrue(second.state.value.canUndo)
+        assertNull(second.state.value.lastFailed, "only an Encore offers Expliquer")
+    }
+
+    @Test
+    fun aStaleUndoIsDropped() = runTest(main.dispatcher) {
+        val store = FakeReviewSession.Store(listOf(kawa, dom))
+        val memory = StudyMemory()
+        val first = viewModel(store, memory = memory)
+        first.reveal()
+        first.rate(Rating.AGAIN)
+        advanceUntilIdle()
+        store.rated += FakeReviewSession.RateCall(dom.card.id, Rating.GOOD, 1)
+
+        val second = viewModel(store, memory = memory)
+        advanceUntilIdle()
+        assertFalse(second.state.value.canUndo)
+        assertNull(second.state.value.lastFailed)
+        assertNull(memory.undoToken)
+    }
+
+    @Test
+    fun comingBackToTheScreenKeepsTheCardOnScreenAndItsReveal() = runTest(main.dispatcher) {
+        val store = FakeReviewSession.Store(listOf(kawa, dom))
+        val vm = viewModel(store)
+        vm.reveal()
+        advanceUntilIdle()
+        // A learning card falls due while the user edits the word.
+        store.queue.remove(dom)
+        store.queue.addFirst(dom)
+
+        vm.refresh()
+        advanceUntilIdle()
+        val shown = vm.reviewing()
+        assertEquals(kawa, shown.item)
+        assertTrue(shown.revealed)
     }
 
     @Test

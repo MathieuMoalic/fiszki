@@ -45,11 +45,11 @@ class DailyQueueBuilderTest {
                 card(10, FsrsState.NEW, now - 5),
             ),
         )
-        assertEquals(listOf(4L, 3L, 5L, 2L, 6L, 1L, 10L, 7L), q.items.map { it.card.id })
+        assertEquals(listOf(4L, 3L, 5L, 6L, 1L, 10L, 7L), q.items.map { it.card.id })
         assertEquals(3, q.learningCount)
-        assertEquals(2, q.reviewCount)
+        assertEquals(1, q.reviewCount)
         assertEquals(3, q.newCount)
-        assertEquals(now + 30 * minute, q.nextLearningDue)
+        assertEquals(now + 30 * minute, q.nextDue)
     }
 
     @Test
@@ -87,22 +87,34 @@ class DailyQueueBuilderTest {
     }
 
     @Test
-    fun `reviews due later today are included, tomorrow's are not`() {
-        val q = build(listOf(card(1, FsrsState.REVIEW, dayEnd - 1), card(2, FsrsState.REVIEW, dayEnd)))
+    fun `reviews come only once due, and the next one due today is announced`() {
+        val q = build(listOf(card(1, FsrsState.REVIEW, now), card(2, FsrsState.REVIEW, now + 1), card(3, FsrsState.REVIEW, dayEnd)))
         assertEquals(listOf(1L), q.items.map { it.card.id })
+        assertEquals(now + 1, q.nextDue)
+        assertNull(build(listOf(card(3, FsrsState.REVIEW, dayEnd))).nextDue, "tomorrow's reviews are not announced")
+        assertNull(
+            build(listOf(card(1, FsrsState.REVIEW, now), card(2, FsrsState.REVIEW, now + 1)), StudySettings(reviewCap = 1)).nextDue,
+            "nothing to announce once the review cap is reached",
+        )
     }
 
     @Test
     fun `nothing within learn ahead gives the next due`() {
         val q = build(listOf(card(1, FsrsState.LEARNING, now + 2 * minute)))
         assertTrue(q.isEmpty)
-        assertEquals(now + 2 * minute, q.nextLearningDue)
-        assertNull(build(emptyList()).nextLearningDue)
+        assertEquals(now + 2 * minute, q.nextDue)
+        assertNull(build(emptyList()).nextDue)
     }
 
     @Test
-    fun `ties on due are broken by card id`() {
-        val q = build(listOf(card(5, FsrsState.NEW, now), card(2, FsrsState.NEW, now), card(9, FsrsState.NEW, now)))
-        assertEquals(listOf(2L, 5L, 9L), q.items.map { it.card.id })
+    fun `new cards keep their due order and mix words that share a due`() {
+        val older = card(100, FsrsState.NEW, now - 1)
+        val batch = (1L..40L).map { card(it, FsrsState.NEW, now) }
+        val q = build(batch.reversed() + older, StudySettings(newPerDay = 11))
+        val ids = q.items.map { it.card.id }
+        assertEquals(100L, ids.first(), "an earlier word still comes first")
+        val picked = ids.drop(1)
+        assertTrue(picked.any { it <= 20 } && picked.any { it > 20 }, "both halves of a grouped batch: $picked")
+        assertEquals(ids, build(batch.shuffled() + older, StudySettings(newPerDay = 11)).items.map { it.card.id }, "stable order")
     }
 }

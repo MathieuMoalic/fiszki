@@ -1,5 +1,7 @@
 package pl.fiszki.core.model
 
+import kotlinx.serialization.Serializable
+
 /** PL_FR: Polish prompt, French answer (recognition). FR_PL: French prompt, Polish answer (recall). */
 enum class Direction { PL_FR, FR_PL }
 
@@ -36,6 +38,7 @@ enum class Rating(val value: Int) {
  * [activatedByHandover] is true for an FR_PL card unlocked by the handover: its first review does not
  * count toward the daily new-card limit.
  */
+@Serializable
 data class Card(
     val id: Long = 0,
     val wordId: Long,

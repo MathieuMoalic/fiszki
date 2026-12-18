@@ -165,12 +165,12 @@ class HomeViewModelTest {
     @Test
     fun nothingDueMeansNoStudyButton() = runTest(main.dispatcher) {
         val vm = HomeViewModel(decks, words, cards, logs, settings, clock) {
-            SessionOverview(DailyQueue.EMPTY.copy(nextLearningDue = clock.now + 60_000), TodayCounts(), 0)
+            SessionOverview(DailyQueue.EMPTY.copy(nextDue = clock.now + 60_000), TodayCounts(), 0)
         }
         vm.state.launchIn(backgroundScope)
         advanceUntilIdle()
         val counts = assertIs<HomeCounts.Ready>(vm.state.value.counts)
         assertFalse(counts.canStudy)
-        assertEquals(clock.now + 60_000, counts.nextLearningDue)
+        assertEquals(clock.now + 60_000, counts.nextDue)
     }
 }

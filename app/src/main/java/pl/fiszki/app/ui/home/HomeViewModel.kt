@@ -55,7 +55,7 @@ sealed interface HomeCounts {
         val reviewsToday: Int get() = overview.today.totalReviews
         val streakDays: Int get() = overview.streakDays
         val canStudy: Boolean get() = !overview.queue.isEmpty
-        val nextLearningDue: Long? get() = overview.queue.nextLearningDue
+        val nextDue: Long? get() = overview.queue.nextDue
     }
 }
 

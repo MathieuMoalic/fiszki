@@ -18,6 +18,7 @@ import pl.fiszki.core.study.TodayCounts
 class FakeReviewSession(private val store: Store) : ReviewSession {
     class Store(initial: List<CardWithWord>) {
         val queue: ArrayDeque<CardWithWord> = ArrayDeque(initial)
+        val known: Map<Long, CardWithWord> = initial.associateBy { it.card.id }
         val rated = mutableListOf<RateCall>()
         var nextDue: Long? = null
         var events: Map<Long, HandoverEvent> = emptyMap()
@@ -28,12 +29,16 @@ class FakeReviewSession(private val store: Store) : ReviewSession {
     data class RateCall(val cardId: Long, val rating: Rating, val durationMs: Long)
 
     private val undoStack = ArrayDeque<CardWithWord>()
+    private var pinned: Long? = null
     var nextCalls = 0
         private set
 
     override suspend fun next(): NextCard {
         nextCalls++
         if (store.failNext) throw IllegalStateException("boom")
+        pinned?.let { id ->
+            store.queue.firstOrNull { it.card.id == id }?.let { store.queue.remove(it); store.queue.addFirst(it) }
+        }
         val head = store.queue.firstOrNull()
             ?: return NextCard.Finished(TodayCounts(totalReviews = store.rated.size), store.nextDue)
         val previews = Rating.entries.associateWith { rating ->
@@ -53,6 +58,7 @@ class FakeReviewSession(private val store: Store) : ReviewSession {
 
     override suspend fun rate(cardId: Long, rating: Rating, durationMs: Long): RateOutcome {
         if (store.failRate) throw IllegalStateException("disk full")
+        pinned = null
         val head = store.queue.removeFirst()
         check(head.card.id == cardId) { "rated $cardId but the head is ${head.card.id}" }
         store.rated += RateCall(cardId, rating, durationMs)
@@ -66,10 +72,26 @@ class FakeReviewSession(private val store: Store) : ReviewSession {
 
     override val canUndo: Boolean get() = undoStack.isNotEmpty()
 
+    override fun showFirst(cardId: Long) {
+        pinned = cardId
+    }
+
+    override fun undoToken(): String? = undoStack.lastOrNull()?.card?.id?.toString()
+
+    override suspend fun restoreUndo(token: String): Boolean {
+        val id = token.toLongOrNull() ?: return false
+        if (store.rated.lastOrNull()?.cardId != id) return false
+        undoStack.addLast(store.known[id] ?: return false)
+        return true
+    }
+
+    override suspend fun cardWithWord(cardId: Long): CardWithWord? = store.known[cardId]
+
     override suspend fun undo(): CardWithWord? {
         val last = undoStack.removeLastOrNull() ?: return null
         store.rated.removeAt(store.rated.lastIndex)
         store.queue.addFirst(last)
+        pinned = last.card.id
         return last
     }
 

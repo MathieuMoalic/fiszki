@@ -189,7 +189,7 @@ private fun TodayCard(counts: HomeCounts, zone: ZoneId, onStartStudy: () -> Unit
                 val label = when {
                     counts is HomeCounts.Failed -> stringResource(R.string.home_counts_failed)
                     ready != null && !ready.canStudy ->
-                        ready.nextLearningDue?.let { stringResource(R.string.home_next_due, clock(it, zone)) }
+                        ready.nextDue?.let { stringResource(R.string.home_next_due, clock(it, zone)) }
                             ?: stringResource(R.string.home_come_back_tomorrow)
                     total > 0 -> stringResource(R.string.home_start_study_count, total)
                     else -> stringResource(R.string.home_start_study)

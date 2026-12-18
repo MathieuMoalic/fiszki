@@ -22,8 +22,8 @@ import pl.fiszki.core.time.StudyDay
 /**
  * One review session over [selection]. Every rating is written immediately (card(s) + log in one
  * transaction), and [next] rebuilds the queue from the store, so a process death never loses a rating:
- * a new session over the same selection resumes where the old one stopped. Only the undo history is
- * in memory. The scheduler is created from the current [pl.fiszki.core.model.StudySettings]
+ * a new session over the same selection resumes where the old one stopped. The undo history is in
+ * memory; a screen keeps [lastUndo] and hands it back with [restoreUndo] after a process death. The scheduler is created from the current [pl.fiszki.core.model.StudySettings]
  * (desiredRetention) at each rating. Not thread-safe: call from one coroutine at a time.
  */
 class StudySession(
@@ -58,7 +58,7 @@ class StudySession(
         val context = loadContext()
         val queue = pinFirst(deferLastRatedWord(context.queue))
         val first = queue.items.firstOrNull()
-            ?: return NextCard.Finished(context.today, queue.nextLearningDue?.takeIf { it < context.dayEnd })
+            ?: return NextCard.Finished(context.today, queue.nextDue?.takeIf { it < context.dayEnd })
         val scheduler = schedulerFactory(context.settings.desiredRetention)
         return NextCard.Show(
             item = first,
@@ -122,6 +122,27 @@ class StudySession(
     }
 
     val canUndo: Boolean get() = undoStack.isNotEmpty()
+
+    /** What [undo] would restore now, small enough to keep in saved state. */
+    val lastUndo: UndoEntry? get() = undoStack.lastOrNull()
+
+    /**
+     * Puts back an entry kept from an earlier session (process death, screen left and reopened).
+     * Accepted only while its log is still the latest of its card, so it can never roll back a
+     * rating given since.
+     */
+    suspend fun restoreUndo(entry: UndoEntry): Boolean {
+        if (undoStack.any { it.logId == entry.logId }) return true
+        val latest = logs.getForCard(entry.cardBefore.id).maxWithOrNull(compareBy({ it.reviewedAt }, { it.id })) ?: return false
+        if (latest.id != entry.logId) return false
+        val card = cards.getCard(entry.cardBefore.id) ?: return false
+        if (card.wordId != entry.cardBefore.wordId) return false
+        undoStack.addLast(entry)
+        return true
+    }
+
+    /** A card with its word as stored now, or null when it is gone. */
+    suspend fun cardWithWord(cardId: Long): CardWithWord? = cards.getCardWithWord(cardId)
 
     /**
      * Shows [cardId] first on the next [next] calls while it is still in the queue, until a rating.
@@ -248,8 +269,18 @@ data class SessionOverview(
 )
 
 /** The state before one rating, enough to restore it. */
+@kotlinx.serialization.Serializable
 data class UndoEntry(
     val cardBefore: Card,
     val siblingBefore: Card?,
     val logId: Long,
-)
+) {
+    fun encode(): String = Json.encodeToString(serializer(), this)
+
+    companion object {
+        private val Json = kotlinx.serialization.json.Json { ignoreUnknownKeys = true }
+
+        /** Null for anything that is not an encoded entry (e.g. written by another app version). */
+        fun decode(text: String): UndoEntry? = runCatching { Json.decodeFromString(serializer(), text) }.getOrNull()
+    }
+}
