@@ -96,7 +96,6 @@ fun GenerateScreen(
             settings = c.settingsRepository,
             ai = c.aiAssistant,
             importer = c.proposalImporter,
-            wordService = c.wordService,
             clock = c.clock,
             handle = handle,
         )
@@ -469,7 +468,11 @@ private fun ProposalRow(item: ProposalItem, onToggle: () -> Unit, onEdit: () -> 
                 }
                 item.exactOf?.let { existing ->
                     Text(
-                        stringResource(R.string.generate_exact_flag, existing.plDisplay),
+                        // Proposals checked against earlier ones in the list carry negative ids.
+                        stringResource(
+                            if (existing.id < 0) R.string.generate_exact_in_list else R.string.generate_exact_flag,
+                            existing.plDisplay,
+                        ),
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.error,
                     )

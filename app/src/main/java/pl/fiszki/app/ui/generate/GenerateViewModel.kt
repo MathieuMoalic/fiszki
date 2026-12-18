@@ -38,7 +38,6 @@ import pl.fiszki.core.ports.SettingsRepository
 import pl.fiszki.core.ports.WordRepository
 import pl.fiszki.core.words.GenerationExclusions
 import pl.fiszki.core.words.ProposalImporter
-import pl.fiszki.core.words.WordService
 
 /** One proposal in the review list. [exactOf] is set when an edit turned it into a word already stored. */
 data class ProposalItem(
@@ -109,10 +108,9 @@ class GenerateViewModel(
     initialDeckId: Long,
     private val words: WordRepository,
     private val decks: DeckRepository,
-    settings: SettingsRepository,
+    private val settings: SettingsRepository,
     private val ai: AiAssistant,
     private val importer: ProposalImporter,
-    private val wordService: WordService,
     private val clock: Clock,
     private val handle: SavedStateHandle = SavedStateHandle(),
 ) : ViewModel() {
@@ -129,7 +127,7 @@ class GenerateViewModel(
     private var nextItemId = (restored?.items?.maxOfOrNull { it.id } ?: -1) + 1
 
     init {
-        if (restored != null && restored.items.isNotEmpty()) viewModelScope.launch { recheckRestored() }
+        if (restored != null && restored.items.isNotEmpty()) viewModelScope.launch { recheckAll() }
         viewModelScope.launch {
             _state.map { SavedGenerate.of(it) }.distinctUntilChanged().collect {
                 handle[KEY_STATE] = json.encodeToString(SavedGenerate.serializer(), it)
@@ -155,8 +153,11 @@ class GenerateViewModel(
         }
     }
 
-    private fun defaultChoice(decks: List<Deck>): DeckChoice =
-        decks.firstOrNull()?.let { DeckChoice.Existing(it.id) } ?: DeckChoice.New
+    /**
+     * Without a deck to start from, a new deck named after the topic: preselecting an unrelated
+     * existing deck would file "la banque" under whatever deck sorts first.
+     */
+    private fun defaultChoice(@Suppress("UNUSED_PARAMETER") decks: List<Deck>): DeckChoice = DeckChoice.New
 
     fun onTopicChange(value: String) = _state.update {
         it.copy(
@@ -278,33 +279,16 @@ class GenerateViewModel(
 
     fun cancelEdit() = _state.update { it.copy(editing = null) }
 
-    /** Applies the edit, then re-checks the edited proposal against the collection. */
+    /**
+     * Applies the edit, then re-checks the whole list: an edit can make this proposal, or one after
+     * it, a duplicate of the collection or of another proposal.
+     */
     fun saveEdit(itemId: Int, proposal: AiCardProposal) {
         val cleaned = proposal.cleaned()
         if (cleaned.pl.isBlank() || cleaned.fr.isBlank()) return
         _state.update { it.copy(editing = null) }
         updateItem(itemId) { it.copy(proposal = cleaned) }
-        viewModelScope.launch {
-            val check = try {
-                wordService.checkDuplicates(cleaned.toCandidate())
-            } catch (e: CancellationException) {
-                throw e
-            } catch (e: Exception) {
-                return@launch
-            }
-            updateItem(itemId) {
-                if (it.proposal != cleaned) {
-                    it
-                } else {
-                    val exact = check.exact.firstOrNull()?.existing
-                    it.copy(
-                        near = if (exact == null) check.near else emptyList(),
-                        exactOf = exact,
-                        checked = exact == null && it.checked,
-                    )
-                }
-            }
-        }
+        viewModelScope.launch { recheckAll() }
     }
 
     fun save() {
@@ -315,8 +299,9 @@ class GenerateViewModel(
         _state.update { it.copy(phase = GeneratePhase.Saving, saveFailed = false) }
         viewModelScope.launch {
             try {
-                val deck = resolveDeck(choice, s.newDeckName)
+                val (deck, created) = resolveDeck(choice, s.newDeckName)
                 val ids = importer.save(selected.map { it.proposal }, setOf(deck.id), WordSource.AI)
+                if (created) addToHomeSelection(deck.id)
                 _state.update { it.copy(phase = GeneratePhase.Results) }
                 events.send(GenerateEvent.Saved(added = ids.size, skipped = selected.size - ids.size, deckName = deck.name))
             } catch (e: CancellationException) {
@@ -329,11 +314,24 @@ class GenerateViewModel(
 
     fun saveFailureShown() = _state.update { it.copy(saveFailed = false) }
 
-    private suspend fun resolveDeck(choice: DeckChoice, newName: String): Deck = when (choice) {
-        is DeckChoice.Existing -> decks.getDeck(choice.deckId) ?: error("Deck ${choice.deckId} is gone")
+    /** The deck to save into, and whether it was created just now. */
+    private suspend fun resolveDeck(choice: DeckChoice, newName: String): Pair<Deck, Boolean> = when (choice) {
+        is DeckChoice.Existing -> (decks.getDeck(choice.deckId) ?: error("Deck ${choice.deckId} is gone")) to false
         DeckChoice.New -> {
             val name = newName.trim().replace(Regex("\\s+"), " ")
-            decks.findByName(name) ?: Deck(name = name, createdAt = clock.nowMillis()).let { it.copy(id = decks.insert(it)) }
+            decks.findByName(name)?.let { it to false }
+                ?: (Deck(name = name, createdAt = clock.nowMillis()).let { it.copy(id = decks.insert(it)) } to true)
+        }
+    }
+
+    /** A deck made for these words joins the Accueil selection, so "Réviser" includes them. */
+    private suspend fun addToHomeSelection(deckId: Long) {
+        try {
+            val current = settings.deckSelection.first()
+            if (current is DeckSelection.Some) settings.setDeckSelection(current.copy(deckIds = current.deckIds + deckId))
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Exception) {
         }
     }
 
@@ -353,8 +351,11 @@ class GenerateViewModel(
         }
     }
 
-    /** Words saved since the list was shown (before process death) now count as already present. */
-    private suspend fun recheckRestored() {
+    /**
+     * Each proposal against the collection and the proposals before it. After process death, words
+     * saved since the list was shown now count as already present.
+     */
+    private suspend fun recheckAll() {
         val shown = _state.value.items
         val results = try {
             importer.recheck(shown.map { it.proposal })

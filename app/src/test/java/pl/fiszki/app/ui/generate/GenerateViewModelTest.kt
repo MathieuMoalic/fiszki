@@ -7,6 +7,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.advanceUntilIdle
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -61,15 +62,17 @@ class GenerateViewModelTest {
         settings = store.settingsRepository,
         ai = ai,
         importer = ProposalImporter(store.wordRepository, store.cardRepository, store.transactionRunner, store.clock, EmptyCoroutineContext),
-        wordService = WordService(store.wordRepository, store.cardRepository, store.transactionRunner, store.clock, EmptyCoroutineContext),
         clock = store.clock,
         handle = handle,
     ))
 
     @Test
-    fun preselectsTheRouteDeckOrTheFirstOne() = runTest {
+    fun preselectsTheRouteDeckOrANewDeckNamedAfterTheTopic() = runTest {
         assertEquals(DeckChoice.Existing(travel.id), vm(travel.id).state.value.deckChoice)
-        assertEquals(DeckChoice.Existing(food.id), vm(NO_ID).state.value.deckChoice)
+        val free = vm(NO_ID)
+        assertEquals(DeckChoice.New, free.state.value.deckChoice)
+        free.onTopicChange("la banque et les finances")
+        assertEquals("La banque et les finances", free.state.value.newDeckName)
     }
 
     @Test
@@ -142,6 +145,44 @@ class GenerateViewModelTest {
         val deck = store.decks.value.values.single { it.name == "À la gare" }
         assertEquals(2, store.words.value.values.count { deck.id in store.deckIdsOf(it.id) })
         assertEquals("À la gare", (events.single() as GenerateEvent.Saved).deckName)
+    }
+
+    @Test
+    fun aDeckMadeForTheProposalsJoinsTheHomeSelection() = runTest {
+        store.settingsRepository.setDeckSelection(pl.fiszki.core.model.DeckSelection.Some(setOf(food.id)))
+        val vm = vm(NO_ID)
+        vm.onTopicChange("la banque")
+        vm.generate()
+        advanceUntilIdle()
+        vm.save()
+        advanceUntilIdle()
+        val deck = store.decks.value.values.single { it.name == "La banque" }
+        assertEquals(
+            pl.fiszki.core.model.DeckSelection.Some(setOf(food.id, deck.id)),
+            store.settingsRepository.deckSelection.first(),
+        )
+    }
+
+    @Test
+    fun anEditIsCheckedAgainstTheOtherProposalsToo() = runTest {
+        val vm = vm()
+        vm.onTopicChange("cuisine")
+        vm.generate()
+        advanceUntilIdle()
+        val herbata = vm.state.value.items.first { it.proposal.pl == "herbata" }
+        val gotowac = vm.state.value.items.first { it.proposal.pl == "gotować" }
+        vm.saveEdit(gotowac.id, gotowac.proposal.copy(pl = "herbata", kind = WordKind.NOUN, plPerfective = null, fr = "une tisane"))
+        advanceUntilIdle()
+        val edited = vm.state.value.items.first { it.id == gotowac.id }
+        assertEquals("herbata", edited.exactOf?.pl)
+        assertFalse(edited.selectable)
+
+        vm.saveEdit(gotowac.id, gotowac.proposal.copy(pl = "herbatka", kind = WordKind.NOUN, plPerfective = null, fr = "le thé"))
+        advanceUntilIdle()
+        val near = vm.state.value.items.first { it.id == gotowac.id }
+        assertNull(near.exactOf)
+        assertEquals("same French meaning as an earlier proposal", "herbata", near.near.single().existing.pl)
+        assertTrue(vm.state.value.items.first { it.id == herbata.id }.near.isEmpty())
     }
 
     @Test

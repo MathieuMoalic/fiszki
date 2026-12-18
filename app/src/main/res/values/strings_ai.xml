@@ -39,6 +39,7 @@
     <string name="generate_near_flag">Doublon possible ?</string>
     <string name="generate_near_with">Proche de %1$s</string>
     <string name="generate_exact_flag">Déjà présent : %1$s</string>
+    <string name="generate_exact_in_list">Déjà proposé plus haut : %1$s</string>
     <string name="generate_edit_item">Modifier la proposition</string>
     <plurals name="generate_saved">
         <item quantity="one">%1$d mot ajouté à « %2$s ».</item>
