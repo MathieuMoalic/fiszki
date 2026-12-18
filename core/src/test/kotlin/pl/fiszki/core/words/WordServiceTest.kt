@@ -154,6 +154,27 @@ class ProposalImporterTest {
     }
 
     @Test
+    fun `screen also hides repeats of proposals already shown`() = runTest {
+        val screened = importer.screen(
+            listOf(p("herbata", "le thé"), p("kubek", "la tasse"), p("filiżanka", "la tasse")),
+            shown = listOf(p("Herbata", "thé"), p("szklanka", "le verre")),
+        )
+        assertEquals(1, screened.alreadyPresent)
+        assertEquals(listOf("kubek", "filiżanka"), screened.items.map { it.proposal.pl })
+        assertEquals("kubek", screened.items[1].nearDuplicates.single().existing.pl)
+    }
+
+    @Test
+    fun `recheck keeps every proposal and reports words saved since as exact`() = runTest {
+        store.words.insert(Word(pl = "herbata", fr = "le thé", kind = WordKind.NOUN))
+        val results = importer.recheck(listOf(p("herbata", "le thé"), p("kubek", "la tasse"), p("filiżanka", "la tasse")))
+        assertEquals(3, results.size)
+        assertTrue(results[0].isExact)
+        assertTrue(results[1].isClean)
+        assertEquals("kubek", results[2].near.single().existing.pl)
+    }
+
+    @Test
     fun `save inserts words with cards and decks, skipping exact duplicates`() = runTest {
         val deck = store.decks.insert(Deck(name = "Café"))
         store.words.insert(Word(pl = "kawa", fr = "le café", kind = WordKind.NOUN))

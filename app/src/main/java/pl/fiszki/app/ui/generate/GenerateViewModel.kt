@@ -1,5 +1,6 @@
 package pl.fiszki.app.ui.generate
 
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlin.coroutines.cancellation.CancellationException
@@ -9,14 +10,20 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.Json
+import pl.fiszki.app.ai.AiPrompts
 import pl.fiszki.app.ui.navigation.NO_ID
 import pl.fiszki.core.duplicates.NearDuplicate
 import pl.fiszki.core.model.Deck
 import pl.fiszki.core.model.DeckSelection
+import pl.fiszki.core.model.Gender
 import pl.fiszki.core.model.Word
 import pl.fiszki.core.model.WordKind
 import pl.fiszki.core.model.WordSource
@@ -29,6 +36,7 @@ import pl.fiszki.core.ports.DeckRepository
 import pl.fiszki.core.ports.GenerateCardsRequest
 import pl.fiszki.core.ports.SettingsRepository
 import pl.fiszki.core.ports.WordRepository
+import pl.fiszki.core.words.GenerationExclusions
 import pl.fiszki.core.words.ProposalImporter
 import pl.fiszki.core.words.WordService
 
@@ -63,6 +71,8 @@ data class GenerateUiState(
     val deckChoice: DeckChoice? = null,
     val newDeckName: String = "",
     val count: Int = GenerateViewModel.DEFAULT_COUNT,
+    /** The count asked for when the shown results were generated. */
+    val requestedCount: Int = GenerateViewModel.DEFAULT_COUNT,
     val decks: List<Deck> = emptyList(),
     val hasApiKey: Boolean = false,
     val phase: GeneratePhase = GeneratePhase.Form,
@@ -76,6 +86,13 @@ data class GenerateUiState(
 ) {
     val selectedCount: Int get() = items.count { it.checked && it.selectable }
     val hasResults: Boolean get() = items.isNotEmpty() || alreadyPresent > 0
+    /** How many more proposals would reach the requested count, after some were hidden as already present. */
+    val topUpCount: Int
+        get() = if (alreadyPresent > 0 && phase == GeneratePhase.Results) {
+            (requestedCount - items.count { it.selectable }).coerceAtLeast(0)
+        } else {
+            0
+        }
     val targetDeckName: String?
         get() = when (val c = deckChoice) {
             is DeckChoice.Existing -> decks.firstOrNull { it.id == c.deckId }?.name
@@ -97,17 +114,27 @@ class GenerateViewModel(
     private val importer: ProposalImporter,
     private val wordService: WordService,
     private val clock: Clock,
+    private val handle: SavedStateHandle = SavedStateHandle(),
 ) : ViewModel() {
-    private val _state = MutableStateFlow(GenerateUiState())
+    private val restored: SavedGenerate? = handle.get<String>(KEY_STATE)
+        ?.let { runCatching { json.decodeFromString(SavedGenerate.serializer(), it) }.getOrNull() }
+
+    private val _state = MutableStateFlow(restored?.toUiState() ?: GenerateUiState())
     val state: StateFlow<GenerateUiState> = _state.asStateFlow()
 
     private val events = Channel<GenerateEvent>(Channel.BUFFERED)
     val eventFlow: Flow<GenerateEvent> = events.receiveAsFlow()
 
     private var generateJob: Job? = null
-    private var nextItemId = 0
+    private var nextItemId = (restored?.items?.maxOfOrNull { it.id } ?: -1) + 1
 
     init {
+        if (restored != null && restored.items.isNotEmpty()) viewModelScope.launch { recheckRestored() }
+        viewModelScope.launch {
+            _state.map { SavedGenerate.of(it) }.distinctUntilChanged().collect {
+                handle[KEY_STATE] = json.encodeToString(SavedGenerate.serializer(), it)
+            }
+        }
         viewModelScope.launch {
             decks.observeDecks().collect { list ->
                 val deckList = list.map { it.deck }
@@ -167,11 +194,24 @@ class GenerateViewModel(
             return
         }
         if (s.phase == GeneratePhase.Loading || s.phase == GeneratePhase.Saving) return
+        request(s, count = s.count, shown = emptyList())
+    }
+
+    /** Asks for as many proposals as were hidden as already present, and adds the new ones to the list. */
+    fun topUp() {
+        val s = _state.value
+        val missing = s.topUpCount
+        if (missing <= 0) return
+        request(s, count = missing, shown = s.items.map { it.proposal })
+    }
+
+    private fun request(s: GenerateUiState, count: Int, shown: List<AiCardProposal>) {
+        val append = shown.isNotEmpty()
         _state.update { it.copy(phase = GeneratePhase.Loading, error = null) }
         generateJob = viewModelScope.launch {
-            val avoid = avoidList(s.deckChoice)
+            val avoid = avoidList(s) + shown.flatMap { listOfNotNull(it.pl, it.plPerfective) }
             val result = try {
-                ai.generateCards(GenerateCardsRequest(topic = s.topic.trim(), count = s.count, avoidPl = avoid))
+                ai.generateCards(GenerateCardsRequest(topic = s.topic.trim(), count = count, avoidPl = avoid.distinct()))
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
@@ -183,16 +223,33 @@ class GenerateViewModel(
                 }
                 is AiResult.Success -> {
                     val screened = try {
-                        importer.screen(result.value)
+                        importer.screen(result.value, shown)
                     } catch (e: CancellationException) {
                         throw e
                     } catch (e: Exception) {
-                        _state.update { it.copy(phase = GeneratePhase.Form, error = AiError.BadResponse(e.message)) }
+                        _state.update {
+                            it.copy(phase = if (append) GeneratePhase.Results else GeneratePhase.Form, error = AiError.BadResponse(e.message))
+                        }
                         return@launch
                     }
                     val items = screened.items.map { ProposalItem(id = nextItemId++, proposal = it.proposal, near = it.nearDuplicates) }
                     _state.update {
-                        it.copy(phase = GeneratePhase.Results, items = items, alreadyPresent = screened.alreadyPresent, error = null)
+                        if (append) {
+                            it.copy(
+                                phase = GeneratePhase.Results,
+                                items = it.items + items,
+                                alreadyPresent = it.alreadyPresent + screened.alreadyPresent,
+                                error = null,
+                            )
+                        } else {
+                            it.copy(
+                                phase = GeneratePhase.Results,
+                                items = items,
+                                alreadyPresent = screened.alreadyPresent,
+                                requestedCount = s.count,
+                                error = null,
+                            )
+                        }
                     }
                 }
             }
@@ -280,16 +337,40 @@ class GenerateViewModel(
         }
     }
 
-    private suspend fun avoidList(choice: DeckChoice?): List<String> {
-        if (choice !is DeckChoice.Existing) return emptyList()
+    private suspend fun avoidList(s: GenerateUiState): List<String> {
         return try {
-            words.observeWords(DeckSelection.Some(setOf(choice.deckId))).first()
-                .flatMap { it.word.plForms }
-                .take(MAX_AVOID)
+            GenerationExclusions.polishForms(
+                words = words.observeWords(DeckSelection.All).first(),
+                topic = s.topic,
+                targetDeckId = (s.deckChoice as? DeckChoice.Existing)?.deckId,
+                deckNames = s.decks.associate { it.id to it.name },
+                limit = MAX_AVOID,
+            )
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
             emptyList()
+        }
+    }
+
+    /** Words saved since the list was shown (before process death) now count as already present. */
+    private suspend fun recheckRestored() {
+        val shown = _state.value.items
+        val results = try {
+            importer.recheck(shown.map { it.proposal })
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            return
+        }
+        _state.update { s ->
+            if (s.items.map { it.proposal } != shown.map { it.proposal }) return@update s
+            s.copy(
+                items = s.items.zip(results) { item, check ->
+                    val exact = check.exact.firstOrNull()?.existing
+                    item.copy(near = if (exact == null) check.near else emptyList(), exactOf = exact, checked = exact == null && item.checked)
+                },
+            )
         }
     }
 
@@ -302,7 +383,9 @@ class GenerateViewModel(
         const val MIN_COUNT = 5
         const val MAX_COUNT = 30
         /** Keeps the prompt short; the duplicate check catches whatever the model repeats anyway. */
-        private const val MAX_AVOID = 150
+        private const val MAX_AVOID = AiPrompts.MAX_AVOID
+        private const val KEY_STATE = "generate_state"
+        private val json = Json { ignoreUnknownKeys = true }
 
         fun suggestedDeckName(topic: String): String = topic.trim().replaceFirstChar { it.titlecase() }.take(60)
     }
@@ -317,3 +400,71 @@ private fun AiCardProposal.cleaned(): AiCardProposal = copy(
     exampleFr = exampleFr?.trim()?.ifEmpty { null },
 )
 
+
+/**
+ * What survives process death: the form and the proposals with their ticks and edits. Duplicate
+ * flags are recomputed on restore, and an interrupted request or save restarts from the form or list.
+ */
+@Serializable
+private data class SavedGenerate(
+    val topic: String,
+    val deckId: Long? = null,
+    val newDeck: Boolean = false,
+    val newDeckName: String = "",
+    val count: Int = GenerateViewModel.DEFAULT_COUNT,
+    val requestedCount: Int = GenerateViewModel.DEFAULT_COUNT,
+    val results: Boolean = false,
+    val alreadyPresent: Int = 0,
+    val items: List<SavedProposal> = emptyList(),
+) {
+    fun toUiState() = GenerateUiState(
+        topic = topic,
+        deckChoice = when {
+            newDeck -> DeckChoice.New
+            deckId != null -> DeckChoice.Existing(deckId)
+            else -> null
+        },
+        newDeckName = newDeckName,
+        count = count,
+        requestedCount = requestedCount,
+        phase = if (results) GeneratePhase.Results else GeneratePhase.Form,
+        items = items.map { ProposalItem(id = it.id, proposal = it.toProposal(), checked = it.checked) },
+        alreadyPresent = alreadyPresent,
+    )
+
+    companion object {
+        fun of(s: GenerateUiState) = SavedGenerate(
+            topic = s.topic,
+            deckId = (s.deckChoice as? DeckChoice.Existing)?.deckId,
+            newDeck = s.deckChoice == DeckChoice.New,
+            newDeckName = s.newDeckName,
+            count = s.count,
+            requestedCount = s.requestedCount,
+            results = s.hasResults,
+            alreadyPresent = s.alreadyPresent,
+            items = s.items.map { SavedProposal.of(it) },
+        )
+    }
+}
+
+@Serializable
+private data class SavedProposal(
+    val id: Int,
+    val pl: String,
+    val fr: String,
+    val kind: WordKind,
+    val gender: Gender? = null,
+    val plPerfective: String? = null,
+    val examplePl: String? = null,
+    val exampleFr: String? = null,
+    val note: String? = null,
+    val checked: Boolean = true,
+) {
+    fun toProposal() = AiCardProposal(pl, fr, kind, gender, plPerfective, examplePl, exampleFr, note)
+
+    companion object {
+        fun of(item: ProposalItem) = with(item.proposal) {
+            SavedProposal(item.id, pl, fr, kind, gender, plPerfective, examplePl, exampleFr, note, item.checked)
+        }
+    }
+}

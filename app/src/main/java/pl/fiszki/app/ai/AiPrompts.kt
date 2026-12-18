@@ -12,7 +12,7 @@ import pl.fiszki.core.ports.GenerateCardsRequest
  * models answering in the prompt's language keeps English out of explanations and translations.
  */
 object AiPrompts {
-    const val MAX_AVOID = 150
+    const val MAX_AVOID = 300
 
     val SYSTEM: String = """
         Tu es un professeur de polonais expérimenté qui prépare du matériel pour un francophone de niveau B1+.
@@ -33,9 +33,9 @@ object AiPrompts {
             appendLine("- Verbes : \"pl\" est TOUJOURS l'infinitif imperfectif et \"plPerfective\" l'infinitif perfectif correspondant (ex. robić / zrobić, kupować / kupić), même quand le perfectif est plus courant (dostawać / dostać, zdążać / zdążyć). \"plPerfective\" vaut null seulement pour un verbe sans partenaire (mieć, bać się) ou bi-aspectuel (awansować). Inclus au moins un tiers de verbes.")
             appendLine("- Adjectifs : au masculin singulier, nominatif.")
             appendLine("- Expressions (PHRASE) : courtes et figées, telles qu'on les dit.")
-            appendLine("- \"fr\" : traduction française naturelle et concise, sans article pour les noms (ex. « réunion », pas « la réunion ») ; infinitif pour les verbes. Pas d'anglais.")
+            appendLine("- \"fr\" : traduction française naturelle et concise, avec l'article défini pour les noms, qui montre le genre français (ex. « la réunion », « l'arrêt de bus ») ; infinitif pour les verbes. Pas d'anglais.")
             appendLine("- \"examplePl\" : une phrase courte (5 à 12 mots), naturelle, qui utilise le mot (forme fléchie permise) ; \"exampleFr\" : sa traduction française.")
-            appendLine("- \"note\" : facultative, une remarque très courte en français vraiment utile (rection comme « + dopełniacz », pluriel ou génitif irrégulier, autre sens fréquent), sinon null. Pas de remarque évidente ou douteuse.")
+            appendLine("- \"note\" : facultative, une remarque très courte en français vraiment utile (rection comme « + génitif », avec le nom français du cas, pluriel ou génitif irrégulier, autre sens fréquent), sinon null. Pas de remarque évidente ou douteuse.")
             appendLine("- Pas de doublons dans la liste, pas de noms propres.")
             if (avoid.isNotEmpty()) {
                 appendLine("- L'apprenant connaît déjà ces mots, ne les propose pas : ${avoid.joinToString(", ")}.")
@@ -43,7 +43,7 @@ object AiPrompts {
             appendLine()
             appendLine("Format exact de la réponse :")
             append(
-                """{"cards": [{"pl": "spotkanie", "fr": "réunion", "kind": "NOUN", "gender": "N", "plPerfective": null, """ +
+                """{"cards": [{"pl": "spotkanie", "fr": "la réunion", "kind": "NOUN", "gender": "N", "plPerfective": null, """ +
                     """"examplePl": "Spotkanie zaczyna się o dziewiątej.", "exampleFr": "La réunion commence à neuf heures.", "note": null}, """ +
                     """{"pl": "załatwiać", "fr": "régler (une affaire)", "kind": "VERB", "gender": null, "plPerfective": "załatwić", """ +
                     """"examplePl": "Muszę dziś załatwić sprawę w urzędzie.", "exampleFr": "Je dois régler une affaire à la mairie aujourd'hui.", "note": null}]}""",

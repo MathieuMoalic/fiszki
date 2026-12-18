@@ -98,6 +98,7 @@ fun GenerateScreen(
             importer = c.proposalImporter,
             wordService = c.wordService,
             clock = c.clock,
+            handle = handle,
         )
     }
     val state by vm.state.collectAsStateWithLifecycle()
@@ -135,6 +136,7 @@ fun GenerateScreen(
             onSaveEdit = vm::saveEdit,
             onSave = vm::save,
             onSaveFailureShown = vm::saveFailureShown,
+            onTopUp = vm::topUp,
         ),
     )
 }
@@ -155,6 +157,7 @@ class GenerateActions(
     val onSaveEdit: (Int, AiCardProposal) -> Unit = { _, _ -> },
     val onSave: () -> Unit = {},
     val onSaveFailureShown: () -> Unit = {},
+    val onTopUp: () -> Unit = {},
 )
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -403,6 +406,14 @@ private fun ResultsHeader(state: GenerateUiState, actions: GenerateActions) {
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.testTag("generate_already_present"),
             )
+        }
+        if (state.topUpCount > 0) {
+            OutlinedButton(
+                onClick = actions.onTopUp,
+                modifier = Modifier.heightIn(min = 48.dp).testTag("generate_top_up"),
+            ) {
+                Text(pluralStringResource(R.plurals.generate_top_up, state.topUpCount, state.topUpCount))
+            }
         }
         if (state.items.isNotEmpty()) {
             val allChecked = state.items.filter { it.selectable }.all { it.checked }

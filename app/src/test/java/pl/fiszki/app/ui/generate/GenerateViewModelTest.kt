@@ -1,6 +1,8 @@
 package pl.fiszki.app.ui.generate
 
+import androidx.lifecycle.SavedStateHandle
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import kotlin.coroutines.EmptyCoroutineContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.launch
@@ -52,15 +54,16 @@ class GenerateViewModelTest {
         )
     }
 
-    private fun vm(deckId: Long = food.id) = main.adopt(GenerateViewModel(
+    private fun vm(deckId: Long = food.id, handle: SavedStateHandle = SavedStateHandle()) = main.adopt(GenerateViewModel(
         initialDeckId = deckId,
         words = store.wordRepository,
         decks = store.deckRepository,
         settings = store.settingsRepository,
         ai = ai,
-        importer = ProposalImporter(store.wordRepository, store.cardRepository, store.transactionRunner, store.clock),
-        wordService = WordService(store.wordRepository, store.cardRepository, store.transactionRunner, store.clock),
+        importer = ProposalImporter(store.wordRepository, store.cardRepository, store.transactionRunner, store.clock, EmptyCoroutineContext),
+        wordService = WordService(store.wordRepository, store.cardRepository, store.transactionRunner, store.clock, EmptyCoroutineContext),
         clock = store.clock,
+        handle = handle,
     ))
 
     @Test
@@ -131,7 +134,7 @@ class GenerateViewModelTest {
         assertEquals("À la gare", vm.state.value.newDeckName)
         vm.generate()
         advanceUntilIdle()
-        assertTrue(ai.generateRequests.single().avoidPl.isEmpty())
+        assertEquals("a new deck still excludes the whole collection", setOf("kawa", "chleb"), ai.generateRequests.single().avoidPl.toSet())
         assertEquals(2, store.decks.value.size)
 
         vm.save()
@@ -195,5 +198,58 @@ class GenerateViewModelTest {
         assertTrue(vm.state.value.items.isEmpty())
         assertEquals(1, vm.state.value.alreadyPresent)
         assertTrue(vm.state.value.hasResults)
+    }
+
+    @Test
+    fun proposalsTicksAndEditsSurviveProcessDeath() = runTest {
+        val handle = SavedStateHandle()
+        val first = vm(handle = handle)
+        first.onTopicChange("cuisine")
+        first.generate()
+        advanceUntilIdle()
+        val herbata = first.state.value.items.first { it.proposal.pl == "herbata" }
+        val gotowac = first.state.value.items.first { it.proposal.pl == "gotować" }
+        first.toggle(herbata.id)
+        first.saveEdit(gotowac.id, gotowac.proposal.copy(fr = "faire la cuisine"))
+        advanceUntilIdle()
+        store.addWord(Word(pl = "pieczywo", fr = "le pain", kind = WordKind.NOUN), setOf(food.id))
+
+        val restored = vm(handle = SavedStateHandle(handle.keys().associateWith { handle.get<Any>(it) }))
+        advanceUntilIdle()
+        val state = restored.state.value
+        assertEquals(GeneratePhase.Results, state.phase)
+        assertEquals("cuisine", state.topic)
+        assertEquals(1, state.alreadyPresent)
+        assertEquals(listOf("herbata", "pieczywo", "gotować"), state.items.map { it.proposal.pl })
+        assertFalse(state.items.first { it.proposal.pl == "herbata" }.checked)
+        assertEquals("faire la cuisine", state.items.first { it.proposal.pl == "gotować" }.proposal.fr)
+        assertEquals("saved since: now already present", "pieczywo", state.items.first { it.proposal.pl == "pieczywo" }.exactOf?.pl)
+        assertEquals(1, ai.generateRequests.size)
+    }
+
+    @Test
+    fun topUpAsksForTheHiddenCountAndAppends() = runTest {
+        val vm = vm()
+        vm.onTopicChange("cuisine")
+        vm.onCountChange(5)
+        vm.generate()
+        advanceUntilIdle()
+        assertEquals(2, vm.state.value.topUpCount)
+
+        ai.cards = AiResult.Success(
+            listOf(
+                AiCardProposal(pl = "Herbata", fr = "thé", kind = WordKind.NOUN),
+                AiCardProposal(pl = "talerz", fr = "l’assiette", kind = WordKind.NOUN, gender = Gender.M),
+            ),
+        )
+        vm.topUp()
+        advanceUntilIdle()
+        val request = ai.generateRequests.last()
+        assertEquals(2, request.count)
+        assertTrue("already shown proposals are excluded", "herbata" in request.avoidPl)
+        val state = vm.state.value
+        assertEquals(listOf("herbata", "pieczywo", "gotować", "talerz"), state.items.map { it.proposal.pl })
+        assertEquals(2, state.alreadyPresent)
+        assertEquals(1, state.topUpCount)
     }
 }

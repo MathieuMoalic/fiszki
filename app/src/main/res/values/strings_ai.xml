@@ -22,6 +22,11 @@
         <item quantity="many">%1$d mots déjà présents ont été masqués.</item>
         <item quantity="other">%1$d mots déjà présents ont été masqués.</item>
     </plurals>
+    <plurals name="generate_top_up">
+        <item quantity="one">Proposer %1$d autre mot</item>
+        <item quantity="many">Proposer %1$d autres mots</item>
+        <item quantity="other">Proposer %1$d autres mots</item>
+    </plurals>
     <string name="generate_all_present">Tous les mots proposés sont déjà dans votre collection. Essayez un autre thème.</string>
     <string name="generate_none">L’IA n’a proposé aucun mot. Réessayez.</string>
     <string name="generate_select_all">Tout cocher</string>
