@@ -73,6 +73,24 @@ class StarterDeckAssetTest {
     }
 
     @Test
+    fun notesAreSentencesInOneStyle() {
+        val bad = bundled.words.mapNotNull { w -> w.note?.let { w.pl to it } }.filter { (_, note) ->
+            val first = note.first()
+            (first.isLetter() && !first.isUpperCase()) ||
+                !note.trimEnd().let { it.endsWith('.') || it.endsWith('!') || it.endsWith('?') } ||
+                Regex("\\. \\p{Ll}").containsMatchIn(note)
+        }.map { (pl, note) -> "$pl: $note" }
+        assertTrue(bad.joinToString("\n"), bad.isEmpty())
+    }
+
+    @Test
+    fun sizeAndVerbPairsMatchTheSpec() {
+        assertTrue("about 400-500 words: ${bundled.words.size}", bundled.words.size in 400..500)
+        val pairs = bundled.words.count { it.kind == WordKind.VERB && it.plPerfective != null }
+        assertTrue("about 80 verb aspect pairs: $pairs", pairs in 70..90)
+    }
+
+    @Test
     fun bundledAssetIsStructurallyValid() {
         assertTrue("the bundled deck must be built (scripts/build_starter_deck.py)", bundled.version >= 1)
         assertTrue("starter deck too small: ${bundled.words.size}", bundled.words.size >= 400)

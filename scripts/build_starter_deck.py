@@ -22,7 +22,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content" / "decks"
 ASSET = ROOT / "app" / "src" / "main" / "assets" / "starter_deck.json"
-VERSION = 3
+VERSION = 4
 
 # Display order of the decks in the app; files not listed here come after, by file name.
 DECK_ORDER = [
@@ -96,6 +96,14 @@ def _drop_prefix(s, prefixes):
 
 def french_meaning_key(text):
     return _drop_prefix(_drop_prefix(normalize(text), FRENCH_ARTICLES), FRENCH_REFLEXIVES)
+
+
+def french_meaning_keys(text):
+    whole = french_meaning_key(text)
+    if not whole:
+        return set()
+    parts = re.split(r"[,;/]", re.sub(r"\([^)]*\)|\[[^\]]*\]", " ", text))
+    return {whole} | {k for k in map(french_meaning_key, parts) if k}
 
 
 def french_typography(text):
@@ -219,12 +227,12 @@ def build():
     near = []
     for i, a in enumerate(out_words):
         fa = {folded_key(f) for f in forms(a)}
-        ma = french_meaning_key(a["fr"])
+        ma = french_meaning_keys(a["fr"])
         for b in out_words[i + 1:]:
             reasons = []
             if fa & {folded_key(f) for f in forms(b)}:
                 reasons.append("same Polish without diacritics")
-            if ma and ma == french_meaning_key(b["fr"]):
+            if ma & french_meaning_keys(b["fr"]):
                 reasons.append("same French meaning")
             if reasons:
                 near.append((a["pl"], b["pl"], a["fr"], " and ".join(reasons)))
