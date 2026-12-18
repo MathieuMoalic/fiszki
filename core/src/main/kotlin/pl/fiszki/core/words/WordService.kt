@@ -1,5 +1,8 @@
 package pl.fiszki.core.words
 
+import kotlin.coroutines.CoroutineContext
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import pl.fiszki.core.duplicates.DuplicateCheckResult
 import pl.fiszki.core.duplicates.DuplicateChecker
 import pl.fiszki.core.duplicates.ExactDuplicate
@@ -22,11 +25,14 @@ class WordService(
     private val cards: CardRepository,
     private val transactions: TransactionRunner,
     private val clock: Clock,
+    /** Where the index over the whole collection is built: off the caller's (UI) thread. */
+    private val compute: CoroutineContext = Dispatchers.Default,
 ) {
     /** Live duplicate feedback for the edit form. [editingWordId] is excluded from the matches. */
     suspend fun checkDuplicates(candidate: WordCandidate, editingWordId: Long? = null): DuplicateCheckResult {
         if (candidate.pl.isBlank() && candidate.fr.isBlank()) return DuplicateCheckResult.CLEAN
-        return DuplicateChecker(words.getAllWords()).check(candidate, editingWordId)
+        val all = words.getAllWords()
+        return withContext(compute) { DuplicateChecker(all).check(candidate, editingWordId) }
     }
 
     /**

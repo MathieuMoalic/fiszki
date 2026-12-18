@@ -1,8 +1,11 @@
 package pl.fiszki.app.data.repo
 
+import kotlin.coroutines.CoroutineContext
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import pl.fiszki.app.data.db.WordDao
 import pl.fiszki.app.data.db.WordDeckEntity
@@ -11,7 +14,11 @@ import pl.fiszki.core.model.Word
 import pl.fiszki.core.model.WordWithDecks
 import pl.fiszki.core.ports.WordRepository
 
-class RoomWordRepository(private val dao: WordDao) : WordRepository {
+class RoomWordRepository(
+    private val dao: WordDao,
+    /** Room only moves the query off the collector's thread; mapping and sorting the whole list run here. */
+    private val compute: CoroutineContext = Dispatchers.Default,
+) : WordRepository {
 
     override fun observeWords(selection: DeckSelection): Flow<List<WordWithDecks>> {
         val rows = when (selection) {
@@ -22,7 +29,9 @@ class RoomWordRepository(private val dao: WordDao) : WordRepository {
                 else -> dao.observeInDecksWithDecks(selection.deckIds)
             }
         }
-        return rows.map { list -> list.map { it.toDomain() }.sortedWith(Sorting.wordsByPolish) }.distinctUntilChanged()
+        return rows.map { list -> list.map { it.toDomain() }.sortedWith(Sorting.wordsByPolish) }
+            .flowOn(compute)
+            .distinctUntilChanged()
     }
 
     override fun observeWord(id: Long): Flow<WordWithDecks?> =

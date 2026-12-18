@@ -3,12 +3,15 @@ package pl.fiszki.app.ui.words
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import kotlin.coroutines.CoroutineContext
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import pl.fiszki.app.ui.navigation.NO_ID
@@ -78,6 +81,8 @@ class WordsViewModel(
     decks: DeckRepository,
     private val handle: SavedStateHandle,
     initialDeckId: Long,
+    /** The search runs over every word in the filter on each keystroke: kept off the main thread. */
+    compute: CoroutineContext = Dispatchers.Default,
 ) : ViewModel() {
     private val query = handle.getStateFlow(KEY_QUERY, "")
     private val filterId = handle.getStateFlow(KEY_FILTER, initialDeckId)
@@ -115,7 +120,7 @@ class WordsViewModel(
             totalInFilter = inFilter.size,
             items = matching.map { w -> WordListItem(w.word, w.deckIds.mapNotNull(deckNames::get).sorted()) },
         )
-    }.stateIn(
+    }.flowOn(compute).stateIn(
         viewModelScope,
         SharingStarted.WhileSubscribed(5_000),
         WordsUiState(query = query.value, filter = WordsFilter.fromRouteId(initialDeckId)),

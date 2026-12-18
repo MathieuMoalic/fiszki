@@ -1,5 +1,6 @@
 package pl.fiszki.app.ui.wordedit
 
+import kotlin.coroutines.EmptyCoroutineContext
 import androidx.lifecycle.SavedStateHandle
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import kotlinx.coroutines.CoroutineScope
@@ -45,7 +46,7 @@ class WordEditViewModelTest {
     private val food = store.addDeck("Nourriture")
     private val cafe = store.addDeck("Café")
     private val kawa = store.addWord(Word(pl = "kawa", fr = "le café", kind = WordKind.NOUN, gender = Gender.F), setOf(food.id))
-    private val service = WordService(store.wordRepository, store.cardRepository, store.transactionRunner, store.clock)
+    private val service = WordService(store.wordRepository, store.cardRepository, store.transactionRunner, store.clock, EmptyCoroutineContext)
 
     private fun vm(wordId: Long = NO_ID, deckId: Long = NO_ID, handle: SavedStateHandle = SavedStateHandle()) =
         main.adopt(WordEditViewModel(
@@ -87,6 +88,44 @@ class WordEditViewModelTest {
         val cards = store.cardRepository.getCardsForWord(saved.id)
         assertEquals(CardStatus.ACTIVE, cards.single { it.direction == Direction.PL_FR }.status)
         assertEquals(CardStatus.LOCKED, cards.single { it.direction == Direction.FR_PL }.status)
+    }
+
+    @Test
+    fun leavingWithoutChangesGoesStraightBack() = runTest {
+        val vm = vm(wordId = kawa.id)
+        val events = mutableListOf<WordEditEvent>()
+        backgroundScope.launchCollect(vm, events)
+        awaitIdle()
+        vm.onNoteChange("  ")
+        assertFalse("blank edits change nothing", vm.state.value.hasUnsavedChanges)
+        vm.requestLeave(LeaveTarget.Back)
+        awaitIdle()
+        assertEquals(listOf<WordEditEvent>(WordEditEvent.Leave(LeaveTarget.Back)), events)
+    }
+
+    @Test
+    fun leavingWithUnsavedChangesAsksFirst() = runTest {
+        val handle = SavedStateHandle()
+        val vm = vm(handle = handle)
+        val events = mutableListOf<WordEditEvent>()
+        backgroundScope.launchCollect(vm, events)
+        awaitIdle()
+        vm.onPlChange("kubek")
+        assertTrue(vm.state.value.hasUnsavedChanges)
+
+        vm.requestLeave(LeaveTarget.OpenWord(kawa.id))
+        awaitIdle()
+        assertEquals(LeaveTarget.OpenWord(kawa.id), vm.state.value.confirmLeave)
+        assertTrue(events.isEmpty())
+        vm.dismissLeave()
+        assertNull(vm.state.value.confirmLeave)
+        assertEquals("kubek", vm.state.value.form.pl)
+
+        vm.requestLeave(LeaveTarget.Back)
+        vm.confirmLeave()
+        awaitIdle()
+        assertEquals(listOf<WordEditEvent>(WordEditEvent.Leave(LeaveTarget.Back)), events)
+        assertFalse(handle.contains("word_form"))
     }
 
     @Test

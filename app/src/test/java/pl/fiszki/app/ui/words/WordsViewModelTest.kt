@@ -2,6 +2,7 @@ package pl.fiszki.app.ui.words
 
 import androidx.lifecycle.SavedStateHandle
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import kotlin.coroutines.EmptyCoroutineContext
 import kotlinx.coroutines.flow.first
 import pl.fiszki.app.ui.testing.keepCollecting
 import kotlinx.coroutines.test.runTest
@@ -36,7 +37,7 @@ class WordsViewModelTest {
     }
 
     private fun vm(initialDeckId: Long = NO_ID, handle: SavedStateHandle = SavedStateHandle()) =
-        main.adopt(WordsViewModel(store.wordRepository, store.deckRepository, handle, initialDeckId))
+        main.adopt(WordsViewModel(store.wordRepository, store.deckRepository, handle, initialDeckId, EmptyCoroutineContext))
 
     @Test
     fun listsEveryWordWithDeckNames() = runTest {
