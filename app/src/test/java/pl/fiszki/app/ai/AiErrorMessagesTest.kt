@@ -18,6 +18,7 @@ class AiErrorMessagesTest {
         val errors = listOf(
             AiError.NoApiKey, AiError.Unauthorized, AiError.RateLimited(), AiError.ModelNotFound("m"),
             AiError.Network(), AiError.Timeout, AiError.Server(500), AiError.BadResponse(), AiError.InvalidBaseUrl,
+            AiError.InvalidApiKey, AiError.EndpointNotFound, AiError.CleartextBlocked,
         )
         val messages = errors.map { it.message(resources) }
 

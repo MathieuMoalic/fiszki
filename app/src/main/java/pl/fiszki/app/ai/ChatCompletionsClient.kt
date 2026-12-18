@@ -3,6 +3,7 @@ package pl.fiszki.app.ai
 import java.io.IOException
 import java.io.InterruptedIOException
 import java.net.SocketTimeoutException
+import java.net.UnknownServiceException
 import java.util.concurrent.ConcurrentHashMap
 import kotlin.coroutines.resumeWithException
 import kotlinx.coroutines.suspendCancellableCoroutine
@@ -73,20 +74,37 @@ class ChatCompletionsClient(
      */
     private val plainOnly = ConcurrentHashMap.newKeySet<String>()
 
+    /**
+     * Providers that want `max_completion_tokens` instead of `max_tokens` (OpenAI's reasoning models
+     * reject the latter with a 400).
+     */
+    private val completionTokens = ConcurrentHashMap.newKeySet<String>()
+
     suspend fun complete(config: AiConfig, messages: List<ChatMessage>, options: ChatOptions): AiResult<Completion> {
-        val apiKey = config.apiKey?.trim()
-        if (apiKey.isNullOrEmpty()) return AiResult.Failure(AiError.NoApiKey)
+        val apiKey = ApiKeys.clean(config.apiKey)
+        if (apiKey.isEmpty()) return AiResult.Failure(AiError.NoApiKey)
+        if (!ApiKeys.isValid(apiKey)) return AiResult.Failure(AiError.InvalidApiKey)
         val url = chatCompletionsUrl(config.baseUrl) ?: return AiResult.Failure(AiError.InvalidBaseUrl)
         val model = config.model.trim()
         val providerKey = "$url|$model"
+        val hasOptional = options.jsonMode || options.temperature != null
 
-        val withOptional = providerKey !in plainOnly && (options.jsonMode || options.temperature != null)
-        val first = send(url, apiKey, model, messages, options, includeOptional = providerKey !in plainOnly)
-        if (withOptional && first is Attempt.Rejected && first.mentionsOptionalParameter()) {
-            plainOnly += providerKey
-            return send(url, apiKey, model, messages, options, includeOptional = false).toResult(model)
+        var includeOptional = providerKey !in plainOnly
+        var attempt = send(url, apiKey, model, messages, options, includeOptional, providerKey in completionTokens)
+        repeat(MAX_RETRIES) {
+            if (attempt !is Attempt.Rejected) return attempt.toResult(model)
+            val rejected = attempt as Attempt.Rejected
+            when {
+                rejected.mentions(MAX_TOKENS_HINT) && providerKey !in completionTokens -> completionTokens += providerKey
+                includeOptional && hasOptional && rejected.mentions(OPTIONAL_PARAMETER_HINT) -> {
+                    plainOnly += providerKey
+                    includeOptional = false
+                }
+                else -> return attempt.toResult(model)
+            }
+            attempt = send(url, apiKey, model, messages, options, includeOptional, providerKey in completionTokens)
         }
-        return first.toResult(model)
+        return attempt.toResult(model)
     }
 
     private sealed interface Attempt {
@@ -95,10 +113,8 @@ class ChatCompletionsClient(
         data class Failed(val error: AiError) : Attempt
     }
 
-    private fun Attempt.Rejected.mentionsOptionalParameter(): Boolean =
-        (code == 400 || code == 422) &&
-            message != null &&
-            OPTIONAL_PARAMETER_HINT.containsMatchIn(message)
+    private fun Attempt.Rejected.mentions(hint: Regex): Boolean =
+        (code == 400 || code == 422) && message != null && hint.containsMatchIn(message)
 
     private fun Attempt.toResult(model: String): AiResult<Completion> = when (this) {
         is Attempt.Ok -> AiResult.Success(completion)
@@ -113,6 +129,7 @@ class ChatCompletionsClient(
         messages: List<ChatMessage>,
         options: ChatOptions,
         includeOptional: Boolean,
+        useCompletionTokens: Boolean,
     ): Attempt {
         val body = buildJsonObject {
             put("model", model)
@@ -124,24 +141,18 @@ class ChatCompletionsClient(
                     }
                 }
             }
-            put("max_tokens", options.maxTokens)
+            put(if (useCompletionTokens) "max_completion_tokens" else "max_tokens", options.maxTokens)
             if (includeOptional) {
                 options.temperature?.let { put("temperature", it) }
                 if (options.jsonMode) putJsonObject("response_format") { put("type", "json_object") }
             }
         }
-        val request = Request.Builder()
-            .url(url)
-            .header("Authorization", "Bearer $apiKey")
-            .header("Accept", "application/json")
-            .apply {
-                if (url.host.endsWith("openrouter.ai")) {
-                    header("HTTP-Referer", OPENROUTER_REFERER)
-                    header("X-Title", OPENROUTER_TITLE)
-                }
-            }
-            .post(json.encodeToString(JsonObject.serializer(), body).toRequestBody(JSON_MEDIA_TYPE))
-            .build()
+        val request = try {
+            buildRequest(url, apiKey, body)
+        } catch (e: IllegalArgumentException) {
+            // OkHttp refuses header values outside printable ASCII; ApiKeys.isValid should have caught it.
+            return Attempt.Failed(AiError.InvalidApiKey)
+        }
 
         val response = try {
             http.newCall(request).await()
@@ -150,6 +161,9 @@ class ChatCompletionsClient(
         } catch (e: InterruptedIOException) {
             // OkHttp's callTimeout surfaces as a bare InterruptedIOException("timeout").
             return Attempt.Failed(AiError.Timeout)
+        } catch (e: UnknownServiceException) {
+            // What Android's network security policy throws for http:// ("CLEARTEXT communication not permitted").
+            return Attempt.Failed(AiError.CleartextBlocked)
         } catch (e: IOException) {
             return Attempt.Failed(AiError.Network(e.javaClass.simpleName))
         }
@@ -164,6 +178,20 @@ class ChatCompletionsClient(
         }
         return parseCompletion(response.body, model, options.requireContent)
     }
+
+    private fun buildRequest(url: HttpUrl, apiKey: String, body: JsonObject): Request =
+        Request.Builder()
+            .url(url)
+            .header("Authorization", "Bearer $apiKey")
+            .header("Accept", "application/json")
+            .apply {
+                if (url.host.endsWith("openrouter.ai")) {
+                    header("HTTP-Referer", OPENROUTER_REFERER)
+                    header("X-Title", OPENROUTER_TITLE)
+                }
+            }
+            .post(json.encodeToString(JsonObject.serializer(), body).toRequestBody(JSON_MEDIA_TYPE))
+            .build()
 
     private fun parseCompletion(text: String, model: String, requireContent: Boolean): Attempt {
         val root = try {
@@ -228,9 +256,9 @@ class ChatCompletionsClient(
     private fun httpError(code: Int, message: String?, model: String, retryAfterSeconds: Long?): AiError = when {
         code == 401 || code == 403 -> AiError.Unauthorized
         code == 429 -> AiError.RateLimited(retryAfterSeconds)
-        code == 404 -> AiError.ModelNotFound(model)
-        (code == 400 || code == 422) && message != null && MODEL_NOT_FOUND_HINT.containsMatchIn(message) ->
+        (code == 400 || code == 404 || code == 422) && message != null && MODEL_NOT_FOUND_HINT.containsMatchIn(message) ->
             AiError.ModelNotFound(model)
+        code == 404 -> AiError.EndpointNotFound
         else -> AiError.Server(code, message)
     }
 
@@ -238,12 +266,14 @@ class ChatCompletionsClient(
         const val OPENROUTER_REFERER = "android-app://pl.fiszki"
         const val OPENROUTER_TITLE = "Fiszki"
         private const val MAX_DETAIL = 300
+        private const val MAX_RETRIES = 2
         private val JSON_MEDIA_TYPE = "application/json; charset=utf-8".toMediaType()
         private val OPTIONAL_PARAMETER_HINT =
-            Regex("response_format|json_object|json mode|json_schema|temperature|unsupported (parameter|value)", RegexOption.IGNORE_CASE)
+            Regex("response_format|json_object|json mode|json_schema|temperature", RegexOption.IGNORE_CASE)
+        private val MAX_TOKENS_HINT = Regex("max_tokens|max_completion_tokens", RegexOption.IGNORE_CASE)
         private val MODEL_NOT_FOUND_HINT = Regex(
             "invalid model|unknown model|model.{0,40}(not found|does not exist|not exist|not a valid|not supported|unavailable)|" +
-                "not a valid model|no endpoints found|no such model",
+                "not a valid model|no endpoints found|no such model|model_not_found",
             RegexOption.IGNORE_CASE,
         )
 

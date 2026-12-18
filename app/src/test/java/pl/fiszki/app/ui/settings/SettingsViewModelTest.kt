@@ -121,6 +121,29 @@ class SettingsViewModelTest {
     }
 
     @Test
+    fun pastedKeyLosesInvisibleCharactersAndABadKeyIsRefused() = runTest {
+        val vm = vm()
+        vm.onApiKeyChange("sk-or\u200b-abc\u00ad123\n")
+        vm.saveApiKey()
+        advanceUntilIdle()
+        assertEquals("sk-or-abc123", store.settingsRepository.storedApiKey)
+
+        vm.onApiKeyChange("sk-clé")
+        vm.saveApiKey()
+        advanceUntilIdle()
+        assertTrue(vm.state.value.apiKeyInvalid)
+        assertEquals("sk-or-abc123", store.settingsRepository.storedApiKey)
+
+        vm.testConnection()
+        advanceUntilIdle()
+        assertEquals(ConnectionTest.Failed(AiError.InvalidApiKey), vm.state.value.connection)
+        assertEquals(0, ai.connectionTests)
+
+        vm.onApiKeyChange("sk-ok")
+        assertFalse(vm.state.value.apiKeyInvalid)
+    }
+
+    @Test
     fun connectionTestSavesWhatIsTypedFirst() = runTest {
         val vm = vm()
         vm.onModelChange("openai/gpt-4o-mini")
@@ -215,7 +238,7 @@ class SettingsViewModelTest {
     @Test
     fun baseUrlValidation() {
         assertTrue(SettingsViewModel.isValidBaseUrl("https://openrouter.ai/api/v1"))
-        assertTrue(SettingsViewModel.isValidBaseUrl("http://10.0.2.2:4000/v1"))
+        assertFalse("Android blocks cleartext", SettingsViewModel.isValidBaseUrl("http://10.0.2.2:4000/v1"))
         assertFalse(SettingsViewModel.isValidBaseUrl("openrouter.ai"))
         assertFalse(SettingsViewModel.isValidBaseUrl("https://"))
         assertFalse(SettingsViewModel.isValidBaseUrl("https://exa mple.com"))

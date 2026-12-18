@@ -19,4 +19,7 @@ fun AiError.message(resources: Resources): String = when (this) {
         ?: resources.getString(R.string.ai_error_server, httpCode)
     is AiError.BadResponse -> resources.getString(R.string.ai_error_bad_response)
     AiError.InvalidBaseUrl -> resources.getString(R.string.ai_error_invalid_base_url)
+    AiError.InvalidApiKey -> resources.getString(R.string.ai_error_invalid_api_key)
+    AiError.EndpointNotFound -> resources.getString(R.string.ai_error_endpoint_not_found)
+    AiError.CleartextBlocked -> resources.getString(R.string.ai_error_cleartext)
 }

@@ -117,16 +117,14 @@ fun SettingsScreen(
                 is SettingsEvent.Exported -> res.getQuantityString(R.plurals.settings_exported, event.words, event.words)
                 is SettingsEvent.Imported -> {
                     val r = event.result
-                    val base = res.getQuantityString(R.plurals.settings_imported, r.wordsAdded, r.wordsAdded)
+                    val parts = mutableListOf(res.getQuantityString(R.plurals.settings_imported, r.wordsAdded, r.wordsAdded))
                     if (event.mode == ImportMode.MERGE && r.wordsAlreadyPresent > 0) {
-                        base + " " + res.getQuantityString(
-                            R.plurals.settings_imported_present,
-                            r.wordsAlreadyPresent,
-                            r.wordsAlreadyPresent,
-                        )
-                    } else {
-                        base
+                        parts += res.getQuantityString(R.plurals.settings_imported_present, r.wordsAlreadyPresent, r.wordsAlreadyPresent)
                     }
+                    if (event.mode == ImportMode.MERGE && r.wordsProgressRestored > 0) {
+                        parts += res.getQuantityString(R.plurals.settings_imported_progress, r.wordsProgressRestored, r.wordsProgressRestored)
+                    }
+                    parts.joinToString(" ")
                 }
                 is SettingsEvent.Failed -> when (event.error) {
                     BackupError.READ -> res.getString(R.string.settings_backup_read_failed)
@@ -261,7 +259,12 @@ fun SettingsContent(
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(
-                        pluralStringResource(R.plurals.settings_import_summary, pending.wordCount, pending.wordCount, pending.deckCount, date),
+                        stringResource(
+                            R.string.settings_import_summary,
+                            pluralStringResource(R.plurals.settings_import_summary_words, pending.wordCount, pending.wordCount),
+                            pluralStringResource(R.plurals.settings_import_summary_decks, pending.deckCount, pending.deckCount),
+                            date,
+                        ),
                     )
                     Text(stringResource(R.string.settings_import_merge_desc), style = MaterialTheme.typography.bodySmall)
                     Text(
@@ -395,6 +398,8 @@ private fun AiSection(state: SettingsUiState, actions: SettingsActions) {
                 Text(stringResource(if (state.ai.hasApiKey) R.string.settings_ai_key_replace else R.string.settings_ai_key))
             },
             singleLine = true,
+            isError = state.apiKeyInvalid,
+            supportingText = if (state.apiKeyInvalid) ({ Text(stringResource(R.string.ai_error_invalid_api_key)) }) else null,
             visualTransformation = PasswordVisualTransformation(),
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, autoCorrectEnabled = false),
             modifier = Modifier.fillMaxWidth().testTag("ai_key"),

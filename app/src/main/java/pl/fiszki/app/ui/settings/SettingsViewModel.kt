@@ -13,6 +13,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import pl.fiszki.app.ai.ApiKeys
 import pl.fiszki.app.data.backup.BackupDocuments
 import pl.fiszki.core.backup.BackupFile
 import pl.fiszki.core.backup.BackupFormatException
@@ -56,6 +57,8 @@ data class SettingsUiState(
     val baseUrlInvalid: Boolean = false,
     /** Kept in memory only: never in the saved state, never logged. */
     val apiKeyDraft: String = "",
+    /** The draft holds characters no API key has (checked once invisible ones are removed). */
+    val apiKeyInvalid: Boolean = false,
     val connection: ConnectionTest = ConnectionTest.Idle,
     val tts: SpeakerAvailability = SpeakerAvailability.INITIALIZING,
     val backupBusy: Boolean = false,
@@ -139,7 +142,8 @@ class SettingsViewModel(
 
     fun onModelChange(value: String) = _state.update { it.copy(modelDraft = value, connection = ConnectionTest.Idle) }
 
-    fun onApiKeyChange(value: String) = _state.update { it.copy(apiKeyDraft = value, connection = ConnectionTest.Idle) }
+    fun onApiKeyChange(value: String) =
+        _state.update { it.copy(apiKeyDraft = value, apiKeyInvalid = false, connection = ConnectionTest.Idle) }
 
     fun resetEndpointDefaults() = _state.update {
         it.copy(
@@ -172,9 +176,20 @@ class SettingsViewModel(
         return true
     }
 
+    /** The cleaned draft, or null (and the field shown in error) when it is not a usable key. */
+    private fun draftKeyOrFlag(): String? {
+        val key = ApiKeys.clean(_state.value.apiKeyDraft)
+        if (key.isEmpty()) return ""
+        if (!ApiKeys.isValid(key)) {
+            _state.update { it.copy(apiKeyInvalid = true) }
+            return null
+        }
+        return key
+    }
+
     fun saveApiKey() {
-        val key = _state.value.apiKeyDraft.trim()
-        if (key.isEmpty()) return
+        val key = draftKeyOrFlag()
+        if (key.isNullOrEmpty()) return
         viewModelScope.launch {
             runCatchingIo {
                 settings.setApiKey(key)
@@ -203,12 +218,17 @@ class SettingsViewModel(
                 if (!persistEndpoint()) {
                     AiResult.Failure(AiError.InvalidBaseUrl)
                 } else {
-                    val key = _state.value.apiKeyDraft.trim()
-                    if (key.isNotEmpty()) {
-                        settings.setApiKey(key)
-                        _state.update { it.copy(apiKeyDraft = "") }
+                    val key = draftKeyOrFlag()
+                    when {
+                        key == null -> AiResult.Failure(AiError.InvalidApiKey)
+                        else -> {
+                            if (key.isNotEmpty()) {
+                                settings.setApiKey(key)
+                                _state.update { it.copy(apiKeyDraft = "") }
+                            }
+                            ai.testConnection()
+                        }
                     }
-                    ai.testConnection()
                 }
             } catch (e: CancellationException) {
                 throw e
@@ -318,9 +338,10 @@ class SettingsViewModel(
     companion object {
         const val TTS_SAMPLE = "Dzień dobry! Miło mi cię poznać."
 
+        /** https only: Android blocks cleartext http://, and it would send the key unencrypted anyway. */
         fun isValidBaseUrl(url: String): Boolean = try {
             val uri = URI(url)
-            (uri.scheme == "https" || uri.scheme == "http") && !uri.host.isNullOrBlank()
+            uri.scheme == "https" && !uri.host.isNullOrBlank()
         } catch (e: Exception) {
             false
         }

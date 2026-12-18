@@ -6,6 +6,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Assume.assumeTrue
 import org.junit.BeforeClass
 import org.junit.Test
+import pl.fiszki.core.model.AiSettings
 import pl.fiszki.core.model.Direction
 import pl.fiszki.core.model.Gender
 import pl.fiszki.core.model.Word
@@ -16,23 +17,25 @@ import pl.fiszki.core.ports.ExplainMistakeRequest
 import pl.fiszki.core.ports.GenerateCardsRequest
 
 /**
- * Calls a real provider; skipped unless FISZKI_LIVE_KEY is set. FISZKI_LIVE_BASE_URL and
- * FISZKI_LIVE_MODEL pick the provider and model. Answers go to app/build/live-ai/ for reading; the key
- * is never written anywhere.
+ * Calls a real provider; skipped unless FISZKI_LIVE_KEY and FISZKI_LIVE_BASE_URL are set.
+ * FISZKI_LIVE_MODEL picks the model. Answers go to app/build/live-ai/ for reading; the key is never
+ * written anywhere.
  *
- *   FISZKI_LIVE_KEY=... ./gradlew :app:testDebugUnitTest --tests '*LiveAiGatewayTest' --rerun
+ *   FISZKI_LIVE_BASE_URL=https://openrouter.ai/api/v1 FISZKI_LIVE_KEY=... \
+ *     ./gradlew :app:testDebugUnitTest --tests '*LiveAiGatewayTest' --rerun
  */
 class LiveAiGatewayTest {
     companion object {
         private val key: String? = System.getenv("FISZKI_LIVE_KEY")?.takeIf { it.isNotBlank() }
-        private val baseUrl = System.getenv("FISZKI_LIVE_BASE_URL") ?: "https://gateway.example.invalid/v1"
-        private val model = System.getenv("FISZKI_LIVE_MODEL") ?: "claude-sonnet-5-5"
+        private val baseUrl: String = System.getenv("FISZKI_LIVE_BASE_URL")?.takeIf { it.isNotBlank() }.orEmpty()
+        private val model = System.getenv("FISZKI_LIVE_MODEL") ?: AiSettings.DEFAULT_MODEL
         private val out = File("build/live-ai").apply { mkdirs() }
 
         @BeforeClass
         @JvmStatic
         fun requireKey() {
             assumeTrue("FISZKI_LIVE_KEY not set", key != null)
+            assumeTrue("FISZKI_LIVE_BASE_URL not set", baseUrl.isNotEmpty())
         }
     }
 

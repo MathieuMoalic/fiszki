@@ -10,5 +10,8 @@
     <string name="ai_error_server">Erreur du serveur (%1$d). Réessayez plus tard.</string>
     <string name="ai_error_server_detail">Erreur du serveur (%1$d) : %2$s</string>
     <string name="ai_error_bad_response">Réponse inattendue du modèle. Réessayez ou choisissez un autre modèle.</string>
-    <string name="ai_error_invalid_base_url">URL de base invalide : elle doit commencer par https:// ou http://.</string>
+    <string name="ai_error_invalid_base_url">URL de base invalide : elle doit commencer par https://.</string>
+    <string name="ai_error_invalid_api_key">Clé API invalide : caractères non autorisés. Recopiez-la depuis le site du fournisseur.</string>
+    <string name="ai_error_endpoint_not_found">Adresse introuvable (404). Vérifiez l’URL de base : elle se termine souvent par /v1 (par exemple https://openrouter.ai/api/v1).</string>
+    <string name="ai_error_cleartext">HTTP non chiffré refusé par Android : utilisez une URL en https://.</string>
 </resources>

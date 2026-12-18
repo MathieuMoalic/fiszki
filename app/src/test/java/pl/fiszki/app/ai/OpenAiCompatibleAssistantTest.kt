@@ -285,6 +285,50 @@ class OpenAiCompatibleAssistantTest {
     }
 
     @Test
+    fun rejectedMaxTokensSwitchesToMaxCompletionTokensAndKeepsJsonMode() = runTest {
+        server.enqueue(
+            error(400, "Unsupported parameter: 'max_tokens' is not supported with this model. Use 'max_completion_tokens' instead."),
+        )
+        server.enqueue(completion("""{"pl": "Robię kawę.", "fr": "Je fais du café."}"""))
+        server.enqueue(completion("""{"pl": "Zrobię to jutro.", "fr": "Je le ferai demain."}"""))
+        val assistant = assistant()
+
+        assertEquals(AiResult.Success(ExampleSentence("Robię kawę.", "Je fais du café.")), assistant.exampleSentence(word))
+        assistant.exampleSentence(word)
+
+        val first = server.takeRequest().json()
+        val retry = server.takeRequest().json()
+        val next = server.takeRequest().json()
+        assertTrue(first.containsKey("max_tokens"))
+        assertFalse(retry.containsKey("max_tokens"))
+        assertTrue(retry.containsKey("max_completion_tokens"))
+        assertTrue("JSON mode is not blamed for max_tokens", retry.containsKey("response_format"))
+        assertTrue("remembered for this provider and model", next.containsKey("max_completion_tokens"))
+        assertTrue(next.containsKey("response_format"))
+    }
+
+    @Test
+    fun keyWithInvisibleCharactersIsCleanedAndAKeyWithOthersIsRefused() = runTest {
+        apiKey = "sk-test\u200b-123\n"
+        server.enqueue(completion("OK"))
+        assertTrue(assistant().testConnection() is AiResult.Success)
+        assertEquals("Bearer sk-test-123", server.takeRequest().getHeader("Authorization"))
+
+        apiKey = "sk-tést"
+        assertEquals(AiResult.Failure(AiError.InvalidApiKey), assistant().testConnection())
+        assertEquals(1, server.requestCount)
+    }
+
+    @Test
+    fun cleartextRefusalHasItsOwnError() = runTest {
+        http = OkHttpClient.Builder()
+            .addInterceptor { throw java.net.UnknownServiceException("CLEARTEXT communication not permitted by network security policy") }
+            .build()
+
+        assertEquals(AiResult.Failure(AiError.CleartextBlocked), assistant().testConnection())
+    }
+
+    @Test
     fun otherBadRequestsAreNotRetried() = runTest {
         server.enqueue(error(400, "messages: field required"))
 
@@ -295,10 +339,19 @@ class OpenAiCompatibleAssistantTest {
     @Test
     fun unknownModelMapsToModelNotFound() = runTest {
         server.enqueue(error(400, "foo/bar is not a valid model ID"))
-        server.enqueue(error(404, "Not found"))
+        server.enqueue(error(404, "The model `foo/bar` does not exist"))
 
         assertEquals(AiResult.Failure(AiError.ModelNotFound(model)), assistant().exampleSentence(word))
         assertEquals(AiResult.Failure(AiError.ModelNotFound(model)), assistant().testConnection())
+    }
+
+    @Test
+    fun aPlain404PointsAtTheBaseUrl() = runTest {
+        server.enqueue(MockResponse().setResponseCode(404).setBody("<html><body>Not Found</body></html>"))
+        server.enqueue(error(404, "Not found"))
+
+        assertEquals(AiResult.Failure(AiError.EndpointNotFound), assistant().testConnection())
+        assertEquals(AiResult.Failure(AiError.EndpointNotFound), assistant().testConnection())
     }
 
     @Test

@@ -40,11 +40,20 @@ sealed interface AiError {
     /** 401/403: key rejected. */
     data object Unauthorized : AiError
 
+    /** The stored key holds characters no HTTP header can carry (e.g. pasted with a zero-width space). */
+    data object InvalidApiKey : AiError
+
     /** 429. */
     data class RateLimited(val retryAfterSeconds: Long? = null) : AiError
 
-    /** 404 or "model not found" style errors. */
+    /** The provider says the model id is unknown. */
     data class ModelNotFound(val model: String) : AiError
+
+    /** 404 that is not about the model: usually a base URL without its API path (…/v1). */
+    data object EndpointNotFound : AiError
+
+    /** Android refused a plain http:// connection (cleartext traffic is blocked). */
+    data object CleartextBlocked : AiError
 
     /** DNS, connection refused, TLS, no network. */
     data class Network(val detail: String? = null) : AiError
@@ -57,7 +66,7 @@ sealed interface AiError {
     /** 2xx but the content is not the JSON we asked for. */
     data class BadResponse(val detail: String? = null) : AiError
 
-    /** Base URL is not a valid http(s) URL. */
+    /** Base URL is not a valid https URL. */
     data object InvalidBaseUrl : AiError
 }
 
