@@ -121,7 +121,6 @@ data class WordEditUiState(
     val example: ExampleState = ExampleState.Idle,
     val hasApiKey: Boolean = false,
     val failed: Boolean = false,
-    /** Deck ids of each exact duplicate (by word id). */
     val exactDeckIds: Map<Long, Set<Long>> = emptyMap(),
 ) {
     val plMissing: Boolean get() = form.pl.isBlank()

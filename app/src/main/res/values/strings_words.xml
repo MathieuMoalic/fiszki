@@ -10,15 +10,17 @@
     <string name="words_open_decks">Paquets</string>
     <string name="words_open_duplicates">Doublons</string>
     <string name="words_more">Plus d’options</string>
-    <string name="words_search_hint">Rechercher en polonais ou en français</string>
+    <string name="words_search_hint">Rechercher (polonais ou français)</string>
     <string name="words_search_clear">Effacer la recherche</string>
     <string name="words_filter_with_count">%1$s (%2$d)</string>
     <plurals name="words_count">
         <item quantity="one">%1$d mot</item>
+        <item quantity="many">%1$d mots</item>
         <item quantity="other">%1$d mots</item>
     </plurals>
     <plurals name="words_search_results">
         <item quantity="one">%1$d résultat sur %2$d</item>
+        <item quantity="many">%1$d résultats sur %2$d</item>
         <item quantity="other">%1$d résultats sur %2$d</item>
     </plurals>
     <string name="words_empty_title">Aucun mot pour l’instant</string>

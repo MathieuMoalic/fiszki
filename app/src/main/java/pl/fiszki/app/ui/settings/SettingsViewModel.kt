@@ -113,8 +113,6 @@ class SettingsViewModel(
         safely { speaker.warmUp() }
     }
 
-    // Study settings
-
     fun setNewPerDay(value: Int) = updateStudy { it.copy(newPerDay = value.coerceIn(StudySettings.NEW_PER_DAY_RANGE)) }
 
     fun setReviewCap(value: Int) = updateStudy { it.copy(reviewCap = value.coerceIn(StudySettings.REVIEW_CAP_RANGE)) }
@@ -134,8 +132,6 @@ class SettingsViewModel(
     private fun updateStudy(transform: (StudySettings) -> StudySettings) {
         viewModelScope.launch { runCatchingIo { settings.updateStudySettings(transform) } }
     }
-
-    // AI settings
 
     fun onBaseUrlChange(value: String) = _state.update {
         it.copy(baseUrlDraft = value, baseUrlInvalid = false, connection = ConnectionTest.Idle)
@@ -230,13 +226,9 @@ class SettingsViewModel(
         }
     }
 
-    // TTS
-
     fun speakSample() = safely { speaker.speak(TTS_SAMPLE) }
 
     fun refreshTts() = safely { speaker.warmUp() }
-
-    // Backup
 
     fun exportFileName(): String =
         BackupDocuments.suggestedFileName(Instant.ofEpochMilli(clock.nowMillis()).atZone(clock.zone()).toLocalDate())

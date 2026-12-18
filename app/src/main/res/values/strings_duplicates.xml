@@ -7,10 +7,12 @@
     <string name="duplicates_kind_near">Proche</string>
     <plurals name="duplicates_count">
         <item quantity="one">%1$d paire suspecte</item>
+        <item quantity="many">%1$d paires suspectes</item>
         <item quantity="other">%1$d paires suspectes</item>
     </plurals>
     <plurals name="duplicates_reviews">
         <item quantity="one">%1$d révision</item>
+        <item quantity="many">%1$d révisions</item>
         <item quantity="other">%1$d révisions</item>
     </plurals>
     <string name="duplicates_kept">Conservé</string>

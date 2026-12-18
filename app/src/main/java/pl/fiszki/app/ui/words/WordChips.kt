@@ -42,7 +42,6 @@ fun Gender.longRes(): Int = when (this) {
     Gender.N -> R.string.gender_n
 }
 
-/** Small outlined label with the word kind ("Verbe"). */
 @Composable
 fun KindChip(kind: WordKind, modifier: Modifier = Modifier) {
     TagChip(

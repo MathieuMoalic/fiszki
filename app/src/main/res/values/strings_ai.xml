@@ -19,6 +19,7 @@
     <string name="generate_intro">Choisissez un thème : l’IA propose des mots de niveau B1+ (noms au nominatif singulier, verbes en paires d’aspect, traductions en français). Vous relisez avant d’enregistrer.</string>
     <plurals name="generate_already_present">
         <item quantity="one">%1$d mot déjà présent a été masqué.</item>
+        <item quantity="many">%1$d mots déjà présents ont été masqués.</item>
         <item quantity="other">%1$d mots déjà présents ont été masqués.</item>
     </plurals>
     <string name="generate_all_present">Tous les mots proposés sont déjà dans votre collection. Essayez un autre thème.</string>
@@ -27,6 +28,7 @@
     <string name="generate_select_none">Tout décocher</string>
     <plurals name="generate_save_selected">
         <item quantity="one">Enregistrer %1$d mot</item>
+        <item quantity="many">Enregistrer %1$d mots</item>
         <item quantity="other">Enregistrer %1$d mots</item>
     </plurals>
     <string name="generate_near_flag">Doublon possible ?</string>
@@ -35,10 +37,12 @@
     <string name="generate_edit_item">Modifier la proposition</string>
     <plurals name="generate_saved">
         <item quantity="one">%1$d mot ajouté à « %2$s ».</item>
+        <item quantity="many">%1$d mots ajoutés à « %2$s ».</item>
         <item quantity="other">%1$d mots ajoutés à « %2$s ».</item>
     </plurals>
     <plurals name="generate_saved_skipped">
         <item quantity="one">%1$d déjà présent ignoré.</item>
+        <item quantity="many">%1$d déjà présents ignorés.</item>
         <item quantity="other">%1$d déjà présents ignorés.</item>
     </plurals>
     <string name="generate_save_failed">L’enregistrement a échoué. Réessayez.</string>

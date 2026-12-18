@@ -13,6 +13,7 @@
     <string name="settings_handover_days_desc">Quand la carte PL → FR revient dans au moins…</string>
     <plurals name="settings_days">
         <item quantity="one">%1$d j</item>
+        <item quantity="many">%1$d j</item>
         <item quantity="other">%1$d j</item>
     </plurals>
     <string name="settings_retention">Taux de rétention visé</string>
@@ -34,7 +35,7 @@
     <string name="settings_ai_desc">Toute API compatible OpenAI (chat completions). OpenRouter par défaut.</string>
     <string name="settings_ai_base_url">Adresse de l’API</string>
     <string name="settings_ai_model">Modèle</string>
-    <string name="settings_ai_model_hint">ex. : anthropic/claude-sonnet-4.5</string>
+    <string name="settings_ai_model_hint">Identifiant du modèle chez le fournisseur</string>
     <string name="settings_ai_reset">OpenRouter par défaut</string>
     <string name="settings_ai_endpoint_saved">Adresse et modèle enregistrés.</string>
     <string name="settings_ai_key">Clé API</string>
@@ -70,19 +71,23 @@
     <string name="settings_backup_import_failed">L’import a échoué : votre collection n’a pas été modifiée.</string>
     <plurals name="settings_exported">
         <item quantity="one">Sauvegarde exportée (%1$d mot).</item>
+        <item quantity="many">Sauvegarde exportée (%1$d mots).</item>
         <item quantity="other">Sauvegarde exportée (%1$d mots).</item>
     </plurals>
     <plurals name="settings_imported">
         <item quantity="one">Import terminé : %1$d mot ajouté.</item>
+        <item quantity="many">Import terminé : %1$d mots ajoutés.</item>
         <item quantity="other">Import terminé : %1$d mots ajoutés.</item>
     </plurals>
     <plurals name="settings_imported_present">
         <item quantity="one">%1$d déjà présent.</item>
+        <item quantity="many">%1$d déjà présents.</item>
         <item quantity="other">%1$d déjà présents.</item>
     </plurals>
     <string name="settings_import_title">Importer la sauvegarde ?</string>
     <plurals name="settings_import_summary">
         <item quantity="one">%1$d mot et %2$d paquet(s), exporté le %3$s.</item>
+        <item quantity="many">%1$d mots et %2$d paquet(s), exporté le %3$s.</item>
         <item quantity="other">%1$d mots et %2$d paquet(s), exporté le %3$s.</item>
     </plurals>
     <string name="settings_import_merge">Fusionner</string>
