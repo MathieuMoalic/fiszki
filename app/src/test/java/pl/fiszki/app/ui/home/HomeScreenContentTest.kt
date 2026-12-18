@@ -5,6 +5,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -65,12 +66,40 @@ class HomeScreenContentTest {
         compose.onNodeWithText("6").assertIsDisplayed()
         compose.onNodeWithText("3 jours de suite").assertIsDisplayed()
         compose.onNodeWithText("Tous").assertIsNotSelected()
-        compose.onNodeWithText("Travail & bureau · 40").assertIsSelected()
-        compose.onNodeWithText("Sans paquet · 2").assertIsDisplayed()
-        compose.onNodeWithText("Cuisine · 25").performScrollTo().performClick()
+        compose.onNode(hasText("Travail & bureau") and hasText("\u00A0· 40")).assertIsSelected()
+        compose.onNode(hasText("Sans paquet") and hasText("\u00A0· 2")).assertIsDisplayed()
+        compose.onNode(hasText("Cuisine") and hasText("\u00A0· 25")).performScrollTo().performClick()
         assertEquals(1L, toggled)
         compose.onNodeWithText("Réviser (11)").performScrollTo().performClick()
         assertEquals(1, started)
+    }
+
+    @Test
+    fun aLongDeckNameKeepsItsCountInView() {
+        val long = DeckWithCount(Deck(id = 3, name = "Mes mots très importants pour le travail quotidien au bureau et ailleurs"), 12)
+        compose.setContent {
+            FiszkiTheme {
+                HomeScreenContent(HomeUiState(decks = decks + long, totalWords = 79, counts = ready()), HomeActions())
+            }
+        }
+        compose.onNodeWithText("\u00A0· 12", useUnmergedTree = true).performScrollTo().assertIsDisplayed()
+    }
+
+    @Test
+    fun emptySelectedDecksSayWhyAndOfferAllDecks() {
+        var all = 0
+        val empty = DeckWithCount(Deck(id = 3, name = "Nouveau"), 0)
+        compose.setContent {
+            FiszkiTheme {
+                HomeScreenContent(
+                    HomeUiState(decks = decks + empty, selection = DeckSelection.Some(setOf(3)), totalWords = 65, counts = ready(0, 0, 0)),
+                    HomeActions(onSelectAll = { all++ }),
+                )
+            }
+        }
+        compose.onNodeWithText("Tout est à jour. À demain !").assertDoesNotExist()
+        compose.onNodeWithText("Ces paquets sont vides", substring = true).performClick()
+        assertEquals(1, all)
     }
 
     @Test

@@ -131,7 +131,7 @@ fun HomeScreenContent(
             if (state.isCollectionEmpty) {
                 EmptyCollectionCard(actions)
             } else {
-                TodayCard(state.counts, zone, actions.onStartStudy)
+                TodayCard(state.counts, zone, state.isSelectionEmpty, actions.onStartStudy, actions.onSelectAll)
                 DeckPicker(state, actions)
             }
             Shortcuts(actions)
@@ -158,7 +158,13 @@ private fun Header(zone: ZoneId, nowMillis: Long) {
 }
 
 @Composable
-private fun TodayCard(counts: HomeCounts, zone: ZoneId, onStartStudy: () -> Unit) {
+private fun TodayCard(
+    counts: HomeCounts,
+    zone: ZoneId,
+    selectionEmpty: Boolean,
+    onStartStudy: () -> Unit,
+    onSelectAll: () -> Unit,
+) {
     val ready = counts as? HomeCounts.Ready
     Card(
         shape = MaterialTheme.shapes.extraLarge,
@@ -180,21 +186,22 @@ private fun TodayCard(counts: HomeCounts, zone: ZoneId, onStartStudy: () -> Unit
             // Nothing due is said inside the button rather than in an extra line, so the card keeps
             // its height and the deck chips below don't move while the user taps them.
             Button(
-                onClick = onStartStudy,
-                enabled = ready?.canStudy == true,
+                onClick = if (selectionEmpty) onSelectAll else onStartStudy,
+                enabled = ready?.canStudy == true || selectionEmpty,
                 modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
                 shape = MaterialTheme.shapes.medium,
             ) {
                 val total = ready?.let { it.due + it.new } ?: 0
                 val label = when {
                     counts is HomeCounts.Failed -> stringResource(R.string.home_counts_failed)
+                    selectionEmpty -> stringResource(R.string.home_selection_empty)
                     ready != null && !ready.canStudy ->
                         ready.nextDue?.let { stringResource(R.string.home_next_due, clock(it, zone)) }
                             ?: stringResource(R.string.home_come_back_tomorrow)
                     total > 0 -> stringResource(R.string.home_start_study_count, total)
                     else -> stringResource(R.string.home_start_study)
                 }
-                if (ready?.canStudy == true) {
+                if (ready?.canStudy == true && !selectionEmpty) {
                     Icon(Icons.Filled.PlayArrow, contentDescription = null)
                     Spacer(Modifier.size(8.dp))
                 }
@@ -256,20 +263,23 @@ private fun DeckPicker(state: HomeUiState, actions: HomeActions) {
         }
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             DeckChip(
-                label = stringResource(R.string.common_all_decks),
+                name = stringResource(R.string.common_all_decks),
+                count = null,
                 selected = state.selection == DeckSelection.All,
                 onClick = actions.onSelectAll,
             )
             state.decks.forEach { deckWithCount ->
                 DeckChip(
-                    label = stringResource(R.string.home_deck_chip, deckWithCount.deck.name, deckWithCount.wordCount),
+                    name = deckWithCount.deck.name,
+                    count = deckWithCount.wordCount,
                     selected = state.isDeckSelected(deckWithCount.deck.id),
                     onClick = { actions.onToggleDeck(deckWithCount.deck.id) },
                 )
             }
             if (state.unassignedCount > 0 || state.isUnassignedSelected) {
                 DeckChip(
-                    label = stringResource(R.string.home_deck_chip, stringResource(R.string.common_no_deck), state.unassignedCount),
+                    name = stringResource(R.string.common_no_deck),
+                    count = state.unassignedCount,
                     selected = state.isUnassignedSelected,
                     onClick = actions.onToggleUnassigned,
                 )
@@ -286,11 +296,17 @@ private fun DeckPicker(state: HomeUiState, actions: HomeActions) {
 }
 
 @Composable
-private fun DeckChip(label: String, selected: Boolean, onClick: () -> Unit) {
+private fun DeckChip(name: String, count: Int?, selected: Boolean, onClick: () -> Unit) {
     FilterChip(
         selected = selected,
         onClick = onClick,
-        label = { Text(label, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+        // Only the name is cut short: the word count is what tells the decks apart.
+        label = {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(name, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
+                if (count != null) Text(stringResource(R.string.home_deck_chip_count, count), maxLines = 1, softWrap = false)
+            }
+        },
         // Always an icon, so selecting a chip never changes its width and reflows the chips after it.
         leadingIcon = {
             Icon(

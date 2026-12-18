@@ -7,11 +7,12 @@
     <string name="home_today">Aujourd’hui</string>
     <string name="home_due_label">À revoir</string>
     <string name="home_new_label">Nouvelles</string>
-    <string name="home_done_label">Faites</string>
+    <string name="home_done_label">Révisions</string>
     <string name="home_counts_unknown">—</string>
     <string name="home_start_study">Réviser</string>
     <string name="home_start_study_count">Réviser (%d)</string>
     <string name="home_next_due">Prochaine carte à %s</string>
+    <string name="home_selection_empty">Ces paquets sont vides : touchez pour réviser « Tous », ou ajoutez-y des mots.</string>
     <string name="home_come_back_tomorrow">Tout est à jour. À demain !</string>
     <plurals name="home_streak">
         <item quantity="one">%d jour de suite</item>
@@ -24,7 +25,7 @@
     <!-- Decks -->
     <string name="home_decks_title">Paquets à réviser</string>
     <string name="home_manage_decks">Gérer</string>
-    <string name="home_deck_chip">%1$s · %2$d</string>
+    <string name="home_deck_chip_count">\u00A0· %1$d</string>
     <string name="home_no_decks">Aucun paquet pour l’instant.</string>
 
     <!-- Shortcuts -->

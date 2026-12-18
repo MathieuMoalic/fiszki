@@ -43,6 +43,15 @@ data class HomeUiState(
 
     val isUnassignedSelected: Boolean
         get() = selection is DeckSelection.Some && selection.includeUnassigned
+
+    /** Decks are picked but none of them holds a word (e.g. a deck just created). */
+    val isSelectionEmpty: Boolean
+        get() {
+            if (selection !is DeckSelection.Some || totalWords == null || totalWords == 0) return false
+            val inDecks = decks.filter { it.deck.id in selection.deckIds }.sumOf { it.wordCount }
+            val unassigned = if (selection.includeUnassigned) unassignedCount else 0
+            return inDecks + unassigned == 0
+        }
 }
 
 sealed interface HomeCounts {
