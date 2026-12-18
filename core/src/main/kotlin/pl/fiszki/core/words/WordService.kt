@@ -56,8 +56,8 @@ class WordService(
 
     /**
      * Same rules as [add] for the edited word (matching itself is not a duplicate); keeps its cards.
-     * Near duplicates the stored word already had are not asked about again, so editing a note of a
-     * word with a confirmed near duplicate does not prompt every time. Source and createdAt are kept.
+     * Near duplicates the stored word already had (for the same reasons) are not asked about again,
+     * so editing a note of a word with a confirmed near duplicate does not prompt every time. Source and createdAt are kept.
      *
      * @throws IllegalArgumentException when the word does not exist or pl/fr is blank.
      */
@@ -68,8 +68,9 @@ class WordService(
             val stored = requireNotNull(words.getWord(word.id)) { "word ${word.id} not found" }
             val checker = DuplicateChecker(words.getAllWords())
             val check = checker.check(clean.toCandidate(), excludeWordId = stored.id)
-            val alreadyNear = checker.check(stored.toCandidate(), excludeWordId = stored.id).near.map { it.existing.id }.toSet()
-            val newNear = check.near.filter { it.existing.id !in alreadyNear }
+            val alreadyNear = checker.check(stored.toCandidate(), excludeWordId = stored.id).near
+                .associate { it.existing.id to it.reasons }
+            val newNear = check.near.filter { !alreadyNear[it.existing.id].orEmpty().containsAll(it.reasons) }
             when {
                 check.isExact -> SaveWordResult.BlockedExact(check.exact)
                 newNear.isNotEmpty() && !allowNearDuplicates -> SaveWordResult.NeedsConfirmation(newNear)
