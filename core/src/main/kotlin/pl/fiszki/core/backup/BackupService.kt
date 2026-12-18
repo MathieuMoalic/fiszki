@@ -13,6 +13,8 @@ import pl.fiszki.core.model.Rating
 import pl.fiszki.core.model.ReviewLog
 import pl.fiszki.core.model.StudySettings
 import pl.fiszki.core.model.Word
+import pl.fiszki.core.model.WordKind
+import pl.fiszki.core.model.WordSource
 import pl.fiszki.core.ports.CardRepository
 import pl.fiszki.core.ports.Clock
 import pl.fiszki.core.ports.DeckRepository
@@ -26,16 +28,19 @@ import pl.fiszki.core.words.WordSanitizer
 
 enum class ImportMode {
     /**
-     * Wipe the collection and restore the file as is (ids kept). Study settings are restored too; the
-     * home deck selection goes back to "Tous" (the file's deck ids name other decks); AI settings and
-     * the API key are left alone.
+     * Wipe the collection and restore the file as is (ids kept). Study settings and the AI model are
+     * restored too; the home deck selection goes back to "Tous" (the file's deck ids name other
+     * decks). The API key is never in a file, and the stored key only follows the file's API address
+     * when it names the same host (or no key is stored), so a file cannot send the key elsewhere.
      */
     REPLACE,
     /**
      * Add to the collection: decks matched by builtinKey then by name; words go through the
-     * DuplicateChecker. An EXACT duplicate keeps the existing word, joins the file's decks and, per
-     * direction, takes the file's card when it holds more memory (the Doublons rule), with its review
-     * logs. New words come with their cards and logs (ids remapped). Settings are left alone.
+     * DuplicateChecker. An EXACT duplicate keeps the existing word, joins the file's decks, takes the
+     * file's notes, example and edits ([mergeWordFields]) and, per direction, the file's card when it
+     * holds more memory (the Doublons rule); the file's review logs join the surviving card either
+     * way. New words come with their cards and logs (ids remapped). Dismissed pairs follow their
+     * words. Settings are left alone.
      */
     MERGE,
 }
@@ -52,6 +57,7 @@ class BackupService(
 ) {
     suspend fun export(): BackupFile {
         val study = settings.getStudySettings()
+        val ai = settings.getAiSettings()
         return BackupFile(
             exportedAt = clock.nowMillis(),
             settings = BackupSettings(
@@ -61,6 +67,8 @@ class BackupService(
                 handoverDays = study.handoverDays,
                 autoPlayAudio = study.autoPlayAudio,
                 dayStartHour = study.dayStartHour,
+                aiBaseUrl = ai.baseUrl,
+                aiModel = ai.model,
             ),
             decks = decks.getDecks().sortedBy { it.id }.map { it.toBackup() },
             words = words.getAllWords().sortedBy { it.id }.map { it.toBackup() },
@@ -125,10 +133,28 @@ class BackupService(
                 dayStartHour = s.dayStartHour.coerceIn(0, 23),
             )
         }
+        val aiBaseUrlKept = restoreAiSettings(s)
         settings.setDeckSelection(DeckSelection.All)
         settings.setSeededStarterKeys(file.seededStarterKeys?.toSet() ?: starterKeysOf(file))
         settings.setSeededStarterVersion(file.seededStarterVersion)
-        return result
+        return result.copy(aiBaseUrlKept = aiBaseUrlKept)
+    }
+
+    /** @return true when the file's API address was not taken because the stored key belongs to another host. */
+    private suspend fun restoreAiSettings(s: BackupSettings): Boolean {
+        val current = settings.getAiSettings()
+        val model = s.aiModel?.trim()?.takeIf { it.isNotEmpty() } ?: current.model
+        val fileUrl = s.aiBaseUrl?.trim()?.takeIf { it.isNotEmpty() }
+        val takeUrl = fileUrl != null && (!current.hasApiKey || sameHost(fileUrl, current.baseUrl))
+        val baseUrl = if (takeUrl) fileUrl!! else current.baseUrl
+        if (baseUrl != current.baseUrl || model != current.model) settings.updateAiSettings(baseUrl, model)
+        return fileUrl != null && !takeUrl && fileUrl != current.baseUrl
+    }
+
+    private fun sameHost(a: String, b: String): Boolean {
+        fun host(url: String) = runCatching { java.net.URI(url).host?.lowercase() }.getOrNull()
+        val ha = host(a)
+        return ha != null && ha == host(b)
     }
 
     /** For files written before the keys were exported: what the file still holds was seeded at some point. */
@@ -167,6 +193,7 @@ class BackupService(
         val wordMap = HashMap<Long, Long>()
         val newWordIds = HashSet<Long>()
         var alreadyPresent = 0
+        var fieldsMerged = 0
         val exactMatches = ArrayList<Pair<BackupWord, Long>>()
         for (w in file.words) {
             val model = w.toModel()
@@ -177,6 +204,12 @@ class BackupService(
                 wordMap[w.id] = exact.existing.id
                 exactMatches += w to exact.existing.id
                 if (targetDecks.isNotEmpty()) words.addToDecks(exact.existing.id, targetDecks)
+                val merged = mergeWordFields(exact.existing, model, now)
+                if (merged != exact.existing) {
+                    words.update(merged)
+                    checker.add(merged)
+                    fieldsMerged++
+                }
                 continue
             }
             // Two words with one builtinKey would confuse starter seeding; the key stays with the existing word.
@@ -203,14 +236,14 @@ class BackupService(
         var progressRestored = 0
         var progressLogs = 0
         for ((w, existingId) in exactMatches) {
-            val restored = combineProgress(existingId, fileCardsByWord[w.id].orEmpty(), fileLogsByCard, now) ?: continue
-            progressRestored++
-            progressLogs += restored
+            val combined = combineProgress(existingId, fileCardsByWord[w.id].orEmpty(), fileLogsByCard, now)
+            if (combined.fileCardWon) progressRestored++
+            progressLogs += combined.logsAdded
         }
         for (p in file.dismissedDuplicates) {
-            if (p.lowId in newWordIds && p.highId in newWordIds) {
-                dismissals.dismiss(WordPair.of(wordMap.getValue(p.lowId), wordMap.getValue(p.highId)))
-            }
+            val low = wordMap[p.lowId] ?: continue
+            val high = wordMap[p.highId] ?: continue
+            if (low != high) dismissals.dismiss(WordPair.of(low, high))
         }
         return ImportResult(
             decksAdded = decksAdded,
@@ -219,24 +252,64 @@ class BackupService(
             cardsAdded = newCards.size + missing.size,
             reviewLogsAdded = newLogs.size + progressLogs,
             wordsProgressRestored = progressRestored,
+            wordsUpdated = fieldsMerged,
         )
+    }
+
+    /**
+     * The file's side of an EXACT duplicate. When the file's word was edited by the user and the
+     * stored one is untouched starter text (the usual case when restoring onto a fresh install), the
+     * file's translation, gender, example and note replace it. Otherwise empty fields are filled and
+     * a different note is appended, so nothing written on either device is lost. The Polish forms and
+     * the kind stay as stored: they define the match. A changed word gets updatedAt = now, which also
+     * keeps starter refreshes away from it.
+     */
+    private fun mergeWordFields(stored: Word, fromFile: Word, now: Long): Word {
+        val fileEdited = fromFile.source != WordSource.BUILTIN || fromFile.updatedAt != fromFile.createdAt
+        val storedPristine = stored.source == WordSource.BUILTIN && stored.updatedAt == stored.createdAt
+        val merged = if (fileEdited && storedPristine) {
+            val fileHasExample = !fromFile.examplePl.isNullOrBlank() || !fromFile.exampleFr.isNullOrBlank()
+            stored.copy(
+                fr = fromFile.fr,
+                gender = if (stored.kind == WordKind.NOUN) fromFile.gender ?: stored.gender else stored.gender,
+                examplePl = if (fileHasExample) fromFile.examplePl else stored.examplePl,
+                exampleFr = if (fileHasExample) fromFile.exampleFr else stored.exampleFr,
+                note = joinNotes(fromFile.note, stored.note.takeIf { fromFile.note.isNullOrBlank() }),
+            )
+        } else {
+            MergePlanner.mergeFields(stored, fromFile, stored.updatedAt).copy(
+                builtinKey = stored.builtinKey,
+                createdAt = stored.createdAt,
+                note = joinNotes(stored.note, fromFile.note),
+            )
+        }
+        return if (merged == stored) stored else merged.copy(updatedAt = maxOf(now, stored.updatedAt + 1))
+    }
+
+    private fun joinNotes(first: String?, second: String?): String? {
+        val a = first?.trim().orEmpty()
+        val b = second?.trim().orEmpty()
+        return when {
+            b.isEmpty() || a.contains(b) -> a.ifEmpty { null }
+            a.isEmpty() || b.contains(a) -> b
+            else -> "$a\n$b"
+        }
     }
 
     /**
      * An EXACT duplicate's progress in the file is not thrown away: per direction the card that keeps
      * more memory wins ([MergePlanner.bestCard], as on Doublons), so a backup restored with "Fusionner"
      * onto a freshly seeded install brings back every starter word's progress. The file's logs join the
-     * stored card, minus the ones it already has (re-importing one's own backup adds nothing).
-     *
-     * @return the number of logs added, or null when the stored cards already held at least as much memory.
+     * card that survives, the stored one or the file's, minus the ones it already has (re-importing
+     * one's own backup adds nothing), as Doublons moves the dropped card's logs.
      */
     private suspend fun combineProgress(
         wordId: Long,
         fileCards: List<BackupCard>,
         fileLogsByCard: Map<Long, List<BackupReviewLog>>,
         now: Long,
-    ): Int? {
-        if (fileCards.isEmpty()) return null
+    ): CombinedProgress {
+        if (fileCards.isEmpty()) return CombinedProgress(fileCardWon = false, logsAdded = 0)
         val stored = cards.getCardsForWord(wordId)
         val result = ArrayList<Card>()
         var won = false
@@ -246,23 +319,25 @@ class BackupService(
             val fileCard = fileCards.firstOrNull { it.direction == direction }
             val theirs = fileCard?.toModel()?.copy(id = mine?.id ?: 0, wordId = wordId)
             val winner = MergePlanner.bestCard(mine, theirs) ?: continue
-            if (theirs == null || fileCard == null || winner !== theirs) {
-                result += winner
-                continue
+            val cardId = when {
+                winner !== theirs -> winner.id
+                mine != null -> mine.id
+                else -> cards.insert(listOf(theirs)).single()
             }
-            won = true
-            val cardId = if (mine != null) mine.id else cards.insert(listOf(theirs)).single()
+            if (winner === theirs) won = true
+            result += winner.copy(id = cardId)
+            if (fileCard == null) continue
             val have = logs.getForCard(cardId).mapTo(HashSet()) { it.reviewedAt to it.rating }
             val added = fileLogsByCard[fileCard.id].orEmpty().map { it.toModel().copy(id = 0, cardId = cardId) }
                 .filter { (it.reviewedAt to it.rating) !in have }
             logs.insert(added)
             logsAdded += added.size
-            result += theirs.copy(id = cardId)
         }
-        if (!won) return null
-        cards.update(MergePlanner.coherent(result, now))
-        return logsAdded
+        if (won) cards.update(MergePlanner.coherent(result, now))
+        return CombinedProgress(fileCardWon = won, logsAdded = logsAdded)
     }
+
+    private data class CombinedProgress(val fileCardWon: Boolean, val logsAdded: Int)
 
     private fun validate(file: BackupFile) {
         fun fail(message: String): Nothing = throw BackupFormatException(message)
@@ -344,6 +419,10 @@ data class ImportResult(
     val reviewLogsAdded: Int,
     /** MERGE: already-present words whose progress came from the file (it had more memory). */
     val wordsProgressRestored: Int = 0,
+    /** MERGE: already-present words that took notes, an example or edits from the file. */
+    val wordsUpdated: Int = 0,
+    /** REPLACE: the file's API address was left out because the stored key belongs to another host. */
+    val aiBaseUrlKept: Boolean = false,
 )
 
 class BackupFormatException(message: String) : Exception(message)

@@ -124,6 +124,10 @@ fun SettingsScreen(
                     if (event.mode == ImportMode.MERGE && r.wordsProgressRestored > 0) {
                         parts += res.getQuantityString(R.plurals.settings_imported_progress, r.wordsProgressRestored, r.wordsProgressRestored)
                     }
+                    if (event.mode == ImportMode.MERGE && r.wordsUpdated > 0) {
+                        parts += res.getQuantityString(R.plurals.settings_imported_updated, r.wordsUpdated, r.wordsUpdated)
+                    }
+                    if (r.aiBaseUrlKept) parts += res.getString(R.string.settings_imported_ai_url_kept)
                     parts.joinToString(" ")
                 }
                 is SettingsEvent.Failed -> when (event.error) {

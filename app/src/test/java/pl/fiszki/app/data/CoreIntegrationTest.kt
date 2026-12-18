@@ -146,7 +146,8 @@ class CoreIntegrationTest {
             assertEquals(h.words.getAllMemberships(), other.words.getAllMemberships())
             assertEquals(h.dismissals.getDismissed(), other.dismissals.getDismissed())
             assertEquals(25, other.settings.getStudySettings().newPerDay)
-            assertEquals("AI settings stay with the device", pl.fiszki.core.model.AiSettings.DEFAULT_MODEL, other.settings.getAiSettings().model)
+            assertEquals("the model comes back", "x/y", other.settings.getAiSettings().model)
+            assertEquals("no key stored here, so the address comes back too", "https://llm.example/v1", other.settings.getAiSettings().baseUrl)
             assertNull(other.settings.getApiKey())
         }
     }

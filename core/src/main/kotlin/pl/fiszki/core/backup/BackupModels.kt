@@ -11,7 +11,7 @@ import pl.fiszki.core.model.WordSource
 
 /**
  * The full JSON backup (Réglages > Exporter). Ids are the store's ids at export time and only link
- * records within the file. Neither the API key nor the AI provider settings are included.
+ * records within the file. The API key is never included.
  */
 @Serializable
 data class BackupFile(
@@ -54,7 +54,7 @@ data class BackupSettings(
     val handoverDays: Int,
     val autoPlayAudio: Boolean,
     val dayStartHour: Int = 4,
-    /** Written by older versions only and ignored on import: the stored API key must not follow a file to another host. */
+    /** Restored on "Remplacer"; the address only when it does not move the stored API key to another host. */
     val aiBaseUrl: String? = null,
     val aiModel: String? = null,
 )
