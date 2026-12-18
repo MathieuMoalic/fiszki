@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="study_title">Révision</string>
+    <string name="rating_again">Encore</string>
+    <string name="rating_hard">Difficile</string>
+    <string name="rating_good">Bien</string>
+    <string name="rating_easy">Facile</string>
+</resources>

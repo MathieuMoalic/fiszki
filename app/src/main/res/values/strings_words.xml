@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="words_title">Mots</string>
+    <string name="word_add_title">Ajouter un mot</string>
+    <string name="word_edit_title">Modifier un mot</string>
+</resources>

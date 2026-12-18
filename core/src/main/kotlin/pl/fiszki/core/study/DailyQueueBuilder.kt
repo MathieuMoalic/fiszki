@@ -1,0 +1,58 @@
+package pl.fiszki.core.study
+
+import pl.fiszki.core.model.CardWithWord
+import pl.fiszki.core.model.StudySettings
+
+/** What has already been done in the current study day, from the review logs. */
+data class TodayCounts(
+    /** New cards introduced today, not counting handover-born FR_PL cards. */
+    val newIntroduced: Int = 0,
+    /** REVIEW-state cards reviewed today. */
+    val reviewsDone: Int = 0,
+    /** All ratings today, for the home screen. */
+    val totalReviews: Int = 0,
+)
+
+/**
+ * Builds today's queue from ACTIVE cards (pure; no I/O). Each card appears at most once even if the
+ * input repeats it (overlapping decks). Order:
+ * 1. LEARNING/RELEARNING cards due now (due <= now), by due;
+ * 2. REVIEW cards due before the end of the study day, by due, at most reviewCap - reviewsDone;
+ * 3. handover-born NEW cards (activatedByHandover), by due then id, outside the new-card limit;
+ * 4. other NEW cards by due then card id, at most newPerDay - newIntroduced;
+ * 5. LEARNING/RELEARNING cards due within [learnAheadMillis], by due (shown early only when nothing
+ *    else is left).
+ */
+class DailyQueueBuilder(private val learnAheadMillis: Long = DEFAULT_LEARN_AHEAD_MILLIS) {
+
+    fun build(
+        cards: List<CardWithWord>,
+        nowMillis: Long,
+        dayEndMillis: Long,
+        settings: StudySettings,
+        today: TodayCounts,
+    ): DailyQueue = TODO("core agent")
+
+    companion object {
+        const val DEFAULT_LEARN_AHEAD_MILLIS: Long = 20 * 60 * 1000L
+    }
+}
+
+/**
+ * [items] is the study order. [nextLearningDue] is the earliest due of a (re)learning card that is
+ * not in [items] yet (beyond the learn-ahead window), so the UI can say "revenez dans 12 min".
+ */
+data class DailyQueue(
+    val items: List<CardWithWord>,
+    val learningCount: Int,
+    val reviewCount: Int,
+    val newCount: Int,
+    val nextLearningDue: Long? = null,
+) {
+    val isEmpty: Boolean get() = items.isEmpty()
+    val size: Int get() = items.size
+
+    companion object {
+        val EMPTY = DailyQueue(emptyList(), 0, 0, 0)
+    }
+}

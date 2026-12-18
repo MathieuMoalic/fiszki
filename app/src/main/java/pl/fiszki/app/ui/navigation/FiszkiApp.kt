@@ -1,0 +1,172 @@
+package pl.fiszki.app.ui.navigation
+
+import androidx.annotation.StringRes
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.List
+import androidx.compose.material.icons.filled.BarChart
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemDefaults
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
+import androidx.navigation.NavDestination
+import androidx.navigation.NavDestination.Companion.hasRoute
+import androidx.navigation.NavDestination.Companion.hierarchy
+import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
+import kotlin.reflect.KClass
+import pl.fiszki.app.R
+import pl.fiszki.app.ui.decks.DecksScreen
+import pl.fiszki.app.ui.duplicates.DuplicatesScreen
+import pl.fiszki.app.ui.generate.GenerateScreen
+import pl.fiszki.app.ui.home.HomeScreen
+import pl.fiszki.app.ui.settings.SettingsScreen
+import pl.fiszki.app.ui.stats.StatsScreen
+import pl.fiszki.app.ui.study.StudyScreen
+import pl.fiszki.app.ui.wordedit.WordEditScreen
+import pl.fiszki.app.ui.words.WordsScreen
+
+private data class TopLevelTab(
+    val route: Any,
+    val routeClass: KClass<*>,
+    @param:StringRes val label: Int,
+    val icon: ImageVector,
+)
+
+private val tabs = listOf(
+    TopLevelTab(HomeRoute, HomeRoute::class, R.string.nav_home, Icons.Filled.Home),
+    TopLevelTab(WordsRoute(), WordsRoute::class, R.string.nav_words, Icons.AutoMirrored.Filled.List),
+    TopLevelTab(StatsRoute, StatsRoute::class, R.string.nav_stats, Icons.Filled.BarChart),
+    TopLevelTab(SettingsRoute, SettingsRoute::class, R.string.nav_settings, Icons.Filled.Settings),
+)
+
+/**
+ * The app shell: bottom navigation on the four top-level screens, every other screen pushed on top.
+ * Screens own their Scaffold and top bar; this outer Scaffold only adds the bottom bar and consumes
+ * its insets so inner Scaffolds don't pad twice.
+ */
+@Composable
+fun FiszkiApp(navController: NavHostController = rememberNavController()) {
+    val backStackEntry by navController.currentBackStackEntryAsState()
+    val destination = backStackEntry?.destination
+    val showBottomBar = destination == null || tabs.any { destination.isOn(it.routeClass) }
+
+    Scaffold(
+        contentWindowInsets = WindowInsets(0),
+        bottomBar = {
+            if (showBottomBar) {
+                NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainer) {
+                    tabs.forEach { tab ->
+                        NavigationBarItem(
+                            selected = destination?.isOn(tab.routeClass) == true,
+                            onClick = { navController.navigateToTab(tab.route) },
+                            icon = { Icon(tab.icon, contentDescription = null) },
+                            label = { Text(stringResource(tab.label)) },
+                            colors = NavigationBarItemDefaults.colors(
+                                indicatorColor = MaterialTheme.colorScheme.primaryContainer,
+                                selectedIconColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                            ),
+                        )
+                    }
+                }
+            }
+        },
+    ) { innerPadding ->
+        NavHost(
+            navController = navController,
+            startDestination = HomeRoute,
+            modifier = Modifier.padding(innerPadding).consumeWindowInsets(innerPadding),
+        ) {
+            composable<HomeRoute> {
+                HomeScreen(
+                    onStartStudy = { selection -> navController.navigate(StudyRoute.of(selection)) },
+                    onOpenDecks = { navController.navigate(DecksRoute) },
+                    onOpenGenerate = { navController.navigate(GenerateRoute()) },
+                    onOpenDuplicates = { navController.navigate(DuplicatesRoute) },
+                    onAddWord = { navController.navigate(WordEditRoute()) },
+                )
+            }
+            composable<WordsRoute> {
+                WordsScreen(
+                    onAddWord = { deckId -> navController.navigate(WordEditRoute(deckId = deckId ?: NO_ID)) },
+                    onEditWord = { wordId -> navController.navigate(WordEditRoute(wordId = wordId)) },
+                    onOpenDecks = { navController.navigate(DecksRoute) },
+                    onOpenGenerate = { deckId -> navController.navigate(GenerateRoute(deckId = deckId ?: NO_ID)) },
+                    onOpenDuplicates = { navController.navigate(DuplicatesRoute) },
+                )
+            }
+            composable<StatsRoute> {
+                StatsScreen()
+            }
+            composable<SettingsRoute> {
+                SettingsScreen(
+                    onOpenDuplicates = { navController.navigate(DuplicatesRoute) },
+                    onOpenDecks = { navController.navigate(DecksRoute) },
+                )
+            }
+            composable<StudyRoute> {
+                StudyScreen(
+                    onExit = { navController.popBackStack() },
+                    onEditWord = { wordId -> navController.navigate(WordEditRoute(wordId = wordId)) },
+                )
+            }
+            composable<WordEditRoute> {
+                WordEditScreen(
+                    onDone = { navController.popBackStack() },
+                    onOpenWord = { wordId ->
+                        navController.navigate(WordEditRoute(wordId = wordId)) {
+                            popUpTo<WordEditRoute> { inclusive = true }
+                        }
+                    },
+                )
+            }
+            composable<DecksRoute> {
+                DecksScreen(
+                    onBack = { navController.popBackStack() },
+                    onOpenDeck = { deckId -> navController.navigate(WordsRoute(deckId = deckId)) },
+                    onGenerate = { deckId -> navController.navigate(GenerateRoute(deckId = deckId)) },
+                    onStudyDeck = { selection -> navController.navigate(StudyRoute.of(selection)) },
+                )
+            }
+            composable<GenerateRoute> {
+                GenerateScreen(
+                    onBack = { navController.popBackStack() },
+                    onDone = { navController.popBackStack() },
+                )
+            }
+            composable<DuplicatesRoute> {
+                DuplicatesScreen(
+                    onBack = { navController.popBackStack() },
+                    onOpenWord = { wordId -> navController.navigate(WordEditRoute(wordId = wordId)) },
+                )
+            }
+        }
+    }
+}
+
+private fun NavDestination.isOn(routeClass: KClass<*>): Boolean =
+    hierarchy.any { it.hasRoute(routeClass) }
+
+private fun NavHostController.navigateToTab(route: Any) {
+    navigate(route) {
+        popUpTo(graph.findStartDestination().id) { saveState = true }
+        launchSingleTop = true
+        restoreState = true
+    }
+}
