@@ -31,9 +31,9 @@
         <item quantity="many">%2$s : %1$d révisions</item>
         <item quantity="other">%2$s : %1$d révisions</item>
     </plurals>
-    <string name="stats_reviews_today">Aujourd\'hui : %d</string>
+    <string name="stats_reviews_today">Aujourd’hui : %d</string>
     <string name="stats_reviews_average">Moyenne : %s par jour</string>
-    <string name="stats_chart_description">Graphique des révisions par jour sur 30 jours, maximum %1$d le %2$s, aujourd\'hui %3$d</string>
+    <string name="stats_chart_description">Graphique des révisions par jour sur 30 jours, maximum %1$d le %2$s, aujourd’hui %3$d</string>
     <string name="stats_chart_empty">Aucune révision ces 30 derniers jours.</string>
 
     <!-- Cards by state -->
@@ -44,5 +44,5 @@
     <string name="stats_state_relearning">Réapprentissage</string>
     <string name="stats_state_locked">Verrouillées (FR → PL à venir)</string>
     <string name="stats_state_retired">Retirées (PL → FR acquis)</string>
-    <string name="stats_cards_empty">Aucune carte pour l\'instant.</string>
+    <string name="stats_cards_empty">Aucune carte pour l’instant.</string>
 </resources>

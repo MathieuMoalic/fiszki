@@ -33,7 +33,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import pl.fiszki.app.R
-import pl.fiszki.core.ports.AiError
+import pl.fiszki.app.ui.generate.aiErrorText
 import pl.fiszki.core.ports.MistakeExplanation
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -168,20 +168,4 @@ private fun ExplanationBody(status: ExplainStatus.Ready, onSave: () -> Unit) {
             )
         }
     }
-}
-
-@Composable
-fun aiErrorText(error: AiError): String = when (error) {
-    AiError.NoApiKey -> stringResource(R.string.study_ai_error_no_key)
-    AiError.Unauthorized -> stringResource(R.string.study_ai_error_unauthorized)
-    is AiError.RateLimited -> error.retryAfterSeconds?.let { stringResource(R.string.study_ai_error_rate_limited_seconds, it.toInt()) }
-        ?: stringResource(R.string.study_ai_error_rate_limited)
-    is AiError.ModelNotFound -> stringResource(R.string.study_ai_error_model_not_found, error.model)
-    is AiError.Network -> stringResource(R.string.study_ai_error_network)
-    AiError.Timeout -> stringResource(R.string.study_ai_error_timeout)
-    is AiError.Server -> error.message?.takeIf { it.isNotBlank() }
-        ?.let { stringResource(R.string.study_ai_error_server_message, error.httpCode, it.take(200)) }
-        ?: stringResource(R.string.study_ai_error_server, error.httpCode)
-    is AiError.BadResponse -> stringResource(R.string.study_ai_error_bad_response)
-    AiError.InvalidBaseUrl -> stringResource(R.string.study_ai_error_invalid_url)
 }

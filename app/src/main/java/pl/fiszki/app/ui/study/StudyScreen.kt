@@ -46,6 +46,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -258,7 +259,12 @@ private fun MissedBanner(word: String, onExplain: () -> Unit) {
 
 @Composable
 private fun QueueCounters(counts: QueueCounts) {
-    val description = stringResource(R.string.study_counts_description, counts.new, counts.learning, counts.review)
+    val description = stringResource(
+        R.string.study_counts_description,
+        pluralStringResource(R.plurals.study_counts_new, counts.new, counts.new),
+        pluralStringResource(R.plurals.study_counts_learning, counts.learning, counts.learning),
+        pluralStringResource(R.plurals.study_counts_review, counts.review, counts.review),
+    )
     Row(
         horizontalArrangement = Arrangement.spacedBy(14.dp),
         verticalAlignment = Alignment.CenterVertically,
