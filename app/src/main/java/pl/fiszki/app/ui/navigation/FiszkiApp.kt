@@ -21,7 +21,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
+import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavDestination
+import androidx.navigation.NavOptionsBuilder
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraph.Companion.findStartDestination
@@ -93,70 +95,95 @@ fun FiszkiApp(navController: NavHostController = rememberNavController()) {
             startDestination = HomeRoute,
             modifier = Modifier.padding(innerPadding).consumeWindowInsets(innerPadding),
         ) {
-            composable<HomeRoute> {
+            composable<HomeRoute> { entry ->
+                val nav = ScreenNavigator(navController, entry)
                 HomeScreen(
-                    onStartStudy = { selection -> navController.navigate(StudyRoute.of(selection)) },
-                    onOpenDecks = { navController.navigate(DecksRoute) },
-                    onOpenGenerate = { navController.navigate(GenerateRoute()) },
-                    onOpenDuplicates = { navController.navigate(DuplicatesRoute) },
-                    onAddWord = { navController.navigate(WordEditRoute()) },
+                    onStartStudy = { selection -> nav.navigate(StudyRoute.of(selection)) },
+                    onOpenDecks = { nav.navigate(DecksRoute) },
+                    onOpenGenerate = { nav.navigate(GenerateRoute()) },
+                    onOpenDuplicates = { nav.navigate(DuplicatesRoute) },
+                    onAddWord = { nav.navigate(WordEditRoute()) },
                 )
             }
-            composable<WordsRoute> {
+            composable<WordsRoute> { entry ->
+                val nav = ScreenNavigator(navController, entry)
                 WordsScreen(
-                    onAddWord = { deckId -> navController.navigate(WordEditRoute(deckId = deckId ?: NO_ID)) },
-                    onEditWord = { wordId -> navController.navigate(WordEditRoute(wordId = wordId)) },
-                    onOpenDecks = { navController.navigate(DecksRoute) },
-                    onOpenGenerate = { deckId -> navController.navigate(GenerateRoute(deckId = deckId ?: NO_ID)) },
-                    onOpenDuplicates = { navController.navigate(DuplicatesRoute) },
+                    onAddWord = { deckId -> nav.navigate(WordEditRoute(deckId = deckId ?: NO_ID)) },
+                    onEditWord = { wordId -> nav.navigate(WordEditRoute(wordId = wordId)) },
+                    onOpenDecks = { nav.navigate(DecksRoute) },
+                    onOpenGenerate = { deckId -> nav.navigate(GenerateRoute(deckId = deckId ?: NO_ID)) },
+                    onOpenDuplicates = { nav.navigate(DuplicatesRoute) },
                 )
             }
             composable<StatsRoute> {
                 StatsScreen()
             }
-            composable<SettingsRoute> {
+            composable<SettingsRoute> { entry ->
+                val nav = ScreenNavigator(navController, entry)
                 SettingsScreen(
-                    onOpenDuplicates = { navController.navigate(DuplicatesRoute) },
-                    onOpenDecks = { navController.navigate(DecksRoute) },
+                    onOpenDuplicates = { nav.navigate(DuplicatesRoute) },
+                    onOpenDecks = { nav.navigate(DecksRoute) },
                 )
             }
-            composable<StudyRoute> {
+            composable<StudyRoute> { entry ->
+                val nav = ScreenNavigator(navController, entry)
                 StudyScreen(
-                    onExit = { navController.popBackStack() },
-                    onEditWord = { wordId -> navController.navigate(WordEditRoute(wordId = wordId)) },
+                    onExit = { nav.back() },
+                    onEditWord = { wordId -> nav.navigate(WordEditRoute(wordId = wordId)) },
                 )
             }
-            composable<WordEditRoute> {
+            composable<WordEditRoute> { entry ->
+                val nav = ScreenNavigator(navController, entry)
                 WordEditScreen(
-                    onDone = { navController.popBackStack() },
+                    onDone = { nav.back() },
                     onOpenWord = { wordId ->
-                        navController.navigate(WordEditRoute(wordId = wordId)) {
+                        nav.navigate(WordEditRoute(wordId = wordId)) {
                             popUpTo<WordEditRoute> { inclusive = true }
                         }
                     },
                 )
             }
-            composable<DecksRoute> {
+            composable<DecksRoute> { entry ->
+                val nav = ScreenNavigator(navController, entry)
                 DecksScreen(
-                    onBack = { navController.popBackStack() },
-                    onOpenDeck = { deckId -> navController.navigate(WordsRoute(deckId = deckId)) },
-                    onGenerate = { deckId -> navController.navigate(GenerateRoute(deckId = deckId)) },
-                    onStudyDeck = { selection -> navController.navigate(StudyRoute.of(selection)) },
+                    onBack = { nav.back() },
+                    onOpenDeck = { deckId -> nav.navigate(WordsRoute(deckId = deckId)) },
+                    onGenerate = { deckId -> nav.navigate(GenerateRoute(deckId = deckId)) },
+                    onStudyDeck = { selection -> nav.navigate(StudyRoute.of(selection)) },
                 )
             }
-            composable<GenerateRoute> {
+            composable<GenerateRoute> { entry ->
+                val nav = ScreenNavigator(navController, entry)
                 GenerateScreen(
-                    onBack = { navController.popBackStack() },
-                    onDone = { navController.popBackStack() },
+                    onBack = { nav.back() },
+                    onDone = { nav.back() },
                 )
             }
-            composable<DuplicatesRoute> {
+            composable<DuplicatesRoute> { entry ->
+                val nav = ScreenNavigator(navController, entry)
                 DuplicatesScreen(
-                    onBack = { navController.popBackStack() },
-                    onOpenWord = { wordId -> navController.navigate(WordEditRoute(wordId = wordId)) },
+                    onBack = { nav.back() },
+                    onOpenWord = { wordId -> nav.navigate(WordEditRoute(wordId = wordId)) },
                 )
             }
         }
+    }
+}
+
+/**
+ * Navigation requested by the screen of [entry]. It acts only while that screen is the top of the
+ * stack: a second back event from a screen already leaving (a held key, a hardware keyboard, a
+ * double tap) would otherwise pop the screen below it too, down to an empty stack and a blank page.
+ */
+private class ScreenNavigator(private val navController: NavHostController, private val entry: NavBackStackEntry) {
+    private val active: Boolean get() = navController.currentBackStackEntry?.id == entry.id
+
+    fun back() {
+        if (active && navController.previousBackStackEntry != null) navController.popBackStack()
+    }
+
+    fun <T : Any> navigate(route: T, builder: NavOptionsBuilder.() -> Unit = {}) {
+        if (active) navController.navigate(route, builder)
     }
 }
 

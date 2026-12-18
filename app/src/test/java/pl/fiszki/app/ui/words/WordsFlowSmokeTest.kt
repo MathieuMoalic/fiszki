@@ -75,6 +75,24 @@ class WordsFlowSmokeTest {
         await(hasText("lek") or hasText("Aucun doublon détecté"))
     }
 
+    @Test
+    fun repeatedBackEventsFromALeavingScreenNeverEmptyTheStack() {
+        awaitText("Mots")
+        compose.onNodeWithText("Mots").performClick()
+        await(hasTestTag("words_list"))
+        compose.onNodeWithContentDescription("Paquets").performClick()
+        await(hasTestTag("decks_add"))
+
+        // Frozen clock: the screen stays on screen while it leaves, as during a transition.
+        compose.mainClock.autoAdvance = false
+        val back = compose.onNodeWithContentDescription("Retour")
+        repeat(3) { back.performClick() }
+        compose.mainClock.autoAdvance = true
+
+        await(hasTestTag("words_list"))
+        compose.onNodeWithContentDescription("Retour").assertDoesNotExist()
+    }
+
     private companion object {
         const val TIMEOUT_MS = 10_000L
     }
