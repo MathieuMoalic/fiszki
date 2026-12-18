@@ -274,7 +274,7 @@ moves the review logs, and deletes the other word. **Ignorer** stores the pair s
             "decks": ["travail"]}]}
 ```
 
-B1+ level (asset version 4): 451 words across 11 themed decks, 82 of them verb aspect pairs, 26 words in two or more decks.
+B1+ level (asset version 5): 519 words across 11 themed decks, 150 of them verb aspect pairs, 26 words in two or more decks.
 The source of truth is `content/decks/<deck>.json` (one file per deck, no keys); run
 `python3 -I scripts/build_starter_deck.py` after editing it. The script normalizes with the same rules as
 `TextNormalizer`, merges a word found in several deck files into one entry listing all its decks (the

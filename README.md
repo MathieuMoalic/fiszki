@@ -1,6 +1,6 @@
 # Fiszki
 
-> **En bref :** Fiszki est une application Android de cartes mémoire pour apprendre le vocabulaire polonais depuis le français, avec répétition espacée FSRS-6, un paquet de départ de 451 mots et une IA optionnelle pour créer des cartes.
+> **En bref :** Fiszki est une application Android de cartes mémoire pour apprendre le vocabulaire polonais depuis le français, avec répétition espacée FSRS-6, un paquet de départ de 519 mots et une IA optionnelle pour créer des cartes.
 
 Fiszki is a personal Android flashcard app for learning **Polish** vocabulary from **French**. The UI and all learner-facing content are in French; there is no English in front of the learner. It runs fully offline. An LLM is optional and only used when you ask for it.
 
@@ -19,7 +19,7 @@ The full set of screenshots is in [`docs/screenshots/final/`](docs/screenshots/f
 - **Polish grammar where it matters.**
   - Nouns are always in the nominative singular, with a gender chip (m./f./n.).
   - Verbs come as imperfective / perfective pairs. PL → FR shows « robić / zrobić »; FR → PL asks for both forms.
-- **Starter deck.** 451 B1+ words in 11 themed decks, including 82 verb aspect pairs. It is seeded on first launch. Later starter versions add new words without touching your progress or your edits.
+- **Starter deck.** 519 B1+ words in 11 themed decks, including 150 verb aspect pairs. It is seeded on first launch. Later starter versions add new words without touching your progress or your edits.
 - **Daily queue.** You pick one or more decks, or all of them. Learning cards come first, then reviews, then new cards: 15 a day across all decks and at most 200 reviews, both configurable. The study day starts at 04:00 local time.
 - **One duplicate checker everywhere** (manual add, AI, starter deck, import):
   - An exact match (same Polish, either aspect form) blocks the save and offers « Ouvrir » or « Ajouter à ce paquet ».
@@ -137,5 +137,5 @@ The key is encrypted with an Android Keystore AES-GCM key that never leaves the 
 | Unit tests | 156 (JUnit 5) | 281 per variant (JUnit 4 + Robolectric), 1 skipped |
 
 - The skipped test is an opt-in live AI test that only runs when `FISZKI_LIVE_KEY` and `FISZKI_LIVE_BASE_URL` are set.
-- The starter deck has 451 words in 11 decks: 251 nouns, 87 verbs (82 with an aspect pair), 48 adjectives, 42 phrases and 23 others.
+- The starter deck has 519 words in 11 decks: 251 nouns, 155 verbs (150 with an aspect pair), 48 adjectives, 42 phrases and 23 others.
 - All UI strings are French Android resources, one file per area (`res/values/strings_<area>.xml`).

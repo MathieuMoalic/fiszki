@@ -1,5 +1,5 @@
 {
- "version": 4,
+ "version": 5,
  "decks": [
   {
    "id": "verbes",
@@ -420,6 +420,958 @@
    "examplePl": "Wczoraj obejrzeliśmy świetny film.",
    "exampleFr": "Hier, nous avons regardé un super film.",
    "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "iść",
+   "pl": "iść",
+   "fr": "aller (à pied)",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "pójść",
+   "examplePl": "Jutro pójdę do lekarza, bo boli mnie gardło.",
+   "exampleFr": "Demain, j'irai chez le médecin, parce que j'ai mal à la gorge.",
+   "note": "Verbe de mouvement déterminé (un trajet précis, en cours). Indéterminé : chodzić (habitude, allers-retours).",
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "jechać",
+   "pl": "jechać",
+   "fr": "aller (en véhicule)",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "pojechać",
+   "examplePl": "W weekend pojedziemy pociągiem do Gdańska.",
+   "exampleFr": "Ce week-end, nous irons à Gdańsk en train.",
+   "note": "Déterminé. Indéterminé : jeździć (« Często jeżdżę rowerem » = je fais souvent du vélo).",
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "lecieć",
+   "pl": "lecieć",
+   "fr": "aller en avion, voler",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "polecieć",
+   "examplePl": "W przyszłym tygodniu lecę do Paryża na konferencję.",
+   "exampleFr": "La semaine prochaine, je prends l'avion pour Paris pour une conférence.",
+   "note": "Déterminé. Indéterminé : latać.",
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "płynąć",
+   "pl": "płynąć",
+   "fr": "nager, naviguer (vers un but)",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "popłynąć",
+   "examplePl": "Popłynęliśmy łódką na drugi brzeg jeziora.",
+   "exampleFr": "Nous sommes allés en barque de l'autre côté du lac.",
+   "note": "Déterminé. Indéterminé : pływać (« Umiem pływać » = je sais nager).",
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "nieść",
+   "pl": "nieść",
+   "fr": "porter (en marchant)",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "zanieść",
+   "examplePl": "Zaniosę te dokumenty do szefa.",
+   "exampleFr": "Je vais porter ces documents au chef.",
+   "note": "Déterminé ; zanieść = porter jusqu'à un endroit. Indéterminé : nosić (aussi « porter un vêtement »).",
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "wieźć",
+   "pl": "wieźć",
+   "fr": "emmener (en véhicule)",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "zawieźć",
+   "examplePl": "Zawiozę cię na lotnisko o szóstej.",
+   "exampleFr": "Je t'emmènerai à l'aéroport à six heures.",
+   "note": "Déterminé. Indéterminé : wozić.",
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "wchodzić",
+   "pl": "wchodzić",
+   "fr": "entrer",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "wejść",
+   "examplePl": "Proszę wejść, drzwi są otwarte.",
+   "exampleFr": "Entrez, je vous en prie, la porte est ouverte.",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "wracać",
+   "pl": "wracać",
+   "fr": "revenir, rentrer",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "wrócić",
+   "examplePl": "O której wrócisz z pracy?",
+   "exampleFr": "À quelle heure rentreras-tu du travail ?",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "zatrzymywać się",
+   "pl": "zatrzymywać się",
+   "fr": "s'arrêter",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "zatrzymać się",
+   "examplePl": "Autobus zatrzymał się przed szkołą.",
+   "exampleFr": "Le bus s'est arrêté devant l'école.",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "skręcać",
+   "pl": "skręcać",
+   "fr": "tourner (à un carrefour)",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "skręcić",
+   "examplePl": "Na skrzyżowaniu skręć w lewo.",
+   "exampleFr": "Au carrefour, tourne à gauche.",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "robić",
+   "pl": "robić",
+   "fr": "faire",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "zrobić",
+   "examplePl": "Zrobiłem już wszystkie zakupy na święta.",
+   "exampleFr": "J'ai déjà fait toutes les courses pour les fêtes.",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "pisać",
+   "pl": "pisać",
+   "fr": "écrire",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "napisać",
+   "examplePl": "Napiszę do ciebie maila po spotkaniu.",
+   "exampleFr": "Je t'écrirai un mail après la réunion.",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "czytać",
+   "pl": "czytać",
+   "fr": "lire",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "przeczytać",
+   "examplePl": "Przeczytałam tę książkę w dwa dni.",
+   "exampleFr": "J'ai lu ce livre en deux jours.",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "mówić",
+   "pl": "mówić",
+   "fr": "dire, parler",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "powiedzieć",
+   "examplePl": "Powiedz mi prawdę.",
+   "exampleFr": "Dis-moi la vérité.",
+   "note": "Paire supplétive : deux racines différentes.",
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "rozmawiać",
+   "pl": "rozmawiać",
+   "fr": "discuter, avoir une conversation",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "porozmawiać",
+   "examplePl": "Musimy porozmawiać o twoim projekcie.",
+   "exampleFr": "Nous devons parler de ton projet.",
+   "note": "Rozmawiać z + instrumental, o + locatif.",
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "pytać",
+   "pl": "pytać",
+   "fr": "demander, poser une question",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "zapytać",
+   "examplePl": "Zapytaj kelnera, czy mają dania wegańskie.",
+   "exampleFr": "Demande au serveur s'ils ont des plats végans.",
+   "note": "Autre perfectif : spytać. Demander un objet = prosić o + accusatif.",
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "odpowiadać",
+   "pl": "odpowiadać",
+   "fr": "répondre",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "odpowiedzieć",
+   "examplePl": "Nie odpowiedział na moją wiadomość.",
+   "exampleFr": "Il n'a pas répondu à mon message.",
+   "note": "Odpowiadać na + accusatif.",
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "dawać",
+   "pl": "dawać",
+   "fr": "donner",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "dać",
+   "examplePl": "Daj mi znać, kiedy będziesz na miejscu.",
+   "exampleFr": "Fais-moi signe quand tu seras sur place.",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "kupować",
+   "pl": "kupować",
+   "fr": "acheter",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "kupić",
+   "examplePl": "Kupiłem bilety na koncert.",
+   "exampleFr": "J'ai acheté des billets pour le concert.",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "sprzedawać",
+   "pl": "sprzedawać",
+   "fr": "vendre",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "sprzedać",
+   "examplePl": "Sprzedali mieszkanie i przeprowadzili się na wieś.",
+   "exampleFr": "Ils ont vendu leur appartement et ont déménagé à la campagne.",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "płacić",
+   "pl": "płacić",
+   "fr": "payer",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "zapłacić",
+   "examplePl": "Czy mogę zapłacić kartą?",
+   "exampleFr": "Est-ce que je peux payer par carte ?",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "wydawać",
+   "pl": "wydawać",
+   "fr": "dépenser",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "wydać",
+   "examplePl": "W tym miesiącu wydałem za dużo pieniędzy.",
+   "exampleFr": "Ce mois-ci, j'ai dépensé trop d'argent.",
+   "note": "Aussi : publier (wydać książkę).",
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "zarabiać",
+   "pl": "zarabiać",
+   "fr": "gagner (de l'argent)",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "zarobić",
+   "examplePl": "W wakacje zarobiłem trochę pieniędzy jako kelner.",
+   "exampleFr": "Pendant les vacances, j'ai gagné un peu d'argent comme serveur.",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "oszczędzać",
+   "pl": "oszczędzać",
+   "fr": "économiser",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "zaoszczędzić",
+   "examplePl": "Oszczędzamy na nowy samochód.",
+   "exampleFr": "Nous économisons pour une nouvelle voiture.",
+   "note": "Oszczędzać na + accusatif (pour acheter qqch).",
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "pożyczać",
+   "pl": "pożyczać",
+   "fr": "prêter ; emprunter",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "pożyczyć",
+   "examplePl": "Możesz mi pożyczyć sto złotych do piątku?",
+   "exampleFr": "Tu peux me prêter cent zlotys jusqu'à vendredi ?",
+   "note": "Pożyczyć komuś = prêter ; pożyczyć od kogoś = emprunter.",
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "oddawać",
+   "pl": "oddawać",
+   "fr": "rendre",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "oddać",
+   "examplePl": "Oddam ci książkę w poniedziałek.",
+   "exampleFr": "Je te rendrai le livre lundi.",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "otwierać",
+   "pl": "otwierać",
+   "fr": "ouvrir",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "otworzyć",
+   "examplePl": "Czy mogę otworzyć okno?",
+   "exampleFr": "Est-ce que je peux ouvrir la fenêtre ?",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "zamykać",
+   "pl": "zamykać",
+   "fr": "fermer",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "zamknąć",
+   "examplePl": "Zamknij drzwi na klucz.",
+   "exampleFr": "Ferme la porte à clé.",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "zaczynać",
+   "pl": "zaczynać",
+   "fr": "commencer",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "zacząć",
+   "examplePl": "W październiku zacząłem nową pracę.",
+   "exampleFr": "En octobre, j'ai commencé un nouveau travail.",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "kończyć",
+   "pl": "kończyć",
+   "fr": "finir, terminer",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "skończyć",
+   "examplePl": "Skończę raport do jutra.",
+   "exampleFr": "Je finirai le rapport d'ici demain.",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "uczyć się",
+   "pl": "uczyć się",
+   "fr": "apprendre (étudier)",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "nauczyć się",
+   "examplePl": "Nauczyłem się pływać dopiero w wieku dwudziestu lat.",
+   "exampleFr": "Je n'ai appris à nager qu'à vingt ans.",
+   "note": "Uczyć się + génitif : « uczę się polskiego ».",
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "uczyć",
+   "pl": "uczyć",
+   "fr": "enseigner, apprendre à quelqu'un",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "nauczyć",
+   "examplePl": "Mama nauczyła mnie gotować.",
+   "exampleFr": "Ma mère m'a appris à cuisiner.",
+   "note": "Uczyć kogoś + génitif.",
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "rozumieć",
+   "pl": "rozumieć",
+   "fr": "comprendre",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "zrozumieć",
+   "examplePl": "Teraz w końcu zrozumiałem, o co ci chodzi.",
+   "exampleFr": "Maintenant, j'ai enfin compris ce que tu veux dire.",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "myśleć",
+   "pl": "myśleć",
+   "fr": "penser, réfléchir",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "pomyśleć",
+   "examplePl": "Pomyślę o tym i jutro dam ci odpowiedź.",
+   "exampleFr": "J'y réfléchirai et je te donnerai une réponse demain.",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "decydować się",
+   "pl": "decydować się",
+   "fr": "se décider",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "zdecydować się",
+   "examplePl": "Zdecydowaliśmy się kupić mieszkanie w Krakowie.",
+   "exampleFr": "Nous avons décidé d'acheter un appartement à Cracovie.",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "wybierać",
+   "pl": "wybierać",
+   "fr": "choisir",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "wybrać",
+   "examplePl": "Wybrałam czerwoną sukienkę.",
+   "exampleFr": "J'ai choisi la robe rouge.",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "sprawdzać",
+   "pl": "sprawdzać",
+   "fr": "vérifier",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "sprawdzić",
+   "examplePl": "Sprawdź, o której odjeżdża pociąg.",
+   "exampleFr": "Vérifie à quelle heure part le train.",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "gubić",
+   "pl": "gubić",
+   "fr": "perdre (un objet)",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "zgubić",
+   "examplePl": "Zgubiłem portfel w tramwaju.",
+   "exampleFr": "J'ai perdu mon portefeuille dans le tram.",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "tracić",
+   "pl": "tracić",
+   "fr": "perdre (du temps, de l'argent)",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "stracić",
+   "examplePl": "Straciłem dużo czasu w korkach.",
+   "exampleFr": "J'ai perdu beaucoup de temps dans les embouteillages.",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "wygrywać",
+   "pl": "wygrywać",
+   "fr": "gagner (un match, un prix)",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "wygrać",
+   "examplePl": "Nasza drużyna wygrała mecz dwa do jednego.",
+   "exampleFr": "Notre équipe a gagné le match deux à un.",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "przegrywać",
+   "pl": "przegrywać",
+   "fr": "perdre (un match, un pari)",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "przegrać",
+   "examplePl": "Przegraliśmy zakład, więc stawiamy kolację.",
+   "exampleFr": "Nous avons perdu le pari, donc c'est nous qui offrons le dîner.",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "pomagać",
+   "pl": "pomagać",
+   "fr": "aider",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "pomóc",
+   "examplePl": "Możesz mi pomóc z walizką?",
+   "exampleFr": "Tu peux m'aider avec la valise ?",
+   "note": "Pomagać + datif : pomóc komuś.",
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "dzwonić",
+   "pl": "dzwonić",
+   "fr": "téléphoner, appeler",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "zadzwonić",
+   "examplePl": "Zadzwonię do ciebie wieczorem.",
+   "exampleFr": "Je t'appellerai ce soir.",
+   "note": "Dzwonić do + génitif.",
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "wysyłać",
+   "pl": "wysyłać",
+   "fr": "envoyer",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "wysłać",
+   "examplePl": "Wysłałem ci zdjęcia z wakacji.",
+   "exampleFr": "Je t'ai envoyé les photos des vacances.",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "czekać",
+   "pl": "czekać",
+   "fr": "attendre",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "poczekać",
+   "examplePl": "Poczekaj na mnie przed kinem.",
+   "exampleFr": "Attends-moi devant le cinéma.",
+   "note": "Czekać na + accusatif. Autre perfectif : zaczekać.",
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "spotykać się",
+   "pl": "spotykać się",
+   "fr": "se voir, se retrouver",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "spotkać się",
+   "examplePl": "Spotkajmy się jutro na kawę.",
+   "exampleFr": "Retrouvons-nous demain pour un café.",
+   "note": "Sans « się » : spotkać kogoś = rencontrer, croiser quelqu'un (par hasard).",
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "wstawać",
+   "pl": "wstawać",
+   "fr": "se lever",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "wstać",
+   "examplePl": "W tygodniu wstaję o siódmej.",
+   "exampleFr": "En semaine, je me lève à sept heures.",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "siadać",
+   "pl": "siadać",
+   "fr": "s'asseoir",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "usiąść",
+   "examplePl": "Proszę usiąść, lekarz zaraz przyjdzie.",
+   "exampleFr": "Asseyez-vous, je vous prie, le médecin arrive tout de suite.",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "odpoczywać",
+   "pl": "odpoczywać",
+   "fr": "se reposer",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "odpocząć",
+   "examplePl": "Muszę w końcu odpocząć.",
+   "exampleFr": "Il faut enfin que je me repose.",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "przygotowywać",
+   "pl": "przygotowywać",
+   "fr": "préparer",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "przygotować",
+   "examplePl": "Przygotowałam prezentację na spotkanie.",
+   "exampleFr": "J'ai préparé une présentation pour la réunion.",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "psuć się",
+   "pl": "psuć się",
+   "fr": "tomber en panne",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "zepsuć się",
+   "examplePl": "Zepsuła mi się pralka.",
+   "exampleFr": "Ma machine à laver est tombée en panne.",
+   "note": "Sans « się » : zepsuć coś = casser, abîmer quelque chose.",
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "zmieniać",
+   "pl": "zmieniać",
+   "fr": "changer",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "zmienić",
+   "examplePl": "Zmieniłem zdanie, zostaję.",
+   "exampleFr": "J'ai changé d'avis, je reste.",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "próbować",
+   "pl": "próbować",
+   "fr": "essayer ; goûter",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "spróbować",
+   "examplePl": "Spróbuj tego sernika, jest pyszny.",
+   "exampleFr": "Goûte ce gâteau au fromage, il est délicieux.",
+   "note": "+ génitif = goûter ; + infinitif = essayer de.",
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "pokazywać",
+   "pl": "pokazywać",
+   "fr": "montrer",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "pokazać",
+   "examplePl": "Pokażę ci, jak to działa.",
+   "exampleFr": "Je vais te montrer comment ça marche.",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "opowiadać",
+   "pl": "opowiadać",
+   "fr": "raconter",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "opowiedzieć",
+   "examplePl": "Opowiedz mi o swojej podróży.",
+   "exampleFr": "Raconte-moi ton voyage.",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "tłumaczyć",
+   "pl": "tłumaczyć",
+   "fr": "traduire",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "przetłumaczyć",
+   "examplePl": "Przetłumaczyłem list na francuski.",
+   "exampleFr": "J'ai traduit la lettre en français.",
+   "note": "Au sens d'« expliquer », le perfectif est wytłumaczyć.",
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "wyjaśniać",
+   "pl": "wyjaśniać",
+   "fr": "expliquer, éclaircir",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "wyjaśnić",
+   "examplePl": "Wyjaśnię ci to jeszcze raz.",
+   "exampleFr": "Je vais te l'expliquer encore une fois.",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "obiecywać",
+   "pl": "obiecywać",
+   "fr": "promettre",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "obiecać",
+   "examplePl": "Obiecałeś, że przyjdziesz na czas.",
+   "exampleFr": "Tu as promis que tu viendrais à l'heure.",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "proponować",
+   "pl": "proponować",
+   "fr": "proposer",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "zaproponować",
+   "examplePl": "Szef zaproponował mi nowe stanowisko.",
+   "exampleFr": "Le chef m'a proposé un nouveau poste.",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "zapraszać",
+   "pl": "zapraszać",
+   "fr": "inviter",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "zaprosić",
+   "examplePl": "Zaprosiliśmy przyjaciół na kolację.",
+   "exampleFr": "Nous avons invité des amis à dîner.",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "przepraszać",
+   "pl": "przepraszać",
+   "fr": "s'excuser, demander pardon",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "przeprosić",
+   "examplePl": "Przeprosiłem ją za spóźnienie.",
+   "exampleFr": "Je me suis excusé auprès d'elle pour mon retard.",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "dziękować",
+   "pl": "dziękować",
+   "fr": "remercier",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "podziękować",
+   "examplePl": "Podziękuj babci za prezent.",
+   "exampleFr": "Remercie ta grand-mère pour le cadeau.",
+   "note": "Dziękować + datif.",
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "wierzyć",
+   "pl": "wierzyć",
+   "fr": "croire",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "uwierzyć",
+   "examplePl": "Nie uwierzysz, co mi się stało!",
+   "exampleFr": "Tu ne vas pas croire ce qui m'est arrivé !",
+   "note": "Wierzyć komuś (datif) ; wierzyć w coś (accusatif).",
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "ufać",
+   "pl": "ufać",
+   "fr": "faire confiance",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "zaufać",
+   "examplePl": "Zaufaj mi, to dobry pomysł.",
+   "exampleFr": "Fais-moi confiance, c'est une bonne idée.",
+   "note": "Ufać + datif.",
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "podobać się",
+   "pl": "podobać się",
+   "fr": "plaire",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "spodobać się",
+   "examplePl": "Spodobał mi się ten film.",
+   "exampleFr": "Ce film m'a plu.",
+   "note": "Construction comme en français : la chose plaît à quelqu'un (datif).",
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "żenić się",
+   "pl": "żenić się",
+   "fr": "se marier (pour un homme)",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "ożenić się",
+   "examplePl": "Mój brat ożenił się z Polką.",
+   "exampleFr": "Mon frère s'est marié avec une Polonaise.",
+   "note": "Pour une femme : wychodzić / wyjść za mąż ; pour un couple : brać / wziąć ślub.",
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "słyszeć",
+   "pl": "słyszeć",
+   "fr": "entendre",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "usłyszeć",
+   "examplePl": "W nocy usłyszałem dziwny hałas.",
+   "exampleFr": "Pendant la nuit, j'ai entendu un bruit bizarre.",
+   "note": null,
+   "decks": [
+    "verbes"
+   ]
+  },
+  {
+   "key": "słuchać",
+   "pl": "słuchać",
+   "fr": "écouter",
+   "kind": "VERB",
+   "gender": null,
+   "plPerfective": "posłuchać",
+   "examplePl": "Posłuchaj tej piosenki!",
+   "exampleFr": "Écoute cette chanson !",
+   "note": "Słuchać + génitif.",
    "decks": [
     "verbes"
    ]
