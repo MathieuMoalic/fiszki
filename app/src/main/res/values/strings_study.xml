@@ -5,4 +5,93 @@
     <string name="rating_hard">Difficile</string>
     <string name="rating_good">Bien</string>
     <string name="rating_easy">Facile</string>
+
+    <!-- Top bar -->
+    <string name="study_close">Quitter la révision</string>
+    <string name="study_undo">Annuler la dernière note</string>
+    <string name="study_edit_word">Modifier le mot</string>
+    <string name="study_counts_description">%1$d nouvelles, %2$d en apprentissage, %3$d à revoir</string>
+    <string name="study_progress_description">%1$d sur %2$d</string>
+
+    <!-- Card -->
+    <string name="study_direction_pl_fr">PL → FR</string>
+    <string name="study_direction_fr_pl">FR → PL</string>
+    <string name="study_state_new">Nouvelle</string>
+    <string name="study_state_learning">Apprentissage</string>
+    <string name="study_state_review">Révision</string>
+    <string name="study_state_relearning">Réapprentissage</string>
+    <string name="study_show_answer">Afficher la réponse</string>
+    <string name="study_tap_to_reveal">Touchez la carte pour la retourner</string>
+    <string name="study_aspect_imperfective_short">imperf.</string>
+    <string name="study_aspect_perfective_short">perf.</string>
+    <string name="study_example">Exemple</string>
+    <string name="study_note">Note</string>
+    <string name="study_play_word">Écouter le mot</string>
+    <string name="study_play_example">Écouter l\'exemple</string>
+
+    <!-- Intervals under the rating buttons -->
+    <string name="study_interval_under_minute">&lt; 1 min</string>
+    <string name="study_interval_minutes">%d min</string>
+    <string name="study_interval_hours">%d h</string>
+    <string name="study_interval_days">%d j</string>
+    <string name="study_interval_months">%s mois</string>
+    <plurals name="study_interval_years">
+        <item quantity="one">%s an</item>
+        <item quantity="many">%s ans</item>
+        <item quantity="other">%s ans</item>
+    </plurals>
+
+    <!-- Encore -> Expliquer -->
+    <string name="study_missed">Raté : %s</string>
+    <string name="study_explain">Expliquer</string>
+    <string name="study_explain_title">Expliquer mon erreur</string>
+    <string name="study_explain_loading">L\'IA prépare une explication…</string>
+    <string name="study_explain_mnemonic">Astuce</string>
+    <string name="study_explain_confusables">À ne pas confondre</string>
+    <string name="study_explain_save">Enregistrer dans la note</string>
+    <string name="study_explain_saved">Enregistré dans la note</string>
+    <string name="study_explain_save_failed">Échec de l\'enregistrement, réessayer</string>
+    <string name="study_explain_disclaimer">Généré par l\'IA : vérifiez en cas de doute.</string>
+
+    <!-- AI errors -->
+    <string name="study_ai_error_no_key">Aucune clé API : ajoutez-en une dans Réglages.</string>
+    <string name="study_ai_error_unauthorized">Clé API refusée. Vérifiez-la dans Réglages.</string>
+    <string name="study_ai_error_rate_limited">Trop de requêtes, réessayez dans un instant.</string>
+    <string name="study_ai_error_rate_limited_seconds">Trop de requêtes, réessayez dans %d s.</string>
+    <string name="study_ai_error_model_not_found">Modèle introuvable : %s</string>
+    <string name="study_ai_error_network">Impossible de joindre le service d\'IA. Vérifiez la connexion.</string>
+    <string name="study_ai_error_timeout">Le service d\'IA n\'a pas répondu à temps.</string>
+    <string name="study_ai_error_server">Erreur du service d\'IA (%d).</string>
+    <string name="study_ai_error_server_message">Erreur du service d\'IA (%1$d) : %2$s</string>
+    <string name="study_ai_error_bad_response">Réponse de l\'IA illisible. Réessayez.</string>
+    <string name="study_ai_error_invalid_url">Adresse du service d\'IA invalide (Réglages).</string>
+
+    <!-- Messages -->
+    <string name="study_msg_handed_over">Bravo ! « %s » passe en FR → PL</string>
+    <string name="study_msg_reactivated">« %s » revient aussi en PL → FR pour consolider</string>
+    <string name="study_msg_retired">« %s » : PL → FR de nouveau acquis</string>
+    <string name="study_msg_rate_failed">La note n\'a pas pu être enregistrée. Réessayez.</string>
+    <string name="study_msg_undo_failed">Impossible d\'annuler la dernière note.</string>
+
+    <!-- Loading / errors -->
+    <string name="study_load_failed">Impossible de charger les cartes.</string>
+
+    <!-- End of session -->
+    <string name="study_done_title">Séance terminée !</string>
+    <string name="study_nothing_title">Rien à réviser pour l\'instant</string>
+    <string name="study_nothing_body">Toutes les cartes de cette sélection sont à jour.</string>
+    <plurals name="study_done_cards">
+        <item quantity="one">%d carte révisée</item>
+        <item quantity="many">%d cartes révisées</item>
+        <item quantity="other">%d cartes révisées</item>
+    </plurals>
+    <string name="study_done_success">%d %% de réussite</string>
+    <plurals name="study_done_today">
+        <item quantity="one">Aujourd\'hui : %d révision</item>
+        <item quantity="many">Aujourd\'hui : %d révisions</item>
+        <item quantity="other">Aujourd\'hui : %d révisions</item>
+    </plurals>
+    <string name="study_next_due">Des cartes en apprentissage reviennent à %s</string>
+    <string name="study_refresh">Actualiser</string>
+    <string name="study_finish">Terminer</string>
 </resources>

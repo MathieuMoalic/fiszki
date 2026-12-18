@@ -1,4 +1,48 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="stats_title">Statistiques</string>
+    <string name="stats_load_failed">Impossible de calculer les statistiques.</string>
+
+    <!-- Summary tiles -->
+    <string name="stats_known_words">Mots connus</string>
+    <string name="stats_known_words_of">sur %d</string>
+    <string name="stats_mastered_words">Maîtrisés</string>
+    <string name="stats_mastered_hint">FR → PL ≥ 21 j</string>
+    <string name="stats_retention">Rétention</string>
+    <string name="stats_retention_value">%d %%</string>
+    <string name="stats_retention_none">—</string>
+    <string name="stats_retention_hint">révisions réussies</string>
+    <string name="stats_streak">Série</string>
+    <plurals name="stats_streak_days">
+        <item quantity="one">%d jour</item>
+        <item quantity="many">%d jours</item>
+        <item quantity="other">%d jours</item>
+    </plurals>
+
+    <!-- Chart -->
+    <string name="stats_reviews_title">Révisions sur 30 jours</string>
+    <plurals name="stats_reviews_total">
+        <item quantity="one">%d révision au total</item>
+        <item quantity="many">%d révisions au total</item>
+        <item quantity="other">%d révisions au total</item>
+    </plurals>
+    <plurals name="stats_reviews_on_day">
+        <item quantity="one">%2$s : %1$d révision</item>
+        <item quantity="many">%2$s : %1$d révisions</item>
+        <item quantity="other">%2$s : %1$d révisions</item>
+    </plurals>
+    <string name="stats_reviews_today">Aujourd\'hui : %d</string>
+    <string name="stats_reviews_average">Moyenne : %s par jour</string>
+    <string name="stats_chart_description">Graphique des révisions par jour sur 30 jours, maximum %1$d le %2$s, aujourd\'hui %3$d</string>
+    <string name="stats_chart_empty">Aucune révision ces 30 derniers jours.</string>
+
+    <!-- Cards by state -->
+    <string name="stats_cards_title">Cartes par état</string>
+    <string name="stats_state_new">Nouvelles</string>
+    <string name="stats_state_learning">Apprentissage</string>
+    <string name="stats_state_review">Révision</string>
+    <string name="stats_state_relearning">Réapprentissage</string>
+    <string name="stats_state_locked">Verrouillées (FR → PL à venir)</string>
+    <string name="stats_state_retired">Retirées (PL → FR acquis)</string>
+    <string name="stats_cards_empty">Aucune carte pour l\'instant.</string>
 </resources>
