@@ -1,4 +1,41 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="home_title">Accueil</string>
+    <string name="home_greeting">Cześć !</string>
+
+    <!-- Today -->
+    <string name="home_today">Aujourd\'hui</string>
+    <string name="home_due_label">À revoir</string>
+    <string name="home_new_label">Nouvelles</string>
+    <string name="home_done_label">Faites</string>
+    <string name="home_counts_unknown">—</string>
+    <string name="home_start_study">Réviser</string>
+    <string name="home_start_study_count">Réviser (%d)</string>
+    <string name="home_nothing_due">Rien à réviser pour l\'instant</string>
+    <string name="home_next_due">Prochaine carte à %s</string>
+    <string name="home_come_back_tomorrow">Tout est à jour. À demain !</string>
+    <plurals name="home_streak">
+        <item quantity="one">%d jour de suite</item>
+        <item quantity="many">%d jours de suite</item>
+        <item quantity="other">%d jours de suite</item>
+    </plurals>
+    <string name="home_streak_none">Pas encore de série : lancez-vous !</string>
+    <string name="home_counts_failed">Impossible de calculer les cartes du jour.</string>
+
+    <!-- Decks -->
+    <string name="home_decks_title">Paquets à réviser</string>
+    <string name="home_manage_decks">Gérer</string>
+    <string name="home_deck_chip">%1$s · %2$d</string>
+    <string name="home_no_decks">Aucun paquet pour l\'instant.</string>
+
+    <!-- Shortcuts -->
+    <string name="home_shortcuts_title">Raccourcis</string>
+    <string name="home_add_word">Ajouter un mot</string>
+    <string name="home_generate">Générer avec l\'IA</string>
+    <string name="home_decks">Paquets</string>
+    <string name="home_duplicates">Doublons</string>
+
+    <!-- Empty collection -->
+    <string name="home_empty_title">Votre collection est vide</string>
+    <string name="home_empty_body">Ajoutez vos premiers mots polonais, ou laissez l\'IA en proposer sur un thème.</string>
 </resources>
