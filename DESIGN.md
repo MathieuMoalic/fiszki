@@ -187,12 +187,18 @@ The user picks one or more decks (chips, including « Tous »). The queue is bui
 flowchart TD
     A[ACTIVE cards of words in any selected deck] --> B[dedupe by card id]
     B --> C["1. LEARNING / RELEARNING due now, by due"]
-    B --> D["2. REVIEW due before end of study day, by due<br/>≤ reviewCap − reviews done today"]
+    B --> D["2. REVIEW due now, by due<br/>≤ reviewCap − reviews done today"]
     B --> E["3. handover-born NEW cards (no limit)"]
-    B --> F["4. NEW cards by due, id<br/>≤ newPerDay − new introduced today"]
+    B --> F["4. NEW cards by due, ties in a fixed mixed order of words<br/>≤ newPerDay − new introduced today"]
     B --> G["5. (RE)LEARNING due within the 1 min learn-ahead<br/>only when nothing else is left"]
     C & D & E & F & G --> Q[queue]
 ```
+
+Review cards come only once due: FSRS (like py-fsrs) counts elapsed time in whole 24 h periods, so
+a 1-day card shown a few hours early would get a same-day update and stay at 1 day. A review due
+later in the study day is announced as the next due time instead. New cards that share a due time
+(the starter deck, an AI batch) are mixed by a hash of the word id, so « Tous » does not serve one
+theme at a time.
 
 Settings: `newPerDay` 15 (global per study day, not per deck), `reviewCap` 200, `desiredRetention`
 0.90, `handoverDays` 7, `autoPlayAudio` on.
@@ -200,8 +206,10 @@ Settings: `newPerDay` 15 (global per study day, not per deck), `reviewCap` 200, 
 ### Study session
 
 `StudySession` writes every rating at once (card(s) + review log in one transaction) and rebuilds
-the queue from the store before each card, so a configuration change or process death never loses a rating; only
-the undo history is in memory. Undo restores the touched cards and deletes the log.
+the queue from the store before each card, so a configuration change or process death never loses a rating. The
+undo history is in memory; the screen keeps the last entry (and the Encore card for « Expliquer »)
+in its saved state and in a per-process memory, and hands it back after a process death or a new
+visit while its log is still the card's latest. Undo restores the touched cards and deletes the log.
 
 ```mermaid
 sequenceDiagram
@@ -316,8 +324,11 @@ Bottom navigation: Accueil, Mots, Stats, Réglages; other screens are pushed on 
 ## Backup
 
 Export writes the full collection as JSON (`BackupFile`): words, decks, memberships, cards, review
-logs, dismissed pairs and settings (never the API key). Import either **replaces** the collection or
-**merges** into it (decks matched by key then name, words through the `DuplicateChecker`).
+logs, dismissed pairs and settings, AI model and address included (never the API key). Import either
+**replaces** the collection or **merges** into it (decks matched by key then name, words through the
+`DuplicateChecker`). Replace restores the API address only when no key is stored or it names the
+same host, so a file cannot send the stored key elsewhere. Merge keeps, for a word already present,
+the file's notes, example and edits, the card with more memory per direction, and the file's logs.
 
 ## Quality bar
 
