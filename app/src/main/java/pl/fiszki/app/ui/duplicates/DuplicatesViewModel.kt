@@ -13,15 +13,14 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import pl.fiszki.core.duplicates.DuplicatePair
 import pl.fiszki.core.duplicates.DuplicateService
+import pl.fiszki.core.duplicates.MergePlanner
+import pl.fiszki.core.duplicates.MergeSide
 import pl.fiszki.core.duplicates.WordPair
 import pl.fiszki.core.model.Card
 import pl.fiszki.core.model.Word
 import pl.fiszki.core.ports.CardRepository
 
-/**
- * One suspected pair, with the word a merge would keep. [keep] follows the rule of
- * [DuplicateService.merge]: higher total card stability, ties go to the older word.
- */
+/** One suspected pair, with the word [DuplicateService.merge] would keep (same rule: [MergePlanner.rank]). */
 data class DuplicatePairItem(
     val pair: DuplicatePair,
     val keep: Word,
@@ -72,8 +71,8 @@ class DuplicatesViewModel(
         viewModelScope.launch {
             try {
                 val result = duplicates.merge(item.pair)
-                val kept = if (result.keptWordId == item.keep.id) item.keep else item.drop
-                val removed = if (kept === item.keep) item.drop else item.keep
+                val keptFirst = result.keptWordId == item.keep.id
+                val (kept, removed) = if (keptFirst) item.keep to item.drop else item.drop to item.keep
                 ui.update { it.copy(lastMerge = MergeDone(kept, removed)) }
             } catch (e: CancellationException) {
                 throw e
@@ -103,23 +102,16 @@ class DuplicatesViewModel(
     fun messageShown() = ui.update { it.copy(failed = false, lastMerge = null) }
 
     private fun DuplicatePair.toItem(cardsByWord: Map<Long, List<Card>>): DuplicatePairItem {
-        val firstCards = cardsByWord[first.id].orEmpty()
-        val secondCards = cardsByWord[second.id].orEmpty()
-        val firstStability = firstCards.sumOf { it.stability ?: 0.0 }
-        val secondStability = secondCards.sumOf { it.stability ?: 0.0 }
-        val keepFirst = when {
-            firstStability != secondStability -> firstStability > secondStability
-            first.createdAt != second.createdAt -> first.createdAt < second.createdAt
-            else -> first.id <= second.id
-        }
-        val (keep, drop) = if (keepFirst) first to second else second to first
-        val (keepCards, dropCards) = if (keepFirst) firstCards to secondCards else secondCards to firstCards
+        val (keep, drop) = MergePlanner.rank(
+            MergeSide(first, cardsByWord[first.id].orEmpty(), emptySet()),
+            MergeSide(second, cardsByWord[second.id].orEmpty(), emptySet()),
+        )
         return DuplicatePairItem(
             pair = this,
-            keep = keep,
-            drop = drop,
-            keepReviews = keepCards.sumOf { it.reps },
-            dropReviews = dropCards.sumOf { it.reps },
+            keep = keep.word,
+            drop = drop.word,
+            keepReviews = keep.cards.sumOf { it.reps },
+            dropReviews = drop.cards.sumOf { it.reps },
         )
     }
 }

@@ -1,8 +1,6 @@
 package pl.fiszki.app.ui.settings
 
 import android.content.ActivityNotFoundException
-import android.content.Intent
-import android.speech.tts.TextToSpeech
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.clickable
@@ -78,6 +76,8 @@ import java.util.Date
 import java.util.Locale
 import kotlinx.coroutines.launch
 import pl.fiszki.app.R
+import pl.fiszki.app.data.backup.BackupDocuments
+import pl.fiszki.app.tts.TtsInstall
 import pl.fiszki.app.ui.common.fiszkiViewModel
 import pl.fiszki.app.ui.generate.aiErrorText
 import pl.fiszki.app.ui.theme.fiszki
@@ -91,14 +91,13 @@ fun SettingsScreen(
     onOpenDecks: () -> Unit,
 ) {
     val context = LocalContext.current
-    val resolver = context.applicationContext.contentResolver
     val vm = fiszkiViewModel { c, _ ->
         SettingsViewModel(
             settings = c.settingsRepository,
             ai = c.aiAssistant,
             speaker = c.speaker,
             backup = c.backupService,
-            documents = ContentResolverDocumentIo(resolver),
+            files = SafBackupFiles(c.backupDocuments),
             clock = c.clock,
         )
     }
@@ -141,7 +140,7 @@ fun SettingsScreen(
         }
     }
 
-    val exportLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
+    val exportLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument(BackupDocuments.MIME_TYPE)) { uri ->
         uri?.let { vm.export(it.toString()) }
     }
     val importLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
@@ -171,11 +170,7 @@ fun SettingsScreen(
             onTestConnection = vm::testConnection,
             onSpeakSample = vm::speakSample,
             onInstallVoice = {
-                try {
-                    context.startActivity(Intent(TextToSpeech.Engine.ACTION_INSTALL_TTS_DATA))
-                } catch (e: ActivityNotFoundException) {
-                    scope.launch { snackbar.showSnackbar(noTtsApp) }
-                }
+                if (!TtsInstall.openInstaller(context)) scope.launch { snackbar.showSnackbar(noTtsApp) }
             },
             onExport = {
                 try {
@@ -355,7 +350,7 @@ private fun AiSection(state: SettingsUiState, actions: SettingsActions) {
             onValueChange = actions.onBaseUrlChange,
             label = { Text(stringResource(R.string.settings_ai_base_url)) },
             isError = state.baseUrlInvalid,
-            supportingText = if (state.baseUrlInvalid) ({ Text(stringResource(R.string.ai_error_invalid_url)) }) else null,
+            supportingText = if (state.baseUrlInvalid) ({ Text(stringResource(R.string.ai_error_invalid_base_url)) }) else null,
             singleLine = true,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri),
             modifier = Modifier.fillMaxWidth().testTag("ai_base_url"),

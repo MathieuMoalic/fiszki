@@ -4,10 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import java.net.URI
 import java.time.Instant
-import java.time.format.DateTimeFormatter
 import kotlin.coroutines.cancellation.CancellationException
-import kotlinx.coroutines.CoroutineDispatcher
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -16,7 +13,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
+import pl.fiszki.app.data.backup.BackupDocuments
 import pl.fiszki.core.backup.BackupFile
 import pl.fiszki.core.backup.BackupFormatException
 import pl.fiszki.core.backup.BackupService
@@ -83,9 +80,8 @@ class SettingsViewModel(
     private val ai: AiAssistant,
     private val speaker: Speaker,
     private val backup: BackupService,
-    private val documents: DocumentIo,
+    private val files: BackupFiles,
     private val clock: Clock,
-    private val work: CoroutineDispatcher = Dispatchers.Default,
 ) : ViewModel() {
     private val _state = MutableStateFlow(SettingsUiState())
     val state: StateFlow<SettingsUiState> = _state.asStateFlow()
@@ -242,10 +238,8 @@ class SettingsViewModel(
 
     // Backup
 
-    fun exportFileName(): String {
-        val date = DateTimeFormatter.ISO_LOCAL_DATE.format(Instant.ofEpochMilli(clock.nowMillis()).atZone(clock.zone()))
-        return "fiszki-$date.json"
-    }
+    fun exportFileName(): String =
+        BackupDocuments.suggestedFileName(Instant.ofEpochMilli(clock.nowMillis()).atZone(clock.zone()).toLocalDate())
 
     fun export(uri: String) {
         if (_state.value.backupBusy) return
@@ -253,15 +247,7 @@ class SettingsViewModel(
         viewModelScope.launch {
             try {
                 val file = backup.export()
-                val text = withContext(work) { BackupFile.encode(file) }
-                try {
-                    documents.writeText(uri, text)
-                } catch (e: CancellationException) {
-                    throw e
-                } catch (e: Exception) {
-                    events.send(SettingsEvent.Failed(BackupError.WRITE))
-                    return@launch
-                }
+                files.write(uri, file)
                 events.send(SettingsEvent.Exported(file.words.size))
             } catch (e: CancellationException) {
                 throw e
@@ -273,32 +259,24 @@ class SettingsViewModel(
         }
     }
 
+    /** Reads the picked file and asks how to import it; nothing changes before [confirmImport]. */
     fun onImportFilePicked(uri: String) {
         if (_state.value.backupBusy) return
         _state.update { it.copy(backupBusy = true) }
         viewModelScope.launch {
             try {
-                val text = try {
-                    documents.readText(uri)
-                } catch (e: CancellationException) {
-                    throw e
-                } catch (e: Exception) {
-                    events.send(SettingsEvent.Failed(BackupError.READ))
-                    return@launch
-                }
-                val file = try {
-                    withContext(work) { BackupFile.decode(text) }
-                } catch (e: CancellationException) {
-                    throw e
-                } catch (e: Exception) {
-                    events.send(SettingsEvent.Failed(BackupError.INVALID_FILE))
-                    return@launch
-                }
+                val file = files.read(uri)
                 if (file.format != BackupFile.FORMAT) {
                     events.send(SettingsEvent.Failed(BackupError.INVALID_FILE))
-                    return@launch
+                } else {
+                    _state.update { it.copy(pendingImport = PendingImport(uri, file)) }
                 }
-                _state.update { it.copy(pendingImport = PendingImport(uri, file)) }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: BackupFormatException) {
+                events.send(SettingsEvent.Failed(BackupError.INVALID_FILE))
+            } catch (e: Exception) {
+                events.send(SettingsEvent.Failed(BackupError.READ))
             } finally {
                 _state.update { it.copy(backupBusy = false) }
             }

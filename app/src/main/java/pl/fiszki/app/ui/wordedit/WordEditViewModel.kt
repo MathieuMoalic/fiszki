@@ -206,7 +206,7 @@ class WordEditViewModel(
     }
 
     private suspend fun check(candidate: WordCandidate): DuplicateCheckResult {
-        if (candidate.pl.isBlank()) return DuplicateCheckResult.CLEAN
+        if (candidate.pl.isBlank() && candidate.fr.isBlank()) return DuplicateCheckResult.CLEAN
         return try {
             wordService.checkDuplicates(candidate, editingWordId = wordId.takeIf { !isNew })
         } catch (e: CancellationException) {

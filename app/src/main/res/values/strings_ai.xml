@@ -2,18 +2,6 @@
 <resources xmlns:tools="http://schemas.android.com/tools" tools:locale="fr">
     <string name="generate_title">Générer des cartes</string>
 
-    <!-- AI errors (one per AiError case) -->
-    <string name="ai_error_no_key">Aucune clé API. Ajoutez-la dans Réglages &gt; Intelligence artificielle.</string>
-    <string name="ai_error_unauthorized">Clé API refusée. Vérifiez-la dans Réglages.</string>
-    <string name="ai_error_rate_limited">Trop de requêtes. Réessayez dans un instant.</string>
-    <string name="ai_error_rate_limited_seconds">Trop de requêtes. Réessayez dans %1$d s.</string>
-    <string name="ai_error_model_not_found">Modèle introuvable : « %1$s ». Vérifiez son identifiant dans Réglages.</string>
-    <string name="ai_error_network">Impossible de joindre le service d’IA. Vérifiez votre connexion.</string>
-    <string name="ai_error_timeout">Le service d’IA n’a pas répondu à temps. Réessayez.</string>
-    <string name="ai_error_server">Erreur du service d’IA (HTTP %1$d).</string>
-    <string name="ai_error_server_detail">Erreur du service d’IA (HTTP %1$d) : %2$s</string>
-    <string name="ai_error_bad_response">Réponse de l’IA illisible. Réessayez ou changez de modèle.</string>
-    <string name="ai_error_invalid_url">Adresse de l’API invalide : elle doit commencer par https:// ou http://.</string>
     <string name="ai_needs_key">Ajoutez une clé API dans Réglages pour utiliser l’IA.</string>
 
     <!-- Générer -->
