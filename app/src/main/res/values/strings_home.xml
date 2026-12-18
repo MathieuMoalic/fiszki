@@ -11,7 +11,6 @@
     <string name="home_counts_unknown">—</string>
     <string name="home_start_study">Réviser</string>
     <string name="home_start_study_count">Réviser (%d)</string>
-    <string name="home_nothing_due">Rien à réviser pour l’instant</string>
     <string name="home_next_due">Prochaine carte à %s</string>
     <string name="home_come_back_tomorrow">Tout est à jour. À demain !</string>
     <plurals name="home_streak">

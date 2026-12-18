@@ -83,9 +83,8 @@ class HomeScreenContentTest {
                 )
             }
         }
-        compose.onNodeWithText("Rien à réviser pour l'instant").assertIsDisplayed()
-        compose.onNodeWithText("Tout est à jour. À demain !").assertIsDisplayed()
-        compose.onNodeWithText("Réviser").assertIsNotEnabled()
+        compose.onNodeWithText("Tout est à jour. À demain !").assertIsDisplayed().assertIsNotEnabled()
+        compose.onNodeWithText("Réviser").assertDoesNotExist()
         compose.onNodeWithText("Tous").assertIsSelected()
     }
 

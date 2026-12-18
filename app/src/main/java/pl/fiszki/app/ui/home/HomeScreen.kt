@@ -23,6 +23,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.PlaylistAdd
+import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.outlined.AutoAwesome
@@ -111,13 +112,18 @@ fun HomeScreenContent(
     zone: ZoneId = ZoneId.systemDefault(),
     nowMillis: Long = System.currentTimeMillis(),
 ) {
-    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+    // The insets go outside the scroll so content never slides under the status bar (no top bar here).
+    Box(
+        Modifier
+            .fillMaxSize()
+            .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal)),
+        contentAlignment = Alignment.TopCenter,
+    ) {
         Column(
             Modifier
                 .fillMaxSize()
                 .widthIn(max = 720.dp)
                 .verticalScroll(rememberScrollState())
-                .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal))
                 .padding(horizontal = 16.dp, vertical = 16.dp),
             verticalArrangement = Arrangement.spacedBy(20.dp),
         ) {
@@ -171,39 +177,33 @@ private fun TodayCard(counts: HomeCounts, zone: ZoneId, onStartStudy: () -> Unit
                 Stat(R.string.home_done_label, ready?.reviewsToday, MaterialTheme.colorScheme.secondary, Modifier.weight(1f))
             }
             StreakLine(ready?.streakDays)
-            when {
-                counts is HomeCounts.Failed -> Text(
-                    stringResource(R.string.home_counts_failed),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.error,
-                )
-                ready != null && !ready.canStudy -> Column {
-                    Text(
-                        stringResource(R.string.home_nothing_due),
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = MaterialTheme.colorScheme.onSurface,
-                    )
-                    Text(
-                        ready.nextLearningDue?.let { stringResource(R.string.home_next_due, clock(it, zone)) }
-                            ?: stringResource(R.string.home_come_back_tomorrow),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-                else -> Unit
-            }
+            // Nothing due is said inside the button rather than in an extra line, so the card keeps
+            // its height and the deck chips below don't move while the user taps them.
             Button(
                 onClick = onStartStudy,
                 enabled = ready?.canStudy == true,
                 modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
                 shape = MaterialTheme.shapes.medium,
             ) {
-                Icon(Icons.Filled.PlayArrow, contentDescription = null)
-                Spacer(Modifier.size(8.dp))
                 val total = ready?.let { it.due + it.new } ?: 0
+                val label = when {
+                    counts is HomeCounts.Failed -> stringResource(R.string.home_counts_failed)
+                    ready != null && !ready.canStudy ->
+                        ready.nextLearningDue?.let { stringResource(R.string.home_next_due, clock(it, zone)) }
+                            ?: stringResource(R.string.home_come_back_tomorrow)
+                    total > 0 -> stringResource(R.string.home_start_study_count, total)
+                    else -> stringResource(R.string.home_start_study)
+                }
+                if (ready?.canStudy == true) {
+                    Icon(Icons.Filled.PlayArrow, contentDescription = null)
+                    Spacer(Modifier.size(8.dp))
+                }
                 Text(
-                    if (total > 0) stringResource(R.string.home_start_study_count, total) else stringResource(R.string.home_start_study),
+                    label,
                     style = MaterialTheme.typography.titleMedium,
+                    textAlign = TextAlign.Center,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
                 )
             }
         }
@@ -291,10 +291,13 @@ private fun DeckChip(label: String, selected: Boolean, onClick: () -> Unit) {
         selected = selected,
         onClick = onClick,
         label = { Text(label, maxLines = 1, overflow = TextOverflow.Ellipsis) },
-        leadingIcon = if (selected) {
-            { Icon(Icons.Filled.Check, contentDescription = null, modifier = Modifier.size(FilterChipDefaults.IconSize)) }
-        } else {
-            null
+        // Always an icon, so selecting a chip never changes its width and reflows the chips after it.
+        leadingIcon = {
+            Icon(
+                if (selected) Icons.Filled.Check else Icons.Filled.Add,
+                contentDescription = null,
+                modifier = Modifier.size(FilterChipDefaults.IconSize),
+            )
         },
         modifier = Modifier.heightIn(min = 40.dp),
     )
