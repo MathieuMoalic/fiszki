@@ -128,6 +128,7 @@ fun WordsContent(
         floatingActionButton = {
             ExtendedFloatingActionButton(
                 onClick = onAddWord,
+                modifier = Modifier.testTag("words_add"),
                 icon = { Icon(Icons.Filled.Add, contentDescription = null) },
                 text = { Text(stringResource(R.string.words_add)) },
             )

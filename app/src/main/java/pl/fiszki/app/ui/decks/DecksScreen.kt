@@ -130,6 +130,7 @@ fun DecksContent(
         floatingActionButton = {
             ExtendedFloatingActionButton(
                 onClick = onCreate,
+                modifier = Modifier.testTag("decks_add"),
                 icon = { Icon(Icons.Filled.Add, contentDescription = null) },
                 text = { Text(stringResource(R.string.decks_new)) },
             )
