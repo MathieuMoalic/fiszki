@@ -271,6 +271,18 @@ class StudySessionTest {
     }
 
     @Test
+    fun `a double tap rates once`() = runTest {
+        val id = addWord("dom", "la maison")
+        val s = session()
+        val cardId = s.show().item.card.id
+        val first = s.rate(cardId, Rating.EASY, 100)
+        val second = s.rate(cardId, Rating.EASY, 100)
+        assertEquals(first, second)
+        assertEquals(1, store.logs.getAll().size)
+        assertEquals(CardStatus.RETIRED, card(id, Direction.PL_FR).status)
+    }
+
+    @Test
     fun `rating a card that is not active fails`() = runTest {
         val id = addWord("dom", "la maison")
         val s = session()

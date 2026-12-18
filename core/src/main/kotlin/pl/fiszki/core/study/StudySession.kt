@@ -42,8 +42,12 @@ class StudySession(
     /** Set by [undo] so the restored card is shown next even if the queue order would put it later. */
     private var pinnedCardId: Long? = null
 
+    /** The last rating since [next] last ran, so a double tap on a rating button rates only once. */
+    private var lastRated: RateOutcome? = null
+
     /** The card to show now, or [NextCard.Finished]. Also used for the progress counters. */
     suspend fun next(): NextCard {
+        lastRated = null
         val context = loadContext()
         val queue = pinFirst(context.queue)
         val first = queue.items.firstOrNull()
@@ -69,11 +73,13 @@ class StudySession(
 
     /**
      * Rates [cardId] (which must be the card [next] returned), applies FSRS and the handover, stores
-     * the card(s) and the log atomically, and pushes an undo entry.
+     * the card(s) and the log atomically, and pushes an undo entry. Rating the same card again before
+     * the next [next] call returns the first outcome without rating twice (double tap).
      *
      * @throws IllegalStateException when the card no longer exists or is not ACTIVE (e.g. merged away).
      */
     suspend fun rate(cardId: Long, rating: Rating, durationMs: Long): RateOutcome {
+        lastRated?.takeIf { it.card.id == cardId }?.let { return it }
         val now = clock.nowMillis()
         val studySettings = settings.getStudySettings()
         val scheduler = schedulerFactory(studySettings.desiredRetention)
@@ -103,6 +109,7 @@ class StudySession(
         undoStack.addLast(outcome.second)
         while (undoStack.size > MAX_UNDO) undoStack.removeFirst()
         pinnedCardId = null
+        lastRated = outcome.first
         return outcome.first
     }
 
@@ -114,6 +121,7 @@ class StudySession(
      */
     suspend fun undo(): CardWithWord? {
         val entry = undoStack.removeLastOrNull() ?: return null
+        lastRated = null
         val restored = transactions.inTransaction {
             val current = cards.getCard(entry.cardBefore.id) ?: return@inTransaction null
             if (current.wordId != entry.cardBefore.wordId) return@inTransaction null
