@@ -12,7 +12,7 @@
     <string name="home_start_study">Réviser</string>
     <string name="home_start_study_count">Réviser (%d)</string>
     <string name="home_next_due">Prochaine carte à %s</string>
-    <string name="home_selection_empty">Ces paquets sont vides\u00A0: touchez pour réviser «\u00A0Tous\u00A0», ou ajoutez-y des mots.</string>
+    <string name="home_selection_empty">Paquets vides\u00A0: réviser «\u00A0Tous\u00A0»</string>
     <string name="home_come_back_tomorrow">Tout est à jour. À demain\u202F!</string>
     <plurals name="home_streak">
         <item quantity="one">%d jour de suite</item>

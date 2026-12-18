@@ -98,7 +98,7 @@ class HomeScreenContentTest {
             }
         }
         compose.onNodeWithText("Tout est à jour. À demain\u202F!").assertDoesNotExist()
-        compose.onNodeWithText("Ces paquets sont vides", substring = true).performClick()
+        compose.onNodeWithText("Paquets vides", substring = true).performClick()
         assertEquals(1, all)
     }
 
