@@ -290,9 +290,9 @@ class StudyViewModel(
     private fun scheduleWake(nextDue: Long?) {
         if (nextDue == null) return
         val wait = nextDue - clock.nowMillis()
-        if (wait > MAX_WAKE_WAIT_MILLIS) return
+        if (wait <= 0 || wait > MAX_WAKE_WAIT_MILLIS) return
         wakeJob = viewModelScope.launch {
-            delay(wait.coerceAtLeast(0) + WAKE_MARGIN_MILLIS)
+            delay(wait + WAKE_MARGIN_MILLIS)
             if (!_state.value.busy && _state.value.content is StudyContent.Finished) launchBusy { loadNext() }
         }
     }
