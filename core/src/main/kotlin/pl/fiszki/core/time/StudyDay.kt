@@ -2,6 +2,7 @@ package pl.fiszki.core.time
 
 import java.time.Instant
 import java.time.LocalDate
+import java.time.LocalTime
 import java.time.ZoneId
 
 /**
@@ -13,10 +14,14 @@ object StudyDay {
 
     /** The calendar date the study day containing [millis] is named after. */
     fun dateOf(millis: Long, zone: ZoneId, dayStartHour: Int = DEFAULT_DAY_START_HOUR): LocalDate =
-        Instant.ofEpochMilli(millis).atZone(zone).minusHours(dayStartHour.toLong()).toLocalDate()
+        Instant.ofEpochMilli(millis).atZone(zone).toLocalDateTime().minusHours(dayStartHour.toLong()).toLocalDate()
 
+    /**
+     * Works on the local wall clock, not the instant timeline, so a DST change never moves the
+     * boundary off [dayStartHour]:00. A boundary inside a spring-forward gap moves to the end of the gap.
+     */
     fun startOf(date: LocalDate, zone: ZoneId, dayStartHour: Int = DEFAULT_DAY_START_HOUR): Long =
-        date.atStartOfDay(zone).plusHours(dayStartHour.toLong()).toInstant().toEpochMilli()
+        date.atTime(LocalTime.of(dayStartHour, 0)).atZone(zone).toInstant().toEpochMilli()
 
     /** Start (inclusive) of the study day containing [millis]. */
     fun startMillis(millis: Long, zone: ZoneId, dayStartHour: Int = DEFAULT_DAY_START_HOUR): Long =
