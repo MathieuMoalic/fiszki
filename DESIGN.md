@@ -200,7 +200,7 @@ Settings: `newPerDay` 15 (global per study day, not per deck), `reviewCap` 200, 
 ### Study session
 
 `StudySession` writes every rating at once (card(s) + review log in one transaction) and rebuilds
-the queue from the store before each card, so rotation or process death never loses a rating; only
+the queue from the store before each card, so a configuration change or process death never loses a rating; only
 the undo history is in memory. Undo restores the touched cards and deletes the log.
 
 ```mermaid
@@ -323,7 +323,7 @@ logs, dismissed pairs and settings (never the API key). Import either **replaces
 
 - `./gradlew assembleDebug` builds; `./gradlew test` passes.
 - No crashes on the emulator; sensible empty states; touch targets ≥ 48 dp.
-- Rotation and process death during a review never lose a recorded rating.
+- Portrait only (every activity is locked to portrait). Process death and configuration changes (font size, locale) during a review never lose a recorded rating.
 - Comments only for a non-obvious why.
 
 ## Repository layout
