@@ -29,6 +29,50 @@ class StarterDeckAssetTest {
     }
 
     @Test
+    fun versionIsReadFromTheHeadWithoutParsingTheWords() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        assertEquals(bundled.version, StarterDeckAsset(context.assets).version())
+        var bytesRead = 0
+        val counting = StarterDeckAsset {
+            object : java.io.FilterInputStream(context.assets.open(StarterDeckAsset.DEFAULT_PATH)) {
+                override fun read(b: ByteArray, off: Int, len: Int): Int = super.read(b, off, len).also { if (it > 0) bytesRead += it }
+            }
+        }
+        assertEquals(bundled.version, counting.version())
+        assertTrue("read $bytesRead bytes", bytesRead <= 256)
+        val oddLayout = StarterDeckAsset { """{"decks":[],"words":[],"version":7}""".byteInputStream() }
+        assertEquals(7, oddLayout.version())
+    }
+
+    @Test
+    fun frenchPromptsNeverContainTheirPolishAnswer() {
+        val leaks = bundled.words.filter { w ->
+            val fr = TextNormalizer.foldedKey(w.fr)
+            listOfNotNull(w.pl, w.plPerfective).any { form ->
+                TextNormalizer.foldedKey(form).split(' ').filter { it.length >= 4 }
+                    .any { Regex("\\b${Regex.escape(it)}\\b").containsMatchIn(fr) }
+            }
+        }.map { "${it.pl} -> ${it.fr}" }
+        assertTrue("FR→PL prompts give the answer away: $leaks", leaks.isEmpty())
+    }
+
+    @Test
+    fun nounTranslationsCarryAFrenchArticle() {
+        val exceptions = setOf("północ", "południe")
+        val missing = bundled.words.filter { it.kind == WordKind.NOUN && it.pl !in exceptions }
+            .filterNot { Regex("^(le|la|les|l')\\s?", RegexOption.IGNORE_CASE).containsMatchIn(it.fr) }
+            .map { "${it.pl} -> ${it.fr}" }
+        assertTrue("nouns without article: $missing", missing.isEmpty())
+    }
+
+    @Test
+    fun grammarNotesNameCasesInFrench() {
+        val polish = Regex("\\b(biernik|dopełniacz|celownik|narzędnik|miejscownik|acc\\.|instr\\.)", RegexOption.IGNORE_CASE)
+        val bad = bundled.words.filter { polish.containsMatchIn(it.note.orEmpty()) }.map { "${it.pl}: ${it.note}" }
+        assertTrue(bad.joinToString("\n"), bad.isEmpty())
+    }
+
+    @Test
     fun bundledAssetIsStructurallyValid() {
         assertTrue("the bundled deck must be built (scripts/build_starter_deck.py)", bundled.version >= 1)
         assertTrue("starter deck too small: ${bundled.words.size}", bundled.words.size >= 400)

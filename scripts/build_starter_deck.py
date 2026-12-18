@@ -21,7 +21,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content" / "decks"
 ASSET = ROOT / "app" / "src" / "main" / "assets" / "starter_deck.json"
-VERSION = 1
+VERSION = 2
 
 # Display order of the decks in the app; files not listed here come after, by file name.
 DECK_ORDER = [

@@ -142,7 +142,7 @@
    "plPerfective": "zostać",
    "examplePl": "Zostanę w domu, bo pada deszcz.",
    "exampleFr": "Je vais rester à la maison parce qu'il pleut.",
-   "note": "zostać + narzędnik = devenir : « Został lekarzem » (il est devenu médecin)."
+   "note": "zostać + instrumental = devenir : « Został lekarzem » (il est devenu médecin)."
   },
   {
    "pl": "zatrzymywać się",
@@ -212,7 +212,7 @@
    "plPerfective": "porozmawiać",
    "examplePl": "Musimy porozmawiać o twoim projekcie.",
    "exampleFr": "Nous devons parler de ton projet.",
-   "note": "rozmawiać z + narzędnik, o + miejscownik."
+   "note": "rozmawiać z + instrumental, o + locatif."
   },
   {
    "pl": "pytać",
@@ -222,7 +222,7 @@
    "plPerfective": "zapytać",
    "examplePl": "Zapytaj kelnera, czy mają dania wegańskie.",
    "exampleFr": "Demande au serveur s'ils ont des plats végans.",
-   "note": "Autre perfectif : spytać. Demander un objet = prosić o + biernik."
+   "note": "Autre perfectif : spytać. Demander un objet = prosić o + accusatif."
   },
   {
    "pl": "odpowiadać",
@@ -232,7 +232,7 @@
    "plPerfective": "odpowiedzieć",
    "examplePl": "Nie odpowiedział na moją wiadomość.",
    "exampleFr": "Il n'a pas répondu à mon message.",
-   "note": "odpowiadać na + biernik."
+   "note": "odpowiadać na + accusatif."
   },
   {
    "pl": "powtarzać",
@@ -322,7 +322,7 @@
    "plPerfective": "zaoszczędzić",
    "examplePl": "Oszczędzamy na nowy samochód.",
    "exampleFr": "Nous économisons pour une nouvelle voiture.",
-   "note": "oszczędzać na + biernik (pour acheter qqch)."
+   "note": "oszczędzać na + accusatif (pour acheter qqch)."
   },
   {
    "pl": "pożyczać",
@@ -392,7 +392,7 @@
    "plPerfective": "nauczyć się",
    "examplePl": "Nauczyłem się pływać dopiero w wieku dwudziestu lat.",
    "exampleFr": "Je n'ai appris à nager qu'à vingt ans.",
-   "note": "uczyć się + dopełniacz : « uczę się polskiego »."
+   "note": "uczyć się + génitif : « uczę się polskiego »."
   },
   {
    "pl": "uczyć",
@@ -402,7 +402,7 @@
    "plPerfective": "nauczyć",
    "examplePl": "Mama nauczyła mnie gotować.",
    "exampleFr": "Ma mère m'a appris à cuisiner.",
-   "note": "uczyć kogoś + dopełniacz."
+   "note": "uczyć kogoś + génitif."
   },
   {
    "pl": "rozumieć",
@@ -422,7 +422,7 @@
    "plPerfective": "zapomnieć",
    "examplePl": "Zapomniałam hasła do poczty.",
    "exampleFr": "J'ai oublié le mot de passe de ma messagerie.",
-   "note": "zapomnieć + dopełniacz (un objet) ou o + miejscownik."
+   "note": "zapomnieć + génitif (un objet) ou o + locatif."
   },
   {
    "pl": "przypominać sobie",
@@ -532,7 +532,7 @@
    "plPerfective": "pomóc",
    "examplePl": "Możesz mi pomóc z walizką?",
    "exampleFr": "Tu peux m'aider avec la valise ?",
-   "note": "pomagać + celownik : pomóc komuś."
+   "note": "pomagać + datif : pomóc komuś."
   },
   {
    "pl": "dzwonić",
@@ -542,7 +542,7 @@
    "plPerfective": "zadzwonić",
    "examplePl": "Zadzwonię do ciebie wieczorem.",
    "exampleFr": "Je t'appellerai ce soir.",
-   "note": "dzwonić do + dopełniacz."
+   "note": "dzwonić do + génitif."
   },
   {
    "pl": "wysyłać",
@@ -572,7 +572,7 @@
    "plPerfective": "poczekać",
    "examplePl": "Poczekaj na mnie przed kinem.",
    "exampleFr": "Attends-moi devant le cinéma.",
-   "note": "czekać na + biernik. Autre perfectif : zaczekać."
+   "note": "czekać na + accusatif. Autre perfectif : zaczekać."
   },
   {
    "pl": "spotykać się",
@@ -682,7 +682,7 @@
    "plPerfective": "spróbować",
    "examplePl": "Spróbuj tego sernika, jest pyszny.",
    "exampleFr": "Goûte ce gâteau au fromage, il est délicieux.",
-   "note": "+ dopełniacz = goûter ; + bezokolicznik = essayer de."
+   "note": "+ génitif = goûter ; + infinitif = essayer de."
   },
   {
    "pl": "pokazywać",
@@ -772,7 +772,7 @@
    "plPerfective": "podziękować",
    "examplePl": "Podziękuj babci za prezent.",
    "exampleFr": "Remercie ta grand-mère pour le cadeau.",
-   "note": "dziękować + celownik."
+   "note": "dziękować + datif."
   },
   {
    "pl": "wierzyć",
@@ -782,7 +782,7 @@
    "plPerfective": "uwierzyć",
    "examplePl": "Nie uwierzysz, co mi się stało!",
    "exampleFr": "Tu ne vas pas croire ce qui m'est arrivé !",
-   "note": "wierzyć komuś (celownik) ; wierzyć w coś (biernik)."
+   "note": "wierzyć komuś (datif) ; wierzyć w coś (accusatif)."
   },
   {
    "pl": "ufać",
@@ -792,7 +792,7 @@
    "plPerfective": "zaufać",
    "examplePl": "Zaufaj mi, to dobry pomysł.",
    "exampleFr": "Fais-moi confiance, c'est une bonne idée.",
-   "note": "ufać + celownik."
+   "note": "ufać + datif."
   },
   {
    "pl": "podobać się",
@@ -802,7 +802,7 @@
    "plPerfective": "spodobać się",
    "examplePl": "Spodobał mi się ten film.",
    "exampleFr": "Ce film m'a plu.",
-   "note": "Construction comme en français : la chose plaît à quelqu'un (celownik)."
+   "note": "Construction comme en français : la chose plaît à quelqu'un (datif)."
   },
   {
    "pl": "denerwować się",
@@ -822,7 +822,7 @@
    "plPerfective": "ucieszyć się",
    "examplePl": "Bardzo się ucieszyłam z twojego listu.",
    "exampleFr": "J'ai été très contente de recevoir ta lettre.",
-   "note": "cieszyć się z + dopełniacz."
+   "note": "cieszyć się z + génitif."
   },
   {
    "pl": "bać się",
@@ -832,7 +832,7 @@
    "plPerfective": null,
    "examplePl": "Boję się latać samolotem.",
    "exampleFr": "J'ai peur de prendre l'avion.",
-   "note": "Pas de perfectif direct (verbe d'état) ; « przestraszyć się » = prendre peur. bać się + dopełniacz."
+   "note": "Pas de perfectif direct (verbe d'état) ; « przestraszyć się » = prendre peur. bać się + génitif."
   },
   {
    "pl": "przyzwyczajać się",
@@ -842,7 +842,7 @@
    "plPerfective": "przyzwyczaić się",
    "examplePl": "Szybko przyzwyczaiłem się do polskiej zimy.",
    "exampleFr": "Je me suis vite habitué à l'hiver polonais.",
-   "note": "przyzwyczaić się do + dopełniacz."
+   "note": "przyzwyczaić się do + génitif."
   },
   {
    "pl": "żenić się",
@@ -942,7 +942,7 @@
    "plPerfective": "posłuchać",
    "examplePl": "Posłuchaj tej piosenki!",
    "exampleFr": "Écoute cette chanson !",
-   "note": "słuchać + dopełniacz."
+   "note": "słuchać + génitif."
   }
  ]
 }

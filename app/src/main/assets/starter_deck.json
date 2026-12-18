@@ -1,5 +1,5 @@
 {
- "version": 1,
+ "version": 2,
  "decks": [
   {
    "id": "verbes",
@@ -238,7 +238,7 @@
    "plPerfective": "zostać",
    "examplePl": "Zostanę w domu, bo pada deszcz.",
    "exampleFr": "Je vais rester à la maison parce qu'il pleut.",
-   "note": "zostać + narzędnik = devenir : « Został lekarzem » (il est devenu médecin).",
+   "note": "zostać + instrumental = devenir : « Został lekarzem » (il est devenu médecin).",
    "decks": [
     "verbes"
    ]
@@ -336,7 +336,7 @@
    "plPerfective": "porozmawiać",
    "examplePl": "Musimy porozmawiać o twoim projekcie.",
    "exampleFr": "Nous devons parler de ton projet.",
-   "note": "rozmawiać z + narzędnik, o + miejscownik.",
+   "note": "rozmawiać z + instrumental, o + locatif.",
    "decks": [
     "verbes"
    ]
@@ -350,7 +350,7 @@
    "plPerfective": "zapytać",
    "examplePl": "Zapytaj kelnera, czy mają dania wegańskie.",
    "exampleFr": "Demande au serveur s'ils ont des plats végans.",
-   "note": "Autre perfectif : spytać. Demander un objet = prosić o + biernik.",
+   "note": "Autre perfectif : spytać. Demander un objet = prosić o + accusatif.",
    "decks": [
     "verbes"
    ]
@@ -364,7 +364,7 @@
    "plPerfective": "odpowiedzieć",
    "examplePl": "Nie odpowiedział na moją wiadomość.",
    "exampleFr": "Il n'a pas répondu à mon message.",
-   "note": "odpowiadać na + biernik.",
+   "note": "odpowiadać na + accusatif.",
    "decks": [
     "verbes"
    ]
@@ -491,7 +491,7 @@
    "plPerfective": "zaoszczędzić",
    "examplePl": "Oszczędzamy na nowy samochód.",
    "exampleFr": "Nous économisons pour une nouvelle voiture.",
-   "note": "oszczędzać na + biernik (pour acheter qqch).",
+   "note": "oszczędzać na + accusatif (pour acheter qqch).",
    "decks": [
     "verbes"
    ]
@@ -589,7 +589,7 @@
    "plPerfective": "nauczyć się",
    "examplePl": "Nauczyłem się pływać dopiero w wieku dwudziestu lat.",
    "exampleFr": "Je n'ai appris à nager qu'à vingt ans.",
-   "note": "uczyć się + dopełniacz : « uczę się polskiego ».",
+   "note": "uczyć się + génitif : « uczę się polskiego ».",
    "decks": [
     "verbes"
    ]
@@ -603,7 +603,7 @@
    "plPerfective": "nauczyć",
    "examplePl": "Mama nauczyła mnie gotować.",
    "exampleFr": "Ma mère m'a appris à cuisiner.",
-   "note": "uczyć kogoś + dopełniacz.",
+   "note": "uczyć kogoś + génitif.",
    "decks": [
     "verbes"
    ]
@@ -631,7 +631,7 @@
    "plPerfective": "zapomnieć",
    "examplePl": "Zapomniałam hasła do poczty.",
    "exampleFr": "J'ai oublié le mot de passe de ma messagerie.",
-   "note": "zapomnieć + dopełniacz (un objet) ou o + miejscownik.",
+   "note": "zapomnieć + génitif (un objet) ou o + locatif.",
    "decks": [
     "verbes"
    ]
@@ -785,7 +785,7 @@
    "plPerfective": "pomóc",
    "examplePl": "Możesz mi pomóc z walizką?",
    "exampleFr": "Tu peux m'aider avec la valise ?",
-   "note": "pomagać + celownik : pomóc komuś.",
+   "note": "pomagać + datif : pomóc komuś.",
    "decks": [
     "verbes"
    ]
@@ -799,7 +799,7 @@
    "plPerfective": "zadzwonić",
    "examplePl": "Zadzwonię do ciebie wieczorem.",
    "exampleFr": "Je t'appellerai ce soir.",
-   "note": "dzwonić do + dopełniacz.",
+   "note": "dzwonić do + génitif.",
    "decks": [
     "verbes"
    ]
@@ -841,7 +841,7 @@
    "plPerfective": "poczekać",
    "examplePl": "Poczekaj na mnie przed kinem.",
    "exampleFr": "Attends-moi devant le cinéma.",
-   "note": "czekać na + biernik. Autre perfectif : zaczekać.",
+   "note": "czekać na + accusatif. Autre perfectif : zaczekać.",
    "decks": [
     "verbes"
    ]
@@ -996,7 +996,7 @@
    "plPerfective": "spróbować",
    "examplePl": "Spróbuj tego sernika, jest pyszny.",
    "exampleFr": "Goûte ce gâteau au fromage, il est délicieux.",
-   "note": "+ dopełniacz = goûter ; + bezokolicznik = essayer de.",
+   "note": "+ génitif = goûter ; + infinitif = essayer de.",
    "decks": [
     "verbes"
    ]
@@ -1122,7 +1122,7 @@
    "plPerfective": "podziękować",
    "examplePl": "Podziękuj babci za prezent.",
    "exampleFr": "Remercie ta grand-mère pour le cadeau.",
-   "note": "dziękować + celownik.",
+   "note": "dziękować + datif.",
    "decks": [
     "verbes"
    ]
@@ -1136,7 +1136,7 @@
    "plPerfective": "uwierzyć",
    "examplePl": "Nie uwierzysz, co mi się stało!",
    "exampleFr": "Tu ne vas pas croire ce qui m'est arrivé !",
-   "note": "wierzyć komuś (celownik) ; wierzyć w coś (biernik).",
+   "note": "wierzyć komuś (datif) ; wierzyć w coś (accusatif).",
    "decks": [
     "verbes"
    ]
@@ -1150,7 +1150,7 @@
    "plPerfective": "zaufać",
    "examplePl": "Zaufaj mi, to dobry pomysł.",
    "exampleFr": "Fais-moi confiance, c'est une bonne idée.",
-   "note": "ufać + celownik.",
+   "note": "ufać + datif.",
    "decks": [
     "verbes"
    ]
@@ -1164,7 +1164,7 @@
    "plPerfective": "spodobać się",
    "examplePl": "Spodobał mi się ten film.",
    "exampleFr": "Ce film m'a plu.",
-   "note": "Construction comme en français : la chose plaît à quelqu'un (celownik).",
+   "note": "Construction comme en français : la chose plaît à quelqu'un (datif).",
    "decks": [
     "verbes"
    ]
@@ -1193,7 +1193,7 @@
    "plPerfective": "ucieszyć się",
    "examplePl": "Bardzo się ucieszyłam z twojego listu.",
    "exampleFr": "J'ai été très contente de recevoir ta lettre.",
-   "note": "cieszyć się z + dopełniacz.",
+   "note": "cieszyć się z + génitif.",
    "decks": [
     "verbes",
     "emotions"
@@ -1208,7 +1208,7 @@
    "plPerfective": null,
    "examplePl": "Boję się latać samolotem.",
    "exampleFr": "J'ai peur de prendre l'avion.",
-   "note": "Pas de perfectif direct (verbe d'état) ; « przestraszyć się » = prendre peur. bać się + dopełniacz.",
+   "note": "Pas de perfectif direct (verbe d'état) ; « przestraszyć się » = prendre peur. bać się + génitif.",
    "decks": [
     "verbes",
     "emotions"
@@ -1223,7 +1223,7 @@
    "plPerfective": "przyzwyczaić się",
    "examplePl": "Szybko przyzwyczaiłem się do polskiej zimy.",
    "exampleFr": "Je me suis vite habitué à l'hiver polonais.",
-   "note": "przyzwyczaić się do + dopełniacz.",
+   "note": "przyzwyczaić się do + génitif.",
    "decks": [
     "verbes"
    ]
@@ -1371,7 +1371,7 @@
    "plPerfective": "posłuchać",
    "examplePl": "Posłuchaj tej piosenki!",
    "exampleFr": "Écoute cette chanson !",
-   "note": "słuchać + dopełniacz.",
+   "note": "słuchać + génitif.",
    "decks": [
     "verbes"
    ]
@@ -1379,7 +1379,7 @@
   {
    "key": "umowa",
    "pl": "umowa",
-   "fr": "contrat",
+   "fr": "le contrat",
    "kind": "NOUN",
    "gender": "F",
    "plPerfective": null,
@@ -1393,7 +1393,7 @@
   {
    "key": "wynagrodzenie",
    "pl": "wynagrodzenie",
-   "fr": "salaire, rémunération",
+   "fr": "le salaire, la rémunération",
    "kind": "NOUN",
    "gender": "N",
    "plPerfective": null,
@@ -1407,7 +1407,7 @@
   {
    "key": "podwyżka",
    "pl": "podwyżka",
-   "fr": "augmentation (de salaire)",
+   "fr": "l'augmentation (de salaire)",
    "kind": "NOUN",
    "gender": "F",
    "plPerfective": null,
@@ -1421,7 +1421,7 @@
   {
    "key": "przełożony",
    "pl": "przełożony",
-   "fr": "supérieur hiérarchique",
+   "fr": "le supérieur hiérarchique",
    "kind": "NOUN",
    "gender": "M",
    "plPerfective": null,
@@ -1435,7 +1435,7 @@
   {
    "key": "współpracownik",
    "pl": "współpracownik",
-   "fr": "collègue, collaborateur",
+   "fr": "le collègue, le collaborateur",
    "kind": "NOUN",
    "gender": "M",
    "plPerfective": null,
@@ -1449,7 +1449,7 @@
   {
    "key": "zebranie",
    "pl": "zebranie",
-   "fr": "réunion",
+   "fr": "la réunion",
    "kind": "NOUN",
    "gender": "N",
    "plPerfective": null,
@@ -1479,7 +1479,7 @@
   {
    "key": "urlop",
    "pl": "urlop",
-   "fr": "congé",
+   "fr": "le congé",
    "kind": "NOUN",
    "gender": "M",
    "plPerfective": null,
@@ -1493,7 +1493,7 @@
   {
    "key": "zwolnienie lekarskie",
    "pl": "zwolnienie lekarskie",
-   "fr": "arrêt maladie",
+   "fr": "l'arrêt maladie",
    "kind": "NOUN",
    "gender": "N",
    "plPerfective": null,
@@ -1508,7 +1508,7 @@
   {
    "key": "rozmowa kwalifikacyjna",
    "pl": "rozmowa kwalifikacyjna",
-   "fr": "entretien d'embauche",
+   "fr": "l'entretien d'embauche",
    "kind": "NOUN",
    "gender": "F",
    "plPerfective": null,
@@ -1522,7 +1522,7 @@
   {
    "key": "życiorys",
    "pl": "życiorys",
-   "fr": "CV, curriculum vitae",
+   "fr": "le CV, le curriculum vitae",
    "kind": "NOUN",
    "gender": "M",
    "plPerfective": null,
@@ -1536,7 +1536,7 @@
   {
    "key": "doświadczenie",
    "pl": "doświadczenie",
-   "fr": "expérience",
+   "fr": "l'expérience",
    "kind": "NOUN",
    "gender": "N",
    "plPerfective": null,
@@ -1550,7 +1550,7 @@
   {
    "key": "umiejętność",
    "pl": "umiejętność",
-   "fr": "compétence, savoir-faire",
+   "fr": "la compétence, le savoir-faire",
    "kind": "NOUN",
    "gender": "F",
    "plPerfective": null,
@@ -1564,7 +1564,7 @@
   {
    "key": "stanowisko",
    "pl": "stanowisko",
-   "fr": "poste (fonction)",
+   "fr": "le poste (fonction)",
    "kind": "NOUN",
    "gender": "N",
    "plPerfective": null,
@@ -1578,7 +1578,7 @@
   {
    "key": "pracodawca",
    "pl": "pracodawca",
-   "fr": "employeur",
+   "fr": "l'employeur",
    "kind": "NOUN",
    "gender": "M",
    "plPerfective": null,
@@ -1592,7 +1592,7 @@
   {
    "key": "pracownik",
    "pl": "pracownik",
-   "fr": "salarié, employé",
+   "fr": "le salarié, l'employé",
    "kind": "NOUN",
    "gender": "M",
    "plPerfective": null,
@@ -1606,7 +1606,7 @@
   {
    "key": "księgowość",
    "pl": "księgowość",
-   "fr": "comptabilité",
+   "fr": "la comptabilité",
    "kind": "NOUN",
    "gender": "F",
    "plPerfective": null,
@@ -1620,7 +1620,7 @@
   {
    "key": "faktura",
    "pl": "faktura",
-   "fr": "facture",
+   "fr": "la facture",
    "kind": "NOUN",
    "gender": "F",
    "plPerfective": null,
@@ -1634,7 +1634,7 @@
   {
    "key": "zespół",
    "pl": "zespół",
-   "fr": "équipe",
+   "fr": "l'équipe",
    "kind": "NOUN",
    "gender": "M",
    "plPerfective": null,
@@ -1648,7 +1648,7 @@
   {
    "key": "kierownik",
    "pl": "kierownik",
-   "fr": "chef (d'équipe, de service)",
+   "fr": "le chef (d'équipe, de service)",
    "kind": "NOUN",
    "gender": "M",
    "plPerfective": null,
@@ -1662,7 +1662,7 @@
   {
    "key": "dział",
    "pl": "dział",
-   "fr": "service, département",
+   "fr": "le service, le département",
    "kind": "NOUN",
    "gender": "M",
    "plPerfective": null,
@@ -1676,7 +1676,7 @@
   {
    "key": "zadanie",
    "pl": "zadanie",
-   "fr": "tâche",
+   "fr": "la tâche",
    "kind": "NOUN",
    "gender": "N",
    "plPerfective": null,
@@ -1690,7 +1690,7 @@
   {
    "key": "nadgodzina",
    "pl": "nadgodzina",
-   "fr": "heure supplémentaire",
+   "fr": "l'heure supplémentaire",
    "kind": "NOUN",
    "gender": "F",
    "plPerfective": null,
@@ -1704,7 +1704,7 @@
   {
    "key": "praca zdalna",
    "pl": "praca zdalna",
-   "fr": "télétravail",
+   "fr": "le télétravail",
    "kind": "NOUN",
    "gender": "F",
    "plPerfective": null,
@@ -1718,7 +1718,7 @@
   {
    "key": "wypowiedzenie",
    "pl": "wypowiedzenie",
-   "fr": "préavis, résiliation (du contrat de travail)",
+   "fr": "le préavis, la résiliation (du contrat de travail)",
    "kind": "NOUN",
    "gender": "N",
    "plPerfective": null,
@@ -1732,7 +1732,7 @@
   {
    "key": "awans",
    "pl": "awans",
-   "fr": "promotion (professionnelle)",
+   "fr": "la promotion (professionnelle)",
    "kind": "NOUN",
    "gender": "M",
    "plPerfective": null,
@@ -1746,7 +1746,7 @@
   {
    "key": "szkolenie",
    "pl": "szkolenie",
-   "fr": "formation",
+   "fr": "la formation",
    "kind": "NOUN",
    "gender": "N",
    "plPerfective": null,
@@ -1760,7 +1760,7 @@
   {
    "key": "załącznik",
    "pl": "załącznik",
-   "fr": "pièce jointe",
+   "fr": "la pièce jointe",
    "kind": "NOUN",
    "gender": "M",
    "plPerfective": null,
@@ -1774,7 +1774,7 @@
   {
    "key": "harmonogram",
    "pl": "harmonogram",
-   "fr": "planning, calendrier",
+   "fr": "le planning, le calendrier",
    "kind": "NOUN",
    "gender": "M",
    "plPerfective": null,
@@ -1788,7 +1788,7 @@
   {
    "key": "siedziba",
    "pl": "siedziba",
-   "fr": "siège (social)",
+   "fr": "le siège (social)",
    "kind": "NOUN",
    "gender": "F",
    "plPerfective": null,
@@ -1802,7 +1802,7 @@
   {
    "key": "zysk",
    "pl": "zysk",
-   "fr": "bénéfice, profit",
+   "fr": "le bénéfice, le profit",
    "kind": "NOUN",
    "gender": "M",
    "plPerfective": null,
@@ -2800,7 +2800,7 @@
   {
    "key": "przepis",
    "pl": "przepis",
-   "fr": "recette",
+   "fr": "la recette",
    "kind": "NOUN",
    "gender": "M",
    "plPerfective": null,
@@ -2814,7 +2814,7 @@
   {
    "key": "składnik",
    "pl": "składnik",
-   "fr": "ingrédient",
+   "fr": "l'ingrédient",
    "kind": "NOUN",
    "gender": "M",
    "plPerfective": null,
@@ -2828,7 +2828,7 @@
   {
    "key": "przyprawa",
    "pl": "przyprawa",
-   "fr": "épice, condiment",
+   "fr": "l'épice, le condiment",
    "kind": "NOUN",
    "gender": "F",
    "plPerfective": null,
@@ -2842,7 +2842,7 @@
   {
    "key": "patelnia",
    "pl": "patelnia",
-   "fr": "poêle",
+   "fr": "la poêle",
    "kind": "NOUN",
    "gender": "F",
    "plPerfective": null,
@@ -2856,7 +2856,7 @@
   {
    "key": "garnek",
    "pl": "garnek",
-   "fr": "casserole, marmite",
+   "fr": "la casserole, la marmite",
    "kind": "NOUN",
    "gender": "M",
    "plPerfective": null,
@@ -2870,7 +2870,7 @@
   {
    "key": "piekarnik",
    "pl": "piekarnik",
-   "fr": "four",
+   "fr": "le four",
    "kind": "NOUN",
    "gender": "M",
    "plPerfective": null,
@@ -2884,7 +2884,7 @@
   {
    "key": "danie",
    "pl": "danie",
-   "fr": "plat",
+   "fr": "le plat",
    "kind": "NOUN",
    "gender": "N",
    "plPerfective": null,
@@ -2898,7 +2898,7 @@
   {
    "key": "przystawka",
    "pl": "przystawka",
-   "fr": "entrée (plat)",
+   "fr": "l'entrée (plat)",
    "kind": "NOUN",
    "gender": "F",
    "plPerfective": null,
@@ -2912,7 +2912,7 @@
   {
    "key": "obiad",
    "pl": "obiad",
-   "fr": "déjeuner (repas principal)",
+   "fr": "le déjeuner (repas principal)",
    "kind": "NOUN",
    "gender": "M",
    "plPerfective": null,
@@ -2926,7 +2926,7 @@
   {
    "key": "napiwek",
    "pl": "napiwek",
-   "fr": "pourboire",
+   "fr": "le pourboire",
    "kind": "NOUN",
    "gender": "M",
    "plPerfective": null,
@@ -2940,7 +2940,7 @@
   {
    "key": "kelner",
    "pl": "kelner",
-   "fr": "serveur",
+   "fr": "le serveur",
    "kind": "NOUN",
    "gender": "M",
    "plPerfective": null,
@@ -2954,7 +2954,7 @@
   {
    "key": "kolacja",
    "pl": "kolacja",
-   "fr": "dîner (repas du soir)",
+   "fr": "le dîner (repas du soir)",
    "kind": "NOUN",
    "gender": "F",
    "plPerfective": null,
@@ -2968,7 +2968,7 @@
   {
    "key": "przekąska",
    "pl": "przekąska",
-   "fr": "en-cas, amuse-gueule",
+   "fr": "l'en-cas, l'amuse-gueule",
    "kind": "NOUN",
    "gender": "F",
    "plPerfective": null,
@@ -2982,7 +2982,7 @@
   {
    "key": "mąka",
    "pl": "mąka",
-   "fr": "farine",
+   "fr": "la farine",
    "kind": "NOUN",
    "gender": "F",
    "plPerfective": null,
@@ -2996,7 +2996,7 @@
   {
    "key": "twaróg",
    "pl": "twaróg",
-   "fr": "fromage blanc",
+   "fr": "le fromage blanc",
    "kind": "NOUN",
    "gender": "M",
    "plPerfective": null,
@@ -3010,7 +3010,7 @@
   {
    "key": "śmietana",
    "pl": "śmietana",
-   "fr": "crème fraîche",
+   "fr": "la crème fraîche",
    "kind": "NOUN",
    "gender": "F",
    "plPerfective": null,
@@ -3024,7 +3024,7 @@
   {
    "key": "czosnek",
    "pl": "czosnek",
-   "fr": "ail",
+   "fr": "l'ail",
    "kind": "NOUN",
    "gender": "M",
    "plPerfective": null,
@@ -3038,7 +3038,7 @@
   {
    "key": "grzyb",
    "pl": "grzyb",
-   "fr": "champignon",
+   "fr": "le champignon",
    "kind": "NOUN",
    "gender": "M",
    "plPerfective": null,
@@ -3052,7 +3052,7 @@
   {
    "key": "wołowina",
    "pl": "wołowina",
-   "fr": "bœuf (viande)",
+   "fr": "le bœuf (viande)",
    "kind": "NOUN",
    "gender": "F",
    "plPerfective": null,
@@ -3066,7 +3066,7 @@
   {
    "key": "drób",
    "pl": "drób",
-   "fr": "volaille",
+   "fr": "la volaille",
    "kind": "NOUN",
    "gender": "M",
    "plPerfective": null,
@@ -3080,7 +3080,7 @@
   {
    "key": "pieróg",
    "pl": "pieróg",
-   "fr": "chausson farci (pieróg)",
+   "fr": "le chausson farci (ravioli polonais)",
    "kind": "NOUN",
    "gender": "M",
    "plPerfective": null,
@@ -3094,7 +3094,7 @@
   {
    "key": "surówka",
    "pl": "surówka",
-   "fr": "salade de crudités",
+   "fr": "la salade de crudités",
    "kind": "NOUN",
    "gender": "F",
    "plPerfective": null,
@@ -3108,7 +3108,7 @@
   {
    "key": "kasza",
    "pl": "kasza",
-   "fr": "céréales en grains (kacha)",
+   "fr": "les céréales en grains (sarrasin, millet, orge…)",
    "kind": "NOUN",
    "gender": "F",
    "plPerfective": null,
@@ -3122,7 +3122,7 @@
   {
    "key": "smak",
    "pl": "smak",
-   "fr": "goût, saveur",
+   "fr": "le goût, la saveur",
    "kind": "NOUN",
    "gender": "M",
    "plPerfective": null,
@@ -3435,7 +3435,7 @@
    "kind": "NOUN",
    "gender": "M",
    "plPerfective": null,
-   "examplePl": "Brakuje tu jeszcze Pana podpisu.",
+   "examplePl": "Brakuje tu jeszcze pana podpisu.",
    "exampleFr": "Il manque encore votre signature ici, monsieur.",
    "note": null,
    "decks": [
@@ -3477,7 +3477,7 @@
    "kind": "NOUN",
    "gender": "F",
    "plPerfective": null,
-   "examplePl": "W jakiej sprawie Pan dzwoni?",
+   "examplePl": "W jakiej sprawie pan dzwoni?",
    "exampleFr": "C'est à quel sujet, monsieur ?",
    "note": null,
    "decks": [
@@ -3572,13 +3572,13 @@
   {
    "key": "numer pesel",
    "pl": "numer PESEL",
-   "fr": "le numéro PESEL (identifiant national)",
+   "fr": "le numéro d'identification national",
    "kind": "NOUN",
    "gender": "M",
    "plPerfective": null,
    "examplePl": "Do założenia konta w banku potrzebny jest numer PESEL.",
    "exampleFr": "Pour ouvrir un compte en banque, il faut un numéro PESEL.",
-   "note": "équivalent du numéro de sécurité sociale",
+   "note": "PESEL : équivalent du numéro de sécurité sociale",
    "decks": [
     "ville"
    ]
@@ -3927,7 +3927,7 @@
   {
    "key": "podróż",
    "pl": "podróż",
-   "fr": "voyage",
+   "fr": "le voyage",
    "kind": "NOUN",
    "gender": "F",
    "plPerfective": null,
@@ -3941,7 +3941,7 @@
   {
    "key": "bilet",
    "pl": "bilet",
-   "fr": "billet",
+   "fr": "le billet",
    "kind": "NOUN",
    "gender": "M",
    "plPerfective": null,
@@ -3955,7 +3955,7 @@
   {
    "key": "rezerwacja",
    "pl": "rezerwacja",
-   "fr": "réservation",
+   "fr": "la réservation",
    "kind": "NOUN",
    "gender": "F",
    "plPerfective": null,
@@ -3969,7 +3969,7 @@
   {
    "key": "miejscówka",
    "pl": "miejscówka",
-   "fr": "réservation de place (train)",
+   "fr": "la réservation de place (train)",
    "kind": "NOUN",
    "gender": "F",
    "plPerfective": null,
@@ -3983,7 +3983,7 @@
   {
    "key": "bagaż",
    "pl": "bagaż",
-   "fr": "bagages",
+   "fr": "les bagages",
    "kind": "NOUN",
    "gender": "M",
    "plPerfective": null,
@@ -3997,7 +3997,7 @@
   {
    "key": "walizka",
    "pl": "walizka",
-   "fr": "valise",
+   "fr": "la valise",
    "kind": "NOUN",
    "gender": "F",
    "plPerfective": null,
@@ -4011,7 +4011,7 @@
   {
    "key": "lotnisko",
    "pl": "lotnisko",
-   "fr": "aéroport",
+   "fr": "l'aéroport",
    "kind": "NOUN",
    "gender": "N",
    "plPerfective": null,
@@ -4025,7 +4025,7 @@
   {
    "key": "dworzec",
    "pl": "dworzec",
-   "fr": "gare",
+   "fr": "la gare",
    "kind": "NOUN",
    "gender": "M",
    "plPerfective": null,
@@ -4039,7 +4039,7 @@
   {
    "key": "peron",
    "pl": "peron",
-   "fr": "quai (de gare)",
+   "fr": "le quai (de gare)",
    "kind": "NOUN",
    "gender": "M",
    "plPerfective": null,
@@ -4053,7 +4053,7 @@
   {
    "key": "przesiadka",
    "pl": "przesiadka",
-   "fr": "correspondance",
+   "fr": "la correspondance",
    "kind": "NOUN",
    "gender": "F",
    "plPerfective": null,
@@ -4067,7 +4067,7 @@
   {
    "key": "opóźnienie",
    "pl": "opóźnienie",
-   "fr": "retard",
+   "fr": "le retard",
    "kind": "NOUN",
    "gender": "N",
    "plPerfective": null,
@@ -4082,7 +4082,7 @@
   {
    "key": "rozkład jazdy",
    "pl": "rozkład jazdy",
-   "fr": "horaires (des transports)",
+   "fr": "les horaires (des transports)",
    "kind": "NOUN",
    "gender": "M",
    "plPerfective": null,
@@ -4096,7 +4096,7 @@
   {
    "key": "odlot",
    "pl": "odlot",
-   "fr": "départ (d'un avion)",
+   "fr": "le départ (d'un avion)",
    "kind": "NOUN",
    "gender": "M",
    "plPerfective": null,
@@ -4110,7 +4110,7 @@
   {
    "key": "przylot",
    "pl": "przylot",
-   "fr": "arrivée (d'un avion)",
+   "fr": "l'arrivée (d'un avion)",
    "kind": "NOUN",
    "gender": "M",
    "plPerfective": null,
@@ -4124,7 +4124,7 @@
   {
    "key": "odprawa",
    "pl": "odprawa",
-   "fr": "enregistrement (à l'aéroport)",
+   "fr": "l'enregistrement (à l'aéroport)",
    "kind": "NOUN",
    "gender": "F",
    "plPerfective": null,
@@ -4138,7 +4138,7 @@
   {
    "key": "karta pokładowa",
    "pl": "karta pokładowa",
-   "fr": "carte d'embarquement",
+   "fr": "la carte d'embarquement",
    "kind": "NOUN",
    "gender": "F",
    "plPerfective": null,
@@ -4152,7 +4152,7 @@
   {
    "key": "granica",
    "pl": "granica",
-   "fr": "frontière",
+   "fr": "la frontière",
    "kind": "NOUN",
    "gender": "F",
    "plPerfective": null,
@@ -4166,7 +4166,7 @@
   {
    "key": "ubezpieczenie",
    "pl": "ubezpieczenie",
-   "fr": "assurance",
+   "fr": "l'assurance",
    "kind": "NOUN",
    "gender": "N",
    "plPerfective": null,
@@ -4180,7 +4180,7 @@
   {
    "key": "pasażer",
    "pl": "pasażer",
-   "fr": "passager",
+   "fr": "le passager",
    "kind": "NOUN",
    "gender": "M",
    "plPerfective": null,
@@ -4194,7 +4194,7 @@
   {
    "key": "zniżka",
    "pl": "zniżka",
-   "fr": "réduction",
+   "fr": "la réduction",
    "kind": "NOUN",
    "gender": "F",
    "plPerfective": null,
@@ -4208,7 +4208,7 @@
   {
    "key": "korek",
    "pl": "korek",
-   "fr": "embouteillage",
+   "fr": "l'embouteillage",
    "kind": "NOUN",
    "gender": "M",
    "plPerfective": null,
@@ -4222,7 +4222,7 @@
   {
    "key": "nocleg",
    "pl": "nocleg",
-   "fr": "hébergement (pour la nuit)",
+   "fr": "l'hébergement (pour la nuit)",
    "kind": "NOUN",
    "gender": "M",
    "plPerfective": null,
@@ -4236,7 +4236,7 @@
   {
    "key": "schronisko",
    "pl": "schronisko",
-   "fr": "refuge (de montagne)",
+   "fr": "le refuge (de montagne)",
    "kind": "NOUN",
    "gender": "N",
    "plPerfective": null,
@@ -4250,7 +4250,7 @@
   {
    "key": "wycieczka",
    "pl": "wycieczka",
-   "fr": "excursion",
+   "fr": "l'excursion",
    "kind": "NOUN",
    "gender": "F",
    "plPerfective": null,
@@ -4264,7 +4264,7 @@
   {
    "key": "zwiedzanie",
    "pl": "zwiedzanie",
-   "fr": "visite (touristique)",
+   "fr": "la visite (touristique)",
    "kind": "NOUN",
    "gender": "N",
    "plPerfective": null,
@@ -4278,7 +4278,7 @@
   {
    "key": "przewodnik",
    "pl": "przewodnik",
-   "fr": "guide",
+   "fr": "le guide",
    "kind": "NOUN",
    "gender": "M",
    "plPerfective": null,
@@ -4292,7 +4292,7 @@
   {
    "key": "pamiątka",
    "pl": "pamiątka",
-   "fr": "souvenir (objet)",
+   "fr": "le souvenir (objet)",
    "kind": "NOUN",
    "gender": "F",
    "plPerfective": null,
@@ -4460,7 +4460,7 @@
   {
    "key": "zdrowie",
    "pl": "zdrowie",
-   "fr": "santé",
+   "fr": "la santé",
    "kind": "NOUN",
    "gender": "N",
    "plPerfective": null,
@@ -4474,7 +4474,7 @@
   {
    "key": "lekarz",
    "pl": "lekarz",
-   "fr": "médecin",
+   "fr": "le médecin",
    "kind": "NOUN",
    "gender": "M",
    "plPerfective": null,
@@ -4488,7 +4488,7 @@
   {
    "key": "pielęgniarka",
    "pl": "pielęgniarka",
-   "fr": "infirmière",
+   "fr": "l'infirmière",
    "kind": "NOUN",
    "gender": "F",
    "plPerfective": null,
@@ -4502,7 +4502,7 @@
   {
    "key": "recepta",
    "pl": "recepta",
-   "fr": "ordonnance",
+   "fr": "l'ordonnance",
    "kind": "NOUN",
    "gender": "F",
    "plPerfective": null,
@@ -4516,7 +4516,7 @@
   {
    "key": "lek",
    "pl": "lek",
-   "fr": "médicament",
+   "fr": "le médicament",
    "kind": "NOUN",
    "gender": "M",
    "plPerfective": null,
@@ -4544,7 +4544,7 @@
   {
    "key": "objaw",
    "pl": "objaw",
-   "fr": "symptôme",
+   "fr": "le symptôme",
    "kind": "NOUN",
    "gender": "M",
    "plPerfective": null,
@@ -4558,7 +4558,7 @@
   {
    "key": "gorączka",
    "pl": "gorączka",
-   "fr": "fièvre",
+   "fr": "la fièvre",
    "kind": "NOUN",
    "gender": "F",
    "plPerfective": null,
@@ -4572,7 +4572,7 @@
   {
    "key": "kaszel",
    "pl": "kaszel",
-   "fr": "toux",
+   "fr": "la toux",
    "kind": "NOUN",
    "gender": "M",
    "plPerfective": null,
@@ -4586,7 +4586,7 @@
   {
    "key": "katar",
    "pl": "katar",
-   "fr": "nez qui coule",
+   "fr": "le nez qui coule",
    "kind": "NOUN",
    "gender": "M",
    "plPerfective": null,
@@ -4600,7 +4600,7 @@
   {
    "key": "ból",
    "pl": "ból",
-   "fr": "douleur",
+   "fr": "la douleur",
    "kind": "NOUN",
    "gender": "M",
    "plPerfective": null,
@@ -4614,7 +4614,7 @@
   {
    "key": "przeziębienie",
    "pl": "przeziębienie",
-   "fr": "rhume",
+   "fr": "le rhume",
    "kind": "NOUN",
    "gender": "N",
    "plPerfective": null,
@@ -4628,7 +4628,7 @@
   {
    "key": "zastrzyk",
    "pl": "zastrzyk",
-   "fr": "piqûre",
+   "fr": "la piqûre",
    "kind": "NOUN",
    "gender": "M",
    "plPerfective": null,
@@ -4642,7 +4642,7 @@
   {
    "key": "szczepionka",
    "pl": "szczepionka",
-   "fr": "vaccin",
+   "fr": "le vaccin",
    "kind": "NOUN",
    "gender": "F",
    "plPerfective": null,
@@ -4656,7 +4656,7 @@
   {
    "key": "badanie",
    "pl": "badanie",
-   "fr": "examen (médical)",
+   "fr": "l'examen (médical)",
    "kind": "NOUN",
    "gender": "N",
    "plPerfective": null,
@@ -4670,7 +4670,7 @@
   {
    "key": "ciśnienie",
    "pl": "ciśnienie",
-   "fr": "tension (artérielle)",
+   "fr": "la tension (artérielle)",
    "kind": "NOUN",
    "gender": "N",
    "plPerfective": null,
@@ -4684,7 +4684,7 @@
   {
    "key": "uraz",
    "pl": "uraz",
-   "fr": "blessure, traumatisme",
+   "fr": "la blessure, le traumatisme",
    "kind": "NOUN",
    "gender": "M",
    "plPerfective": null,
@@ -4698,7 +4698,7 @@
   {
    "key": "alergia",
    "pl": "alergia",
-   "fr": "allergie",
+   "fr": "l'allergie",
    "kind": "NOUN",
    "gender": "F",
    "plPerfective": null,
@@ -4712,7 +4712,7 @@
   {
    "key": "kręgosłup",
    "pl": "kręgosłup",
-   "fr": "colonne vertébrale",
+   "fr": "la colonne vertébrale",
    "kind": "NOUN",
    "gender": "M",
    "plPerfective": null,
@@ -4726,7 +4726,7 @@
   {
    "key": "łokieć",
    "pl": "łokieć",
-   "fr": "coude",
+   "fr": "le coude",
    "kind": "NOUN",
    "gender": "M",
    "plPerfective": null,
@@ -4740,7 +4740,7 @@
   {
    "key": "nadgarstek",
    "pl": "nadgarstek",
-   "fr": "poignet",
+   "fr": "le poignet",
    "kind": "NOUN",
    "gender": "M",
    "plPerfective": null,
@@ -4754,7 +4754,7 @@
   {
    "key": "kostka",
    "pl": "kostka",
-   "fr": "cheville",
+   "fr": "la cheville",
    "kind": "NOUN",
    "gender": "F",
    "plPerfective": null,
@@ -4768,7 +4768,7 @@
   {
    "key": "płuco",
    "pl": "płuco",
-   "fr": "poumon",
+   "fr": "le poumon",
    "kind": "NOUN",
    "gender": "N",
    "plPerfective": null,
@@ -4782,7 +4782,7 @@
   {
    "key": "wątroba",
    "pl": "wątroba",
-   "fr": "foie",
+   "fr": "le foie",
    "kind": "NOUN",
    "gender": "F",
    "plPerfective": null,
@@ -4796,7 +4796,7 @@
   {
    "key": "żołądek",
    "pl": "żołądek",
-   "fr": "estomac",
+   "fr": "l'estomac",
    "kind": "NOUN",
    "gender": "M",
    "plPerfective": null,
@@ -4810,7 +4810,7 @@
   {
    "key": "dawka",
    "pl": "dawka",
-   "fr": "dose",
+   "fr": "la dose",
    "kind": "NOUN",
    "gender": "F",
    "plPerfective": null,
@@ -4824,7 +4824,7 @@
   {
    "key": "blizna",
    "pl": "blizna",
-   "fr": "cicatrice",
+   "fr": "la cicatrice",
    "kind": "NOUN",
    "gender": "F",
    "plPerfective": null,
@@ -6666,7 +6666,7 @@
    "plPerfective": null,
    "examplePl": "Weź parasol, zanosi się na deszcz.",
    "exampleFr": "Prends un parapluie, on dirait qu'il va pleuvoir.",
-   "note": "zanosić się na + acc. : s'annoncer",
+   "note": "zanosić się na + accusatif : s'annoncer",
    "decks": [
     "nature"
    ]
@@ -6694,7 +6694,7 @@
    "plPerfective": "ochronić",
    "examplePl": "Park narodowy chroni rzadkie gatunki roślin.",
    "exampleFr": "Le parc national protège des espèces de plantes rares.",
-   "note": "chronić przed + instr. : protéger de",
+   "note": "chronić przed + instrumental : protéger de",
    "decks": [
     "nature"
    ]
@@ -6772,7 +6772,7 @@
   {
    "key": "doba",
    "pl": "doba",
-   "fr": "jour (24 heures)",
+   "fr": "le jour (24 heures)",
    "kind": "NOUN",
    "gender": "F",
    "plPerfective": null,
@@ -6786,7 +6786,7 @@
   {
    "key": "pora",
    "pl": "pora",
-   "fr": "moment, heure (propice)",
+   "fr": "le moment, l'heure (propice)",
    "kind": "NOUN",
    "gender": "F",
    "plPerfective": null,
@@ -6800,7 +6800,7 @@
   {
    "key": "chwila",
    "pl": "chwila",
-   "fr": "instant",
+   "fr": "l'instant",
    "kind": "NOUN",
    "gender": "F",
    "plPerfective": null,
@@ -6842,7 +6842,7 @@
   {
    "key": "przyszłość",
    "pl": "przyszłość",
-   "fr": "avenir",
+   "fr": "l'avenir",
    "kind": "NOUN",
    "gender": "F",
    "plPerfective": null,
@@ -6856,7 +6856,7 @@
   {
    "key": "przeszłość",
    "pl": "przeszłość",
-   "fr": "passé",
+   "fr": "le passé",
    "kind": "NOUN",
    "gender": "F",
    "plPerfective": null,
@@ -6870,7 +6870,7 @@
   {
    "key": "okres",
    "pl": "okres",
-   "fr": "période",
+   "fr": "la période",
    "kind": "NOUN",
    "gender": "M",
    "plPerfective": null,
