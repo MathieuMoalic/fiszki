@@ -17,6 +17,7 @@
     </plurals>
     <string name="duplicates_kept">Conservé</string>
     <string name="duplicates_keep_hint">Une fusion garde « %1$s », le mot le plus avancé.</string>
+    <string name="duplicates_keep_hint_older">Une fusion garde « %1$s », le plus ancien des deux.</string>
     <string name="duplicates_merge">Fusionner</string>
     <string name="duplicates_dismiss">Pas un doublon</string>
     <string name="duplicates_merge_title">Fusionner ces mots ?</string>

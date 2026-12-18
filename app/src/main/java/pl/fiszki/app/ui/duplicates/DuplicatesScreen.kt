@@ -31,6 +31,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
@@ -210,7 +211,10 @@ private fun PairCard(
             HorizontalDivider(Modifier.padding(horizontal = 16.dp), color = MaterialTheme.colorScheme.outlineVariant)
             PairWord(item.drop, kept = false, reviews = item.dropReviews, onClick = { onOpenWord(item.drop.id) })
             Text(
-                stringResource(R.string.duplicates_keep_hint, item.keep.plDisplay),
+                stringResource(
+                    if (item.keepIsAhead) R.string.duplicates_keep_hint else R.string.duplicates_keep_hint_older,
+                    item.keep.plDisplay,
+                ),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
@@ -224,8 +228,15 @@ private fun PairCard(
                     CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
                     Spacer(Modifier.size(12.dp))
                 }
-                TextButton(onClick = onDismiss, enabled = !busy) { Text(stringResource(R.string.duplicates_dismiss)) }
-                Button(onClick = onMerge, enabled = !busy) { Text(stringResource(R.string.duplicates_merge)) }
+                // A near pair is often two real words (lek / lęk): merging is not offered as the default there.
+                if (item.pair.kind == DuplicateKind.EXACT) {
+                    TextButton(onClick = onDismiss, enabled = !busy) { Text(stringResource(R.string.duplicates_dismiss)) }
+                    Button(onClick = onMerge, enabled = !busy) { Text(stringResource(R.string.duplicates_merge)) }
+                } else {
+                    OutlinedButton(onClick = onDismiss, enabled = !busy) { Text(stringResource(R.string.duplicates_dismiss)) }
+                    Spacer(Modifier.size(8.dp))
+                    OutlinedButton(onClick = onMerge, enabled = !busy) { Text(stringResource(R.string.duplicates_merge)) }
+                }
             }
         }
     }

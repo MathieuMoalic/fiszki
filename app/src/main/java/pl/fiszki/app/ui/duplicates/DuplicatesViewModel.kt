@@ -27,6 +27,8 @@ data class DuplicatePairItem(
     val drop: Word,
     val keepReviews: Int,
     val dropReviews: Int,
+    /** The kept word has more memory; false when the tie-break (the older word) decided. */
+    val keepIsAhead: Boolean = false,
 ) {
     val key: WordPair get() = pair.key
 }
@@ -112,6 +114,7 @@ class DuplicatesViewModel(
             drop = drop.word,
             keepReviews = keep.cards.sumOf { it.reps },
             dropReviews = drop.cards.sumOf { it.reps },
+            keepIsAhead = keep.totalStability > drop.totalStability,
         )
     }
 }
