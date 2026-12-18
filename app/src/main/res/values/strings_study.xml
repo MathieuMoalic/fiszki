@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="study_title">Révision</string>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="rating_again">Encore</string>
     <string name="rating_hard">Difficile</string>
     <string name="rating_good">Bien</string>
@@ -26,7 +25,7 @@
         <item quantity="many">%1$d cartes à revoir</item>
         <item quantity="other">%1$d cartes à revoir</item>
     </plurals>
-    <string name="study_progress_description">%1$d sur %2$d</string>
+    <string name="study_progress_description" tools:ignore="PluralsCandidate">%1$d sur %2$d</string>
 
     <!-- Card -->
     <string name="study_direction_pl_fr">PL → FR</string>

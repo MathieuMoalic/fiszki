@@ -13,14 +13,9 @@
     <string name="common_cancel">Annuler</string>
     <string name="common_save">Enregistrer</string>
     <string name="common_delete">Supprimer</string>
-    <string name="common_edit">Modifier</string>
-    <string name="common_add">Ajouter</string>
     <string name="common_ok">OK</string>
     <string name="common_close">Fermer</string>
     <string name="common_retry">Réessayer</string>
-    <string name="common_search">Rechercher</string>
-    <string name="common_loading">Chargement…</string>
-    <string name="common_play_audio">Écouter</string>
 
     <!-- Shared vocabulary -->
     <string name="common_all_decks">Tous</string>
@@ -36,7 +31,5 @@
     <string name="gender_m">masculin</string>
     <string name="gender_f">féminin</string>
     <string name="gender_n">neutre</string>
-    <string name="aspect_imperfective">imperfectif</string>
-    <string name="aspect_perfective">perfectif</string>
     <string name="aspect_hint">(imperfectif / perfectif)</string>
 </resources>

@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="home_title">Accueil</string>
     <string name="home_greeting">Cześć!</string>
 
     <!-- Today -->

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="ai_error_no_key">Aucune clé API\u00A0: ajoutez-la dans Réglages › Intelligence artificielle.</string>
     <string name="ai_error_unauthorized">Clé API refusée (401). Vérifiez-la dans les réglages.</string>
     <string name="ai_error_forbidden">Accès refusé (403)\u00A0: clé sans droit sur ce modèle, ou requête refusée par la modération du fournisseur.</string>
-    <string name="ai_error_insufficient_credits_tokens">Crédit insuffisant chez le fournisseur (402)\u00A0: il ne couvre plus qu’une réponse de %1$d jetons. Rechargez votre compte ou choisissez un modèle moins cher.</string>
+    <string name="ai_error_insufficient_credits_tokens" tools:ignore="PluralsCandidate">Crédit insuffisant chez le fournisseur (402)\u00A0: il ne couvre plus qu’une réponse de %1$d jetons. Rechargez votre compte ou choisissez un modèle moins cher.</string>
     <string name="ai_error_insufficient_credits">Crédit insuffisant chez le fournisseur (402)\u00A0: rechargez votre compte ou choisissez un modèle moins cher.</string>
     <string name="ai_error_rate_limited">Trop de requêtes (429). Réessayez dans un instant.</string>
     <string name="ai_error_rate_limited_seconds">Trop de requêtes (429). Réessayez dans %1$d s.</string>

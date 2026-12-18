@@ -51,8 +51,8 @@ fun SessionSummary(
     tally: SessionTally,
     onRefresh: () -> Unit,
     onFinish: () -> Unit,
-    onOpenSettings: () -> Unit = {},
     modifier: Modifier = Modifier,
+    onOpenSettings: () -> Unit = {},
     zone: ZoneId = ZoneId.systemDefault(),
 ) {
     val studied = tally.total > 0

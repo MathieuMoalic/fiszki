@@ -54,6 +54,12 @@ android {
         }
     }
 
+    lint {
+        // SDK 35 is pinned on purpose (AndroidX versions above are capped by it), and the app ships as a
+        // plain APK, never an app bundle, so per-language splits cannot drop the forced French locale.
+        disable += setOf("OldTargetApi", "GradleDependency", "AppBundleLocaleChanges")
+    }
+
     packaging {
         resources.excludes += setOf("/META-INF/{AL2.0,LGPL2.1}", "/META-INF/LICENSE*", "/META-INF/NOTICE*")
     }
