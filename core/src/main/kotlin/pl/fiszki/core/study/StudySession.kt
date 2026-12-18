@@ -4,6 +4,9 @@ import pl.fiszki.core.fsrs.FsrsParameters
 import pl.fiszki.core.fsrs.FsrsReview
 import pl.fiszki.core.fsrs.FsrsScheduler
 import pl.fiszki.core.model.Card
+import pl.fiszki.core.model.CardStatus
+import pl.fiszki.core.model.Direction
+import pl.fiszki.core.model.StudySettings
 import pl.fiszki.core.model.CardWithWord
 import pl.fiszki.core.model.DeckSelection
 import pl.fiszki.core.model.Rating
@@ -13,6 +16,8 @@ import pl.fiszki.core.ports.Clock
 import pl.fiszki.core.ports.ReviewLogRepository
 import pl.fiszki.core.ports.SettingsRepository
 import pl.fiszki.core.ports.TransactionRunner
+import pl.fiszki.core.stats.StatsCalculator
+import pl.fiszki.core.time.StudyDay
 
 /**
  * One review session over [selection]. Every rating is written immediately (card(s) + log in one
@@ -32,29 +37,159 @@ class StudySession(
     private val handover: HandoverPolicy = HandoverPolicy(),
     private val schedulerFactory: (desiredRetention: Double) -> FsrsScheduler = { FsrsScheduler(FsrsParameters(desiredRetention = it)) },
 ) {
+    private val undoStack = ArrayDeque<UndoEntry>()
+
+    /** Set by [undo] so the restored card is shown next even if the queue order would put it later. */
+    private var pinnedCardId: Long? = null
+
     /** The card to show now, or [NextCard.Finished]. Also used for the progress counters. */
-    suspend fun next(): NextCard = TODO("core agent")
+    suspend fun next(): NextCard {
+        val context = loadContext()
+        val queue = pinFirst(context.queue)
+        val first = queue.items.firstOrNull()
+            ?: return NextCard.Finished(context.today, queue.nextLearningDue?.takeIf { it < context.dayEnd })
+        val scheduler = schedulerFactory(context.settings.desiredRetention)
+        return NextCard.Show(
+            item = first,
+            previews = scheduler.preview(first.card, context.now),
+            remaining = queue,
+            today = context.today,
+        )
+    }
 
     /** Today's counters and queue for the current selection, without starting anything (home screen). */
-    suspend fun overview(): SessionOverview = TODO("core agent")
+    suspend fun overview(): SessionOverview {
+        val context = loadContext()
+        return SessionOverview(
+            queue = context.queue,
+            today = context.today,
+            streakDays = streak(context),
+        )
+    }
 
     /**
      * Rates [cardId] (which must be the card [next] returned), applies FSRS and the handover, stores
      * the card(s) and the log atomically, and pushes an undo entry.
+     *
+     * @throws IllegalStateException when the card no longer exists or is not ACTIVE (e.g. merged away).
      */
-    suspend fun rate(cardId: Long, rating: Rating, durationMs: Long): RateOutcome = TODO("core agent")
+    suspend fun rate(cardId: Long, rating: Rating, durationMs: Long): RateOutcome {
+        val now = clock.nowMillis()
+        val studySettings = settings.getStudySettings()
+        val scheduler = schedulerFactory(studySettings.desiredRetention)
+        val outcome = transactions.inTransaction {
+            val card = checkNotNull(cards.getCard(cardId)) { "card $cardId not found" }
+            check(card.status == CardStatus.ACTIVE) { "card $cardId is ${card.status}, not ACTIVE" }
+            val sibling = cards.getCard(card.wordId, card.direction.other())
+            val review = scheduler.review(card, rating, now)
+            val handed = handover.apply(review, sibling, studySettings.handoverDays, now)
+            cards.update(handed.reviewed)
+            handed.sibling?.let { cards.update(it) }
+            val log = ReviewLog(
+                cardId = card.id,
+                rating = rating,
+                reviewedAt = now,
+                elapsedDays = review.elapsedDays,
+                scheduledDays = review.scheduledDays,
+                stateBefore = review.stateBefore,
+                stabilityAfter = handed.reviewed.stability ?: 0.0,
+                difficultyAfter = handed.reviewed.difficulty ?: 0.0,
+                durationMs = durationMs.coerceAtLeast(0),
+            )
+            val logId = logs.insert(log)
+            RateOutcome(handed.reviewed, log.copy(id = logId), handed.event) to
+                UndoEntry(card, if (handed.sibling != null) sibling else null, logId)
+        }
+        undoStack.addLast(outcome.second)
+        while (undoStack.size > MAX_UNDO) undoStack.removeFirst()
+        pinnedCardId = null
+        return outcome.first
+    }
 
-    val canUndo: Boolean get() = TODO("core agent")
+    val canUndo: Boolean get() = undoStack.isNotEmpty()
 
-    /** Restores the cards touched by the last rating and deletes its log; returns the card to show again. */
-    suspend fun undo(): CardWithWord? = TODO("core agent")
+    /**
+     * Restores the cards touched by the last rating and deletes its log; returns the card to show again.
+     * Returns null when there is nothing to undo or the card has disappeared since (merged, deleted).
+     */
+    suspend fun undo(): CardWithWord? {
+        val entry = undoStack.removeLastOrNull() ?: return null
+        val restored = transactions.inTransaction {
+            val current = cards.getCard(entry.cardBefore.id) ?: return@inTransaction null
+            if (current.wordId != entry.cardBefore.wordId) return@inTransaction null
+            cards.update(entry.cardBefore)
+            entry.siblingBefore?.let { before ->
+                if (cards.getCard(before.id)?.wordId == before.wordId) cards.update(before)
+            }
+            logs.delete(entry.logId)
+            cards.getCardWithWord(entry.cardBefore.id)
+        }
+        pinnedCardId = restored?.card?.id
+        return restored
+    }
+
+    private suspend fun loadContext(): Context {
+        val now = clock.nowMillis()
+        val studySettings = settings.getStudySettings()
+        val zone = clock.zone()
+        val dayStart = StudyDay.startMillis(now, zone, studySettings.dayStartHour)
+        val dayEnd = StudyDay.endMillis(now, zone, studySettings.dayStartHour)
+        val today = TodayCounts(
+            newIntroduced = logs.countNewIntroducedSince(dayStart),
+            reviewsDone = logs.countReviewsSince(dayStart),
+            totalReviews = logs.getSince(dayStart).size,
+        )
+        val queue = queueBuilder.build(cards.getActiveCards(selection), now, dayEnd, studySettings, today)
+        return Context(now, dayStart, dayEnd, studySettings, today, queue)
+    }
+
+    private fun pinFirst(queue: DailyQueue): DailyQueue {
+        val pinned = pinnedCardId ?: return queue
+        val index = queue.items.indexOfFirst { it.card.id == pinned }
+        if (index <= 0) return queue
+        val items = queue.items.toMutableList()
+        items.add(0, items.removeAt(index))
+        return queue.copy(items = items)
+    }
+
+    /** Looks back in growing windows so a long streak never needs the whole log history at once. */
+    private suspend fun streak(context: Context): Int {
+        val calculator = StatsCalculator()
+        val zone = clock.zone()
+        var windowDays = 64L
+        while (true) {
+            val from = context.dayStart - windowDays * DAY_MILLIS
+            val recent = logs.getSince(from)
+            val days = calculator.streak(recent, context.now, zone, context.settings.dayStartHour)
+            if (days < windowDays - 1 || windowDays > MAX_STREAK_WINDOW_DAYS) return days
+            windowDays *= 4
+        }
+    }
+
+    private data class Context(
+        val now: Long,
+        val dayStart: Long,
+        val dayEnd: Long,
+        val settings: StudySettings,
+        val today: TodayCounts,
+        val queue: DailyQueue,
+    )
+
+    private companion object {
+        const val MAX_UNDO = 100
+        const val DAY_MILLIS = 86_400_000L
+        const val MAX_STREAK_WINDOW_DAYS = 40_000L
+    }
 }
+
+private fun Direction.other(): Direction = if (this == Direction.PL_FR) Direction.FR_PL else Direction.PL_FR
 
 sealed interface NextCard {
     data class Show(
         val item: CardWithWord,
         /** Result of each rating, for the interval under each button. */
         val previews: Map<Rating, FsrsReview>,
+        /** Today's queue for the selection, [item] included (it is the first entry). */
         val remaining: DailyQueue,
         val today: TodayCounts,
     ) : NextCard
