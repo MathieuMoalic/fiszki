@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ai_error_no_key">Aucune clé API : ajoutez-la dans Réglages › IA.</string>
+    <string name="ai_error_unauthorized">Clé API refusée (401). Vérifiez-la dans les réglages.</string>
+    <string name="ai_error_rate_limited">Trop de requêtes (429). Réessayez dans un instant.</string>
+    <string name="ai_error_rate_limited_seconds">Trop de requêtes (429). Réessayez dans %1$d s.</string>
+    <string name="ai_error_model_not_found">Modèle « %1$s » introuvable chez ce fournisseur. Vérifiez l’identifiant du modèle.</string>
+    <string name="ai_error_network">Impossible de joindre le serveur. Vérifiez la connexion et l’URL de base.</string>
+    <string name="ai_error_timeout">Le serveur a mis trop de temps à répondre. Réessayez.</string>
+    <string name="ai_error_server">Erreur du serveur (%1$d). Réessayez plus tard.</string>
+    <string name="ai_error_server_detail">Erreur du serveur (%1$d) : %2$s</string>
+    <string name="ai_error_bad_response">Réponse inattendue du modèle. Réessayez ou choisissez un autre modèle.</string>
+    <string name="ai_error_invalid_base_url">URL de base invalide : elle doit commencer par https:// ou http://.</string>
+</resources>

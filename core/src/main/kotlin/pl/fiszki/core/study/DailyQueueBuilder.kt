@@ -1,6 +1,8 @@
 package pl.fiszki.core.study
 
+import pl.fiszki.core.model.CardStatus
 import pl.fiszki.core.model.CardWithWord
+import pl.fiszki.core.model.FsrsState
 import pl.fiszki.core.model.StudySettings
 
 /** What has already been done in the current study day, from the review logs. */
@@ -31,7 +33,33 @@ class DailyQueueBuilder(private val learnAheadMillis: Long = DEFAULT_LEARN_AHEAD
         dayEndMillis: Long,
         settings: StudySettings,
         today: TodayCounts,
-    ): DailyQueue = TODO("core agent")
+    ): DailyQueue {
+        val unique = LinkedHashMap<Long, CardWithWord>()
+        for (item in cards) {
+            if (item.card.status == CardStatus.ACTIVE) unique.putIfAbsent(item.card.id, item)
+        }
+        val byDue = compareBy<CardWithWord>({ it.card.due }, { it.card.id })
+        val learning = unique.values.filter { it.card.state == FsrsState.LEARNING || it.card.state == FsrsState.RELEARNING }
+        val learningNow = learning.filter { it.card.due <= nowMillis }.sortedWith(byDue)
+        val reviewLimit = (settings.reviewCap - today.reviewsDone).coerceAtLeast(0)
+        val reviews = unique.values
+            .filter { it.card.state == FsrsState.REVIEW && it.card.due < dayEndMillis }
+            .sortedWith(byDue)
+            .take(reviewLimit)
+        val (handoverNew, plainNew) = unique.values.filter { it.card.state == FsrsState.NEW }.partition { it.card.activatedByHandover }
+        val newLimit = (settings.newPerDay - today.newIntroduced).coerceAtLeast(0)
+        val news = handoverNew.sortedWith(byDue) + plainNew.sortedWith(byDue).take(newLimit)
+        val aheadLimit = nowMillis + learnAheadMillis
+        val learningAhead = learning.filter { it.card.due in (nowMillis + 1)..aheadLimit }.sortedWith(byDue)
+        val nextLearningDue = learning.filter { it.card.due > aheadLimit }.minOfOrNull { it.card.due }
+        return DailyQueue(
+            items = learningNow + reviews + news + learningAhead,
+            learningCount = learningNow.size + learningAhead.size,
+            reviewCount = reviews.size,
+            newCount = news.size,
+            nextLearningDue = nextLearningDue,
+        )
+    }
 
     companion object {
         const val DEFAULT_LEARN_AHEAD_MILLIS: Long = 20 * 60 * 1000L

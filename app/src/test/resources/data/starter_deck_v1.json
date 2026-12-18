@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "decks": [
+    {"id": "travail", "name": "Travail & bureau"},
+    {"id": "quotidien", "name": "Vie quotidienne"}
+  ],
+  "words": [
+    {"key": "praca", "pl": "praca", "fr": "le travail", "kind": "NOUN", "gender": "F", "plPerfective": null,
+     "examplePl": "Lubię swoją pracę.", "exampleFr": "J'aime mon travail.", "note": null, "decks": ["travail"]},
+    {"key": "biuro", "pl": "biuro", "fr": "le bureau", "kind": "NOUN", "gender": "N", "plPerfective": null,
+     "examplePl": "Biuro jest zamknięte.", "exampleFr": "Le bureau est fermé.", "note": null, "decks": ["travail"]},
+    {"key": "robić", "pl": "robić", "fr": "faire", "kind": "VERB", "gender": null, "plPerfective": "zrobić",
+     "examplePl": "Co dziś robisz?", "exampleFr": "Que fais-tu aujourd'hui ?", "note": null, "decks": ["travail", "quotidien"]},
+    {"key": "kawa", "pl": "kawa", "fr": "le café", "kind": "NOUN", "gender": "F", "plPerfective": null,
+     "examplePl": "Piję kawę rano.", "exampleFr": "Je bois du café le matin.", "note": null, "decks": ["quotidien", "travail"]},
+    {"key": "dzień dobry", "pl": "dzień dobry", "fr": "bonjour", "kind": "PHRASE", "gender": null, "plPerfective": null,
+     "examplePl": "Dzień dobry, pani Anno!", "exampleFr": "Bonjour, madame Anna !", "note": "formel", "decks": ["quotidien"]},
+    {"key": "zmęczony", "pl": "zmęczony", "fr": "fatigué", "kind": "ADJ", "gender": null, "plPerfective": null,
+     "examplePl": "Jestem zmęczony.", "exampleFr": "Je suis fatigué.", "note": null, "decks": ["quotidien"]}
+  ]
+}

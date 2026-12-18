@@ -5,5 +5,5 @@ import pl.fiszki.core.ports.Speaker
 
 /** Android TextToSpeech adapter for [Speaker] (pl-PL, lazy init, never crashes). */
 class TtsModule(private val context: Context) {
-    val speaker: Speaker by lazy { TODO("tts agent: AndroidSpeaker") }
+    val speaker: Speaker by lazy { AndroidSpeaker(AndroidTtsEngine.Factory(context.applicationContext)) }
 }
