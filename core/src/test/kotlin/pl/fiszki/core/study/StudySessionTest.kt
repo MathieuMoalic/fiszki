@@ -103,6 +103,7 @@ class StudySessionTest {
         val id = addWord("kot", "le chat")
         val s = session()
         s.rateShown(Rating.GOOD)
+        clock.now = card(id, Direction.PL_FR).due
         assertNull(s.rateShown(Rating.GOOD).event, "1-3 day interval does not hand over")
         val pl = card(id, Direction.PL_FR)
         assertEquals(FsrsState.REVIEW, pl.state)
@@ -275,11 +276,18 @@ class StudySessionTest {
         addWord("dom", "la maison")
         val s = session()
         s.rateShown(Rating.GOOD)
-        val step1 = s.show()
-        assertEquals(Direction.PL_FR, step1.item.card.direction, "the 10 minute step is inside the learn-ahead window")
-        val noAhead = StudySession(DeckSelection.All, store.cards, store.logs, store.settings, store.transactions, clock, DailyQueueBuilder(learnAheadMillis = 0))
-        val done = assertIs<NextCard.Finished>(noAhead.next())
+        val done = assertIs<NextCard.Finished>(s.next(), "the 10 minute step is not shown a minute later")
         assertEquals(clock.now + 10 * 60_000L, done.nextDue)
+    }
+
+    @Test
+    fun `a card on its 1 minute step comes back at once when nothing else is left`() = runTest {
+        addWord("dom", "la maison")
+        val s = session()
+        s.rateShown(Rating.AGAIN)
+        assertEquals("dom", s.show().item.word.pl)
+        val noAhead = StudySession(DeckSelection.All, store.cards, store.logs, store.settings, store.transactions, clock, DailyQueueBuilder(learnAheadMillis = 0))
+        assertEquals(clock.now + 60_000L, assertIs<NextCard.Finished>(noAhead.next()).nextDue)
     }
 
     @Test
@@ -346,6 +354,7 @@ class StudySessionTest {
         val o = s.overview()
         assertEquals(1, o.streakDays)
         assertEquals(1, o.today.totalReviews)
-        assertEquals(2, o.queue.size)
+        assertEquals(1, o.queue.size, "the rated card waits for its 10 minute step")
+        assertEquals(clock.now + 10 * 60_000L, o.queue.nextLearningDue)
     }
 }

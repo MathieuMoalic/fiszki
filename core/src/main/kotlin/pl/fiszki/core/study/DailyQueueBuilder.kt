@@ -62,7 +62,12 @@ class DailyQueueBuilder(private val learnAheadMillis: Long = DEFAULT_LEARN_AHEAD
     }
 
     companion object {
-        const val DEFAULT_LEARN_AHEAD_MILLIS: Long = 20 * 60 * 1000L
+        /**
+         * The shortest learning step (1 min). A longer window would show a card on its 10 minute step
+         * a minute after it was rated whenever the queue runs short, and FSRS would then graduate it
+         * on a rating that tested nothing.
+         */
+        const val DEFAULT_LEARN_AHEAD_MILLIS: Long = 60 * 1000L
     }
 }
 

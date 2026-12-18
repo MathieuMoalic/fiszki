@@ -39,7 +39,7 @@ class DailyQueueBuilderTest {
                 card(4, FsrsState.RELEARNING, now - 2 * minute),
                 card(5, FsrsState.REVIEW, now - 3 * 86_400_000L),
                 card(6, FsrsState.NEW, now, handover = true),
-                card(7, FsrsState.LEARNING, now + 5 * minute),
+                card(7, FsrsState.LEARNING, now + minute / 2),
                 card(8, FsrsState.LEARNING, now + 30 * minute),
                 card(9, FsrsState.REVIEW, dayEnd),
                 card(10, FsrsState.NEW, now - 5),
@@ -94,9 +94,9 @@ class DailyQueueBuilderTest {
 
     @Test
     fun `nothing within learn ahead gives the next due`() {
-        val q = build(listOf(card(1, FsrsState.LEARNING, now + 21 * minute)))
+        val q = build(listOf(card(1, FsrsState.LEARNING, now + 2 * minute)))
         assertTrue(q.isEmpty)
-        assertEquals(now + 21 * minute, q.nextLearningDue)
+        assertEquals(now + 2 * minute, q.nextLearningDue)
         assertNull(build(emptyList()).nextLearningDue)
     }
 

@@ -190,7 +190,7 @@ flowchart TD
     B --> D["2. REVIEW due before end of study day, by due<br/>≤ reviewCap − reviews done today"]
     B --> E["3. handover-born NEW cards (no limit)"]
     B --> F["4. NEW cards by due, id<br/>≤ newPerDay − new introduced today"]
-    B --> G["5. (RE)LEARNING due within 20 min learn-ahead<br/>only when nothing else is left"]
+    B --> G["5. (RE)LEARNING due within the 1 min learn-ahead<br/>only when nothing else is left"]
     C & D & E & F & G --> Q[queue]
 ```
 
