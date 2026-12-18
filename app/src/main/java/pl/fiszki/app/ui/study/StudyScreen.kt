@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
@@ -152,6 +153,7 @@ fun StudyScreenContent(state: StudyUiState, actions: StudyActions) {
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.surface),
             )
         },
+        bottomBar = { if (reviewing != null) ReviewActionBar(reviewing, state.busy, actions) },
         snackbarHost = { SnackbarHost(snackbarHostState) },
     ) { padding ->
         Column(Modifier.fillMaxSize().padding(padding)) {
@@ -226,16 +228,25 @@ private fun ReviewingPane(reviewing: StudyContent.Reviewing, state: StudyUiState
                 onSpeak = actions.onSpeak,
             )
         }
-        if (reviewing.revealed) {
-            RatingBar(intervals = reviewing.intervals, enabled = !state.busy, onRate = actions.onRate)
-        } else {
-            Button(
-                onClick = actions.onReveal,
-                enabled = !state.busy,
-                modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp),
-                shape = MaterialTheme.shapes.medium,
-            ) {
-                Text(stringResource(R.string.study_show_answer), style = MaterialTheme.typography.titleMedium)
+    }
+}
+
+// In the Scaffold's bottom bar rather than the content, so snackbars stack above the buttons instead of covering them.
+@Composable
+private fun ReviewActionBar(reviewing: StudyContent.Reviewing, busy: Boolean, actions: StudyActions) {
+    Box(Modifier.fillMaxWidth().navigationBarsPadding(), contentAlignment = Alignment.Center) {
+        Box(Modifier.widthIn(max = 640.dp).fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 12.dp)) {
+            if (reviewing.revealed) {
+                RatingBar(intervals = reviewing.intervals, enabled = !busy, onRate = actions.onRate)
+            } else {
+                Button(
+                    onClick = actions.onReveal,
+                    enabled = !busy,
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp),
+                    shape = MaterialTheme.shapes.medium,
+                ) {
+                    Text(stringResource(R.string.study_show_answer), style = MaterialTheme.typography.titleMedium)
+                }
             }
         }
     }

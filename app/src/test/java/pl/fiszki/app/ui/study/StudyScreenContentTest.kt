@@ -13,6 +13,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import kotlin.test.assertEquals
+import kotlin.test.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -209,6 +210,22 @@ class StudyScreenContentTest {
         compose.onNodeWithText("kawał").assertIsDisplayed()
         compose.onNodeWithText("Enregistrer dans la note").performClick()
         assertEquals(1, saved)
+    }
+
+    @Test
+    fun aHandoverMessageNeverCoversTheRatingButtons() {
+        setContent(
+            StudyUiState(
+                content = reviewing(Samples.card(1, Samples.kawa), revealed = true),
+                message = StudyMessage.HandedOver("kawa"),
+            ),
+        )
+        val snackbar = compose.onNodeWithText("Bravo\u202F! «\u00A0kawa\u00A0» passe en FR → PL").assertIsDisplayed()
+            .fetchSemanticsNode().boundsInRoot
+        listOf("Encore", "Difficile", "Bien", "Facile").forEach { label ->
+            val button = compose.onNodeWithText(label).assertIsDisplayed().fetchSemanticsNode().boundsInRoot
+            assertTrue(snackbar.bottom <= button.top, "snackbar $snackbar overlaps « $label » $button")
+        }
     }
 
     @Test

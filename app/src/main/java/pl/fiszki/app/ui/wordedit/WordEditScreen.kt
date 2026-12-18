@@ -64,6 +64,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.toRoute
 import pl.fiszki.app.R
+import pl.fiszki.app.ui.common.SnackbarClearance
 import pl.fiszki.app.ui.common.fiszkiViewModel
 import pl.fiszki.app.ui.duplicates.nearReasonsText
 import pl.fiszki.app.ui.generate.aiErrorText
@@ -472,7 +473,7 @@ private fun WordForm(state: WordEditUiState, actions: WordEditActions, modifier:
                 Text(stringResource(R.string.common_save))
             }
         }
-        Spacer(Modifier.height(24.dp))
+        Spacer(Modifier.height(SnackbarClearance))
     }
 }
 

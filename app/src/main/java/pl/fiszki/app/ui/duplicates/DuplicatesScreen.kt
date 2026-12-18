@@ -48,6 +48,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import pl.fiszki.app.R
+import pl.fiszki.app.ui.common.SnackbarClearance
 import pl.fiszki.app.ui.common.fiszkiViewModel
 import pl.fiszki.app.ui.theme.fiszki
 import pl.fiszki.app.ui.words.GenderChip
@@ -138,7 +139,7 @@ fun DuplicatesContent(
             }
             else -> LazyColumn(
                 modifier = Modifier.fillMaxSize().padding(padding).testTag("duplicates_list"),
-                contentPadding = PaddingValues(16.dp),
+                contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 16.dp, bottom = SnackbarClearance),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 item {
