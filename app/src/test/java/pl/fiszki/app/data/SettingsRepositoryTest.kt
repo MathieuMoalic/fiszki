@@ -35,6 +35,17 @@ class SettingsRepositoryTest {
     }
 
     @Test
+    fun keystoreWorkStaysOffTheCallersThread() {
+        val caller = Thread.currentThread()
+        kotlinx.coroutines.runBlocking {
+            repo.setApiKey("sk-test-1")
+            assertEquals("sk-test-1", repo.getApiKey())
+        }
+        assertEquals(2, h.cipher.threads.size)
+        assertTrue("encrypt and decrypt never run on the caller (the main thread in the app)", h.cipher.threads.none { it == caller })
+    }
+
+    @Test
     fun studySettingsUpdateAndEmit() = runTest {
         repo.studySettings.test {
             assertEquals(StudySettings(), awaitItem())

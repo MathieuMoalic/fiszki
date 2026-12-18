@@ -18,7 +18,8 @@ class AiErrorMessagesTest {
         val errors = listOf(
             AiError.NoApiKey, AiError.Unauthorized, AiError.RateLimited(), AiError.ModelNotFound("m"),
             AiError.Network(), AiError.Timeout, AiError.Server(500), AiError.BadResponse(), AiError.InvalidBaseUrl,
-            AiError.InvalidApiKey, AiError.EndpointNotFound, AiError.CleartextBlocked,
+            AiError.InvalidApiKey, AiError.EndpointNotFound, AiError.CleartextBlocked, AiError.Forbidden,
+            AiError.InsufficientCredits,
         )
         val messages = errors.map { it.message(resources) }
 
@@ -30,7 +31,11 @@ class AiErrorMessagesTest {
     fun detailsAreFormattedIn() {
         assertEquals("Trop de requêtes (429). Réessayez dans 30 s.", AiError.RateLimited(30).message(resources))
         assertTrue(AiError.ModelNotFound("openai/gpt-x").message(resources).contains("« openai/gpt-x »"))
-        assertEquals("Erreur du serveur (502) : Upstream down", AiError.Server(502, "Upstream down").message(resources))
+        assertEquals(
+            "Erreur du serveur (502). Réessayez plus tard.\nDétail du fournisseur : Upstream down",
+            AiError.Server(502, "Upstream down").message(resources),
+        )
+        assertTrue("403 does not speak of 401", !AiError.Forbidden.message(resources).contains("401"))
         assertEquals("Erreur du serveur (500). Réessayez plus tard.", AiError.Server(500, " ").message(resources))
     }
 }

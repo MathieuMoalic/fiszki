@@ -6,7 +6,10 @@ import java.net.SocketTimeoutException
 import java.net.UnknownServiceException
 import java.util.concurrent.ConcurrentHashMap
 import kotlin.coroutines.resumeWithException
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.suspendCancellableCoroutine
+import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
@@ -67,6 +70,8 @@ data class Completion(
 class ChatCompletionsClient(
     private val http: OkHttpClient,
     private val json: Json = AiJson.json,
+    /** Request building and parsing a long answer stay off the caller's (often main) thread. */
+    private val dispatcher: CoroutineDispatcher = Dispatchers.Default,
 ) {
     /**
      * Providers that rejected `response_format` or `temperature` with a 400 for a given base URL and model;
@@ -80,7 +85,16 @@ class ChatCompletionsClient(
      */
     private val completionTokens = ConcurrentHashMap.newKeySet<String>()
 
-    suspend fun complete(config: AiConfig, messages: List<ChatMessage>, options: ChatOptions): AiResult<Completion> {
+    /** Output-token limits providers stated in a 400 ("at most 4096"), per base URL and model. */
+    private val tokenCaps = ConcurrentHashMap<String, Int>()
+
+    /** Providers that rejected the token parameter without saying what they accept; it is left out. */
+    private val noTokenLimit = ConcurrentHashMap.newKeySet<String>()
+
+    suspend fun complete(config: AiConfig, messages: List<ChatMessage>, options: ChatOptions): AiResult<Completion> =
+        withContext(dispatcher) { completeHere(config, messages, options) }
+
+    private suspend fun completeHere(config: AiConfig, messages: List<ChatMessage>, options: ChatOptions): AiResult<Completion> {
         val apiKey = ApiKeys.clean(config.apiKey)
         if (apiKey.isEmpty()) return AiResult.Failure(AiError.NoApiKey)
         if (!ApiKeys.isValid(apiKey)) return AiResult.Failure(AiError.InvalidApiKey)
@@ -90,21 +104,48 @@ class ChatCompletionsClient(
         val hasOptional = options.jsonMode || options.temperature != null
 
         var includeOptional = providerKey !in plainOnly
-        var attempt = send(url, apiKey, model, messages, options, includeOptional, providerKey in completionTokens)
+        fun tokens(): TokenLimit = when {
+            providerKey in noTokenLimit -> TokenLimit.None
+            else -> TokenLimit.Value(
+                name = if (providerKey in completionTokens) "max_completion_tokens" else "max_tokens",
+                value = tokenCaps[providerKey]?.let { minOf(it, options.maxTokens) } ?: options.maxTokens,
+            )
+        }
+        var limit = tokens()
+        var attempt = send(url, apiKey, model, messages, options, includeOptional, limit)
         repeat(MAX_RETRIES) {
             if (attempt !is Attempt.Rejected) return attempt.toResult(model)
             val rejected = attempt as Attempt.Rejected
+            val sent = limit as? TokenLimit.Value
+            val statedCap = rejected.statedTokenCap()
             when {
-                rejected.mentions(MAX_TOKENS_HINT) && providerKey !in completionTokens -> completionTokens += providerKey
+                sent != null && statedCap != null && statedCap < sent.value -> tokenCaps[providerKey] = statedCap
+                sent != null && rejected.mentions(UNSUPPORTED_MAX_TOKENS_HINT) && providerKey !in completionTokens ->
+                    completionTokens += providerKey
+                sent != null && rejected.mentions(MAX_TOKENS_HINT) && !rejected.mentions(OPTIONAL_PARAMETER_HINT) ->
+                    noTokenLimit += providerKey
                 includeOptional && hasOptional && rejected.mentions(OPTIONAL_PARAMETER_HINT) -> {
                     plainOnly += providerKey
                     includeOptional = false
                 }
                 else -> return attempt.toResult(model)
             }
-            attempt = send(url, apiKey, model, messages, options, includeOptional, providerKey in completionTokens)
+            limit = tokens()
+            attempt = send(url, apiKey, model, messages, options, includeOptional, limit)
         }
         return attempt.toResult(model)
+    }
+
+    private sealed interface TokenLimit {
+        data object None : TokenLimit
+        data class Value(val name: String, val value: Int) : TokenLimit
+    }
+
+    /** The output limit a "too large" answer states, e.g. "supports at most 4096" or "9250 > 8192". */
+    private fun Attempt.Rejected.statedTokenCap(): Int? {
+        if (code != 400 && code != 422 || message == null || !MAX_TOKENS_HINT.containsMatchIn(message)) return null
+        return TOKEN_CAP_PATTERNS.firstNotNullOfOrNull { it.find(message)?.groupValues?.get(1)?.toIntOrNull() }
+            ?.takeIf { it >= MIN_TOKEN_CAP }
     }
 
     private sealed interface Attempt {
@@ -129,7 +170,7 @@ class ChatCompletionsClient(
         messages: List<ChatMessage>,
         options: ChatOptions,
         includeOptional: Boolean,
-        useCompletionTokens: Boolean,
+        limit: TokenLimit,
     ): Attempt {
         val body = buildJsonObject {
             put("model", model)
@@ -141,7 +182,7 @@ class ChatCompletionsClient(
                     }
                 }
             }
-            put(if (useCompletionTokens) "max_completion_tokens" else "max_tokens", options.maxTokens)
+            if (limit is TokenLimit.Value) put(limit.name, limit.value)
             if (includeOptional) {
                 options.temperature?.let { put("temperature", it) }
                 if (options.jsonMode) putJsonObject("response_format") { put("type", "json_object") }
@@ -254,7 +295,9 @@ class ChatCompletionsClient(
     }
 
     private fun httpError(code: Int, message: String?, model: String, retryAfterSeconds: Long?): AiError = when {
-        code == 401 || code == 403 -> AiError.Unauthorized
+        code == 401 -> AiError.Unauthorized
+        code == 402 -> AiError.InsufficientCredits
+        code == 403 -> AiError.Forbidden
         code == 429 -> AiError.RateLimited(retryAfterSeconds)
         (code == 400 || code == 404 || code == 422) && message != null && MODEL_NOT_FOUND_HINT.containsMatchIn(message) ->
             AiError.ModelNotFound(model)
@@ -270,7 +313,17 @@ class ChatCompletionsClient(
         private val JSON_MEDIA_TYPE = "application/json; charset=utf-8".toMediaType()
         private val OPTIONAL_PARAMETER_HINT =
             Regex("response_format|json_object|json mode|json_schema|temperature", RegexOption.IGNORE_CASE)
-        private val MAX_TOKENS_HINT = Regex("max_tokens|max_completion_tokens", RegexOption.IGNORE_CASE)
+        private val MAX_TOKENS_HINT = Regex("max_tokens|max_completion_tokens|max_output_tokens|completion tokens|output tokens", RegexOption.IGNORE_CASE)
+        private val UNSUPPORTED_MAX_TOKENS_HINT = Regex(
+            "unsupported parameter.{0,40}max_tokens|max_tokens.{0,60}not supported|use .{0,3}max_completion_tokens",
+            RegexOption.IGNORE_CASE,
+        )
+        private val TOKEN_CAP_PATTERNS = listOf(
+            Regex("at most (\\d+)", RegexOption.IGNORE_CASE),
+            Regex("\\d+\\s*>\\s*(\\d+)"),
+            Regex("(?:maximum|max|limit)[^0-9]{0,40}?(?:is|of|:)?\\s*(\\d{3,})", RegexOption.IGNORE_CASE),
+        )
+        private const val MIN_TOKEN_CAP = 256
         private val MODEL_NOT_FOUND_HINT = Regex(
             "invalid model|unknown model|model.{0,40}(not found|does not exist|not exist|not a valid|not supported|unavailable)|" +
                 "not a valid model|no endpoints found|no such model|model_not_found",

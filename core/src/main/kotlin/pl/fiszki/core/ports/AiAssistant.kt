@@ -37,8 +37,14 @@ sealed interface AiError {
     /** No API key stored. */
     data object NoApiKey : AiError
 
-    /** 401/403: key rejected. */
+    /** 401: key rejected. */
     data object Unauthorized : AiError
+
+    /** 403: the key may not use this model, or the provider's moderation refused the request. */
+    data object Forbidden : AiError
+
+    /** 402: the provider account has no credit left for this request. */
+    data object InsufficientCredits : AiError
 
     /** The stored key holds characters no HTTP header can carry (e.g. pasted with a zero-width space). */
     data object InvalidApiKey : AiError

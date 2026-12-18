@@ -21,7 +21,7 @@ class OpenAiCompatibleAssistant(
         val count = request.count.coerceIn(1, 50)
         return ask(
             AiPrompts.generateCards(request.copy(count = count)),
-            ChatOptions(jsonMode = true, maxTokens = (count * 350 + THINKING_ALLOWANCE).coerceAtMost(24_000), temperature = 0.7),
+            ChatOptions(jsonMode = true, maxTokens = generationTokens(count), temperature = 0.7),
         ) { AiResponseParser.parseCards(it, count) }
     }
 
@@ -41,7 +41,9 @@ class OpenAiCompatibleAssistant(
             val result = client.complete(
                 cfg,
                 listOf(ChatMessage.user(AiPrompts.TEST_CONNECTION)),
-                ChatOptions(jsonMode = false, maxTokens = 16 + THINKING_ALLOWANCE, requireContent = false),
+                // As much as a default generation asks for: a model whose output limit is lower then
+                // fails here (or teaches the client its limit) instead of after a green test.
+                ChatOptions(jsonMode = false, maxTokens = generationTokens(DEFAULT_GENERATION_COUNT), requireContent = false),
             )
         ) {
             is AiResult.Success -> AiResult.Success(result.value.model?.takeIf { it.isNotBlank() } ?: cfg.model.trim())
@@ -74,11 +76,14 @@ class OpenAiCompatibleAssistant(
         null
     }
 
-    private companion object {
+    internal companion object {
         /**
          * Models that think before answering (e.g. Claude with adaptive thinking behind LiteLLM) spend
          * hidden tokens out of max_tokens; without this headroom answers come back cut off.
          */
-        const val THINKING_ALLOWANCE = 4000
+        private const val THINKING_ALLOWANCE = 4000
+        const val DEFAULT_GENERATION_COUNT = 15
+
+        fun generationTokens(count: Int): Int = (count * 350 + THINKING_ALLOWANCE).coerceAtMost(24_000)
     }
 }

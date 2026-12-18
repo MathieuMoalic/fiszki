@@ -118,8 +118,10 @@ class TestClock(
 class SoftwareCipher : SecretCipher {
     var key: SecretKey = newKey()
     private val random = SecureRandom()
+    val threads: MutableList<Thread> = java.util.Collections.synchronizedList(mutableListOf())
 
     override fun encrypt(plain: ByteArray): ByteArray {
+        threads += Thread.currentThread()
         val iv = ByteArray(12).also(random::nextBytes)
         val cipher = Cipher.getInstance("AES/GCM/NoPadding")
         cipher.init(Cipher.ENCRYPT_MODE, key, GCMParameterSpec(128, iv))
@@ -127,6 +129,7 @@ class SoftwareCipher : SecretCipher {
     }
 
     override fun decrypt(data: ByteArray): ByteArray {
+        threads += Thread.currentThread()
         val cipher = Cipher.getInstance("AES/GCM/NoPadding")
         cipher.init(Cipher.DECRYPT_MODE, key, GCMParameterSpec(128, data, 0, 12))
         return cipher.doFinal(data, 12, data.size - 12)

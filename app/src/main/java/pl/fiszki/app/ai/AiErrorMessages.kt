@@ -8,6 +8,8 @@ import pl.fiszki.core.ports.AiError
 fun AiError.message(resources: Resources): String = when (this) {
     AiError.NoApiKey -> resources.getString(R.string.ai_error_no_key)
     AiError.Unauthorized -> resources.getString(R.string.ai_error_unauthorized)
+    AiError.Forbidden -> resources.getString(R.string.ai_error_forbidden)
+    AiError.InsufficientCredits -> resources.getString(R.string.ai_error_insufficient_credits)
     is AiError.RateLimited -> retryAfterSeconds?.takeIf { it in 1..3600 }
         ?.let { resources.getString(R.string.ai_error_rate_limited_seconds, it.toInt()) }
         ?: resources.getString(R.string.ai_error_rate_limited)

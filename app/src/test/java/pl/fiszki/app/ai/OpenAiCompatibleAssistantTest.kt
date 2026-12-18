@@ -6,6 +6,7 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.buildJsonArray
 import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.int
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
@@ -185,10 +186,66 @@ class OpenAiCompatibleAssistantTest {
     }
 
     @Test
-    fun forbiddenAlsoMapsToUnauthorized() = runTest {
-        server.enqueue(error(403, "Key disabled"))
+    fun forbiddenHasItsOwnError() = runTest {
+        server.enqueue(error(403, "Input flagged by moderation"))
 
-        assertEquals(AiResult.Failure(AiError.Unauthorized), assistant().exampleSentence(word))
+        assertEquals(AiResult.Failure(AiError.Forbidden), assistant().exampleSentence(word))
+    }
+
+    @Test
+    fun paymentRequiredMeansNoCredit() = runTest {
+        server.enqueue(error(402, "This request requires more credits, or fewer max_tokens. You requested up to 9250 tokens, but can only afford 1200"))
+
+        assertEquals(AiResult.Failure(AiError.InsufficientCredits), assistant().generateCards(GenerateCardsRequest(topic = "la banque")))
+    }
+
+    @Test
+    fun aTooLargeMaxTokensIsLoweredToTheStatedLimitAndRemembered() = runTest {
+        server.enqueue(error(400, "max_tokens is too large: 9250. This model supports at most 4096 completion tokens, whereas you provided 9250."))
+        server.enqueue(completion(cardsJson))
+        server.enqueue(completion("""{"pl": "Robię kawę.", "fr": "Je fais du café."}"""))
+        val assistant = assistant()
+
+        assertTrue(assistant.generateCards(GenerateCardsRequest(topic = "le travail")) is AiResult.Success)
+        assertTrue(assistant.exampleSentence(word) is AiResult.Success)
+
+        val first = server.takeRequest().json()
+        val retry = server.takeRequest().json()
+        val example = server.takeRequest().json()
+        assertEquals(9250, first["max_tokens"]!!.jsonPrimitive.int)
+        assertEquals(4096, retry["max_tokens"]!!.jsonPrimitive.int)
+        assertFalse("too large is not unsupported", retry.containsKey("max_completion_tokens"))
+        assertEquals("4400 is over the remembered limit too", 4096, example["max_tokens"]!!.jsonPrimitive.int)
+    }
+
+    @Test
+    fun anthropicStyleLimitIsUnderstood() = runTest {
+        server.enqueue(error(400, "max_tokens: 9250 > 8192, which is the maximum allowed number of output tokens for claude-3-5-sonnet"))
+        server.enqueue(completion("OK"))
+
+        assertTrue(assistant().testConnection() is AiResult.Success)
+        server.takeRequest()
+        assertEquals(8192, server.takeRequest().json()["max_tokens"]!!.jsonPrimitive.int)
+    }
+
+    @Test
+    fun aTokenComplaintWithoutALimitDropsTheParameter() = runTest {
+        server.enqueue(error(400, "Invalid value for max_tokens"))
+        server.enqueue(completion("OK"))
+
+        assertTrue(assistant().testConnection() is AiResult.Success)
+        server.takeRequest()
+        val retry = server.takeRequest().json()
+        assertFalse(retry.containsKey("max_tokens"))
+        assertFalse(retry.containsKey("max_completion_tokens"))
+    }
+
+    @Test
+    fun connectionTestAsksForAsManyTokensAsADefaultGeneration() = runTest {
+        server.enqueue(completion("OK"))
+        assistant().testConnection()
+        val sent = server.takeRequest().json()["max_tokens"]!!.jsonPrimitive.int
+        assertEquals(OpenAiCompatibleAssistant.generationTokens(GenerateCardsRequest(topic = "x").count), sent)
     }
 
     @Test

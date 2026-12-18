@@ -12,6 +12,9 @@ import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
 import java.io.IOException
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -25,6 +28,8 @@ import pl.fiszki.core.ports.SettingsRepository
 class DataStoreSettingsRepository(
     private val store: DataStore<Preferences>,
     private val cipher: SecretCipher,
+    /** Keystore calls are IPC to a TEE, and the first key generation can take hundreds of ms. */
+    private val cipherDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : SettingsRepository {
 
     private val prefs: Flow<Preferences> = store.data.catch { e ->
@@ -66,7 +71,7 @@ class DataStoreSettingsRepository(
     override suspend fun getApiKey(): String? {
         val encoded = prefs.first()[API_KEY] ?: return null
         return try {
-            String(cipher.decrypt(Base64.decode(encoded, Base64.NO_WRAP)), Charsets.UTF_8)
+            withContext(cipherDispatcher) { String(cipher.decrypt(Base64.decode(encoded, Base64.NO_WRAP)), Charsets.UTF_8) }
         } catch (e: Exception) {
             // The Keystore key can disappear (e.g. after a device restore); the stored value is then
             // useless, so drop it and let the user enter the key again.
@@ -82,7 +87,9 @@ class DataStoreSettingsRepository(
             store.edit { it.remove(API_KEY) }
             return
         }
-        val encoded = Base64.encodeToString(cipher.encrypt(trimmed.toByteArray(Charsets.UTF_8)), Base64.NO_WRAP)
+        val encoded = withContext(cipherDispatcher) {
+            Base64.encodeToString(cipher.encrypt(trimmed.toByteArray(Charsets.UTF_8)), Base64.NO_WRAP)
+        }
         store.edit { it[API_KEY] = encoded }
     }
 
