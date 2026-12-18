@@ -25,6 +25,22 @@ class AiResponseParserTest {
     }
 
     @Test
+    fun verbPairInPlWithThePerfectiveAlsoStatedIsSplitOnce() {
+        val list = cards(
+            """{"cards":[
+              {"pl":"robić / zrobić","fr":"faire","kind":"VERB","plPerfective":"zrobić"},
+              {"pl":"pisać / napisać","fr":"écrire","kind":"VERB","plPerfective":"przeczytać"},
+              {"pl":"brać / wziąć / zabrać","fr":"prendre","kind":"VERB"},
+              {"pl":"mówić","fr":"dire","kind":"VERB","plPerfective":"powiedzieć / rzec"}
+            ]}""",
+        )
+
+        val robic = list.single()
+        assertEquals("robić", robic.pl)
+        assertEquals("zrobić", robic.plPerfective)
+    }
+
+    @Test
     fun perfectiveOnlyStaysOnVerbsAndGenderOnlyOnNouns() {
         val list = cards(
             """{"cards":[

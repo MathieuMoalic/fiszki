@@ -9,8 +9,8 @@ import pl.fiszki.core.model.WordKind
  *
  * EXACT: a normalized Polish form of the candidate (pl, and plPerfective for verbs) equals a
  * normalized Polish form of an existing word. Manual add blocks the save; AI/import hide it.
- * NEAR (not exact): the forms are equal after [TextNormalizer.foldedKey], or the French meanings are
- * equal by [TextNormalizer.frenchMeaningKey]. The UI warns "Doublon possible ?" but allows saving.
+ * NEAR (not exact): the forms are equal after [TextNormalizer.foldedKey], or the French glosses share a
+ * meaning by [TextNormalizer.frenchMeaningKeys] ("parler" and "dire, parler"). The UI warns "Doublon possible ?" but allows saving.
  *
  * Holds an index over the words given at construction; [add] grows it so a batch (AI proposals,
  * import) also catches duplicates within itself. Not thread-safe.
@@ -38,7 +38,7 @@ class DuplicateChecker(existing: Collection<Word> = emptyList()) {
         val keys = keysOf(word)
         keys.exact.forEach { byExactForm.getOrPut(it) { LinkedHashSet() }.add(word.id) }
         keys.folded.forEach { byFoldedForm.getOrPut(it) { LinkedHashSet() }.add(word.id) }
-        keys.french?.let { byFrenchKey.getOrPut(it) { LinkedHashSet() }.add(word.id) }
+        keys.french.forEach { byFrenchKey.getOrPut(it) { LinkedHashSet() }.add(word.id) }
     }
 
     /** Drops [wordId] from the index (no-op when absent). */
@@ -47,7 +47,7 @@ class DuplicateChecker(existing: Collection<Word> = emptyList()) {
         val keys = keysOf(old)
         keys.exact.forEach { byExactForm.removeFrom(it, wordId) }
         keys.folded.forEach { byFoldedForm.removeFrom(it, wordId) }
-        keys.french?.let { byFrenchKey.removeFrom(it, wordId) }
+        keys.french.forEach { byFrenchKey.removeFrom(it, wordId) }
     }
 
     /**
@@ -86,7 +86,7 @@ class DuplicateChecker(existing: Collection<Word> = emptyList()) {
                 if (include(id) && id !in exactIds) nearReasons.getOrPut(id) { LinkedHashSet() }.add(NearReason.SAME_WITHOUT_DIACRITICS)
             }
         }
-        keys.french?.let { fr ->
+        keys.french.forEach { fr ->
             byFrenchKey[fr]?.forEach { id ->
                 if (include(id) && id !in exactIds) nearReasons.getOrPut(id) { LinkedHashSet() }.add(NearReason.SAME_FRENCH_MEANING)
             }
@@ -106,14 +106,14 @@ class DuplicateChecker(existing: Collection<Word> = emptyList()) {
         if (set.isEmpty()) remove(key)
     }
 
-    private class Keys(val exact: Set<String>, val folded: Set<String>, val french: String?) {
+    private class Keys(val exact: Set<String>, val folded: Set<String>, val french: Set<String>) {
         companion object {
             fun of(pl: String, plPerfective: String?, fr: String): Keys {
                 val exact = listOfNotNull(pl, plPerfective).map(TextNormalizer::normalize).filter { it.isNotEmpty() }.toSet()
                 return Keys(
                     exact = exact,
                     folded = exact.map(TextNormalizer::stripDiacritics).toSet(),
-                    french = TextNormalizer.frenchMeaningKey(fr).takeIf { it.isNotEmpty() },
+                    french = TextNormalizer.frenchMeaningKeys(fr),
                 )
             }
         }

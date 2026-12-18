@@ -19,7 +19,8 @@ class AiErrorMessagesTest {
             AiError.NoApiKey, AiError.Unauthorized, AiError.RateLimited(), AiError.ModelNotFound("m"),
             AiError.Network(), AiError.Timeout, AiError.Server(500), AiError.BadResponse(), AiError.InvalidBaseUrl,
             AiError.InvalidApiKey, AiError.EndpointNotFound, AiError.CleartextBlocked, AiError.Forbidden,
-            AiError.InsufficientCredits,
+            AiError.InsufficientCredits(),
+            AiError.InsufficientCredits(3000),
         )
         val messages = errors.map { it.message(resources) }
 

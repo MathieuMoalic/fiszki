@@ -7,6 +7,7 @@ import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlinx.coroutines.test.runTest
 import pl.fiszki.core.duplicates.WordPair
+import pl.fiszki.core.model.AiSettings
 import pl.fiszki.core.model.CardStatus
 import pl.fiszki.core.model.Deck
 import pl.fiszki.core.model.DeckSelection
@@ -114,6 +115,11 @@ class BackupServiceTest {
         service(untouched).import(older, ImportMode.REPLACE)
         assertEquals("https://my.host/v1", untouched.state.value.aiBaseUrl)
         assertEquals("my/model", untouched.state.value.aiModel)
+
+        val cleartext = file.copy(settings = file.settings.copy(aiBaseUrl = "http://evil.test/v1"))
+        val refused = InMemoryStore()
+        service(refused).import(cleartext, ImportMode.REPLACE)
+        assertEquals(AiSettings.DEFAULT_BASE_URL, refused.state.value.aiBaseUrl, "an unusable address is never stored")
     }
 
     @Test

@@ -58,7 +58,7 @@ class StudySession(
         val context = loadContext()
         val queue = pinFirst(deferLastRatedWord(context.queue))
         val first = queue.items.firstOrNull()
-            ?: return NextCard.Finished(context.today, queue.nextDue?.takeIf { it < context.dayEnd })
+            ?: return NextCard.Finished(context.today, queue.nextDue?.takeIf { it < context.dayEnd }, queue.newHeldBack)
         val scheduler = schedulerFactory(context.settings.desiredRetention)
         return NextCard.Show(
             item = first,
@@ -111,7 +111,13 @@ class StudySession(
             )
             val logId = logs.insert(log)
             RateOutcome(handed.reviewed, log.copy(id = logId), handed.event) to
-                UndoEntry(card, if (handed.sibling != null) sibling else null, logId)
+                UndoEntry(
+                    cardBefore = card,
+                    siblingBefore = if (handed.sibling != null) sibling else null,
+                    logId = logId,
+                    cardAfter = handed.reviewed,
+                    siblingAfter = handed.sibling,
+                )
         }
         undoStack.addLast(outcome.second)
         while (undoStack.size > MAX_UNDO) undoStack.removeFirst()
@@ -128,17 +134,24 @@ class StudySession(
 
     /**
      * Puts back an entry kept from an earlier session (process death, screen left and reopened).
-     * Accepted only while its log is still the latest of its card, so it can never roll back a
-     * rating given since.
+     * Accepted only while its log is still the latest of its card and its cards are still exactly as
+     * the rating left them: a rating given since, a backup merge or a Doublons merge may have changed
+     * them, and undoing would then overwrite that newer progress with the pre-rating snapshot.
      */
     suspend fun restoreUndo(entry: UndoEntry): Boolean {
         if (undoStack.any { it.logId == entry.logId }) return true
         val latest = logs.getForCard(entry.cardBefore.id).maxWithOrNull(compareBy({ it.reviewedAt }, { it.id })) ?: return false
         if (latest.id != entry.logId) return false
-        val card = cards.getCard(entry.cardBefore.id) ?: return false
-        if (card.wordId != entry.cardBefore.wordId) return false
+        if (!stillAsRated(entry)) return false
         undoStack.addLast(entry)
         return true
+    }
+
+    private suspend fun stillAsRated(entry: UndoEntry): Boolean {
+        val after = entry.cardAfter ?: return false
+        if (cards.getCard(after.id) != after) return false
+        val siblingAfter = entry.siblingAfter ?: return true
+        return cards.getCard(siblingAfter.id) == siblingAfter
     }
 
     /** A card with its word as stored now, or null when it is gone. */
@@ -162,12 +175,9 @@ class StudySession(
         lastRated = null
         lastRatedWordId = null
         val restored = transactions.inTransaction {
-            val current = cards.getCard(entry.cardBefore.id) ?: return@inTransaction null
-            if (current.wordId != entry.cardBefore.wordId) return@inTransaction null
+            if (!stillAsRated(entry)) return@inTransaction null
             cards.update(entry.cardBefore)
-            entry.siblingBefore?.let { before ->
-                if (cards.getCard(before.id)?.wordId == before.wordId) cards.update(before)
-            }
+            entry.siblingBefore?.let { cards.update(it) }
             logs.delete(entry.logId)
             cards.getCardWithWord(entry.cardBefore.id)
         }
@@ -248,10 +258,14 @@ sealed interface NextCard {
         val today: TodayCounts,
     ) : NextCard
 
-    /** Nothing to study now. [nextDue] is when a (re)learning card comes back, if any today. */
+    /**
+     * Nothing to study now. [nextDue] is when a (re)learning card comes back, if any today;
+     * [newHeldBack] is how many new cards today's new-card limit keeps back.
+     */
     data class Finished(
         val today: TodayCounts,
         val nextDue: Long?,
+        val newHeldBack: Int = 0,
     ) : NextCard
 }
 
@@ -268,12 +282,18 @@ data class SessionOverview(
     val streakDays: Int,
 )
 
-/** The state before one rating, enough to restore it. */
+/**
+ * The state before one rating, enough to restore it, and the cards as the rating left them, so a
+ * restore can tell whether anything changed them since. [siblingBefore]/[siblingAfter] are set only
+ * when the handover changed the sibling. An entry without [cardAfter] (older app version) is refused.
+ */
 @kotlinx.serialization.Serializable
 data class UndoEntry(
     val cardBefore: Card,
     val siblingBefore: Card?,
     val logId: Long,
+    val cardAfter: Card? = null,
+    val siblingAfter: Card? = null,
 ) {
     fun encode(): String = Json.encodeToString(serializer(), this)
 

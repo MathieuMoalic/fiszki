@@ -3,6 +3,7 @@ package pl.fiszki.core.backup
 import pl.fiszki.core.duplicates.DuplicateChecker
 import pl.fiszki.core.duplicates.MergePlanner
 import pl.fiszki.core.duplicates.WordPair
+import pl.fiszki.core.model.AiSettings
 import pl.fiszki.core.model.Card
 import pl.fiszki.core.model.CardStatus
 import pl.fiszki.core.model.Deck
@@ -144,17 +145,11 @@ class BackupService(
     private suspend fun restoreAiSettings(s: BackupSettings): Boolean {
         val current = settings.getAiSettings()
         val model = s.aiModel?.trim()?.takeIf { it.isNotEmpty() } ?: current.model
-        val fileUrl = s.aiBaseUrl?.trim()?.takeIf { it.isNotEmpty() }
-        val takeUrl = fileUrl != null && (!current.hasApiKey || sameHost(fileUrl, current.baseUrl))
+        val fileUrl = s.aiBaseUrl?.trim()?.trimEnd('/')?.takeIf { AiSettings.isValidBaseUrl(it) }
+        val takeUrl = fileUrl != null && (!current.hasApiKey || AiSettings.sameHost(fileUrl, current.baseUrl))
         val baseUrl = if (takeUrl) fileUrl!! else current.baseUrl
         if (baseUrl != current.baseUrl || model != current.model) settings.updateAiSettings(baseUrl, model)
         return fileUrl != null && !takeUrl && fileUrl != current.baseUrl
-    }
-
-    private fun sameHost(a: String, b: String): Boolean {
-        fun host(url: String) = runCatching { java.net.URI(url).host?.lowercase() }.getOrNull()
-        val ha = host(a)
-        return ha != null && ha == host(b)
     }
 
     /** For files written before the keys were exported: what the file still holds was seeded at some point. */

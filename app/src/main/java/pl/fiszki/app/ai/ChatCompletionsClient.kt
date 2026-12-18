@@ -51,6 +51,11 @@ data class ChatMessage(val role: String, val content: String) {
 data class ChatOptions(
     val jsonMode: Boolean,
     val maxTokens: Int,
+    /**
+     * The smallest output budget this request is still worth sending with. A provider that says the
+     * balance only covers fewer tokens than [maxTokens] gets one retry with that budget if it is at least this.
+     */
+    val minTokens: Int = maxTokens,
     val temperature: Double? = null,
     /** False when any 2xx answer will do, even with no text (the connection test). */
     val requireContent: Boolean = true,
@@ -104,11 +109,13 @@ class ChatCompletionsClient(
         val hasOptional = options.jsonMode || options.temperature != null
 
         var includeOptional = providerKey !in plainOnly
+        // Not remembered like tokenCaps: the balance changes with every call and every top-up.
+        var affordable: Int? = null
         fun tokens(): TokenLimit = when {
             providerKey in noTokenLimit -> TokenLimit.None
             else -> TokenLimit.Value(
                 name = if (providerKey in completionTokens) "max_completion_tokens" else "max_tokens",
-                value = tokenCaps[providerKey]?.let { minOf(it, options.maxTokens) } ?: options.maxTokens,
+                value = listOfNotNull(options.maxTokens, tokenCaps[providerKey], affordable).min(),
             )
         }
         var limit = tokens()
@@ -118,7 +125,15 @@ class ChatCompletionsClient(
             val rejected = attempt as Attempt.Rejected
             val sent = limit as? TokenLimit.Value
             val statedCap = rejected.statedTokenCap()
+            val canAfford = rejected.affordableTokens()
             when {
+                rejected.code == 402 -> if (
+                    sent != null && canAfford != null && canAfford < sent.value && canAfford >= options.minTokens
+                ) {
+                    affordable = canAfford
+                } else {
+                    return attempt.toResult(model)
+                }
                 sent != null && statedCap != null && statedCap < sent.value -> tokenCaps[providerKey] = statedCap
                 sent != null && rejected.mentions(UNSUPPORTED_MAX_TOKENS_HINT) && providerKey !in completionTokens ->
                     completionTokens += providerKey
@@ -147,6 +162,8 @@ class ChatCompletionsClient(
         return TOKEN_CAP_PATTERNS.firstNotNullOfOrNull { it.find(message)?.groupValues?.get(1)?.toIntOrNull() }
             ?.takeIf { it >= MIN_TOKEN_CAP }
     }
+
+    private fun Attempt.Rejected.affordableTokens(): Int? = if (code == 402) affordableTokens(message) else null
 
     private sealed interface Attempt {
         data class Ok(val completion: Completion) : Attempt
@@ -211,7 +228,8 @@ class ChatCompletionsClient(
 
         if (response.code !in 200..299) {
             val message = providerErrorMessage(response.body)
-            return if (response.code == 400 || response.code == 422) {
+            // 402 too: OpenRouter checks the balance against max_tokens, and a smaller request may still go through.
+            return if (response.code == 400 || response.code == 422 || response.code == 402) {
                 Attempt.Rejected(response.code, message)
             } else {
                 Attempt.Failed(httpError(response.code, message, model, response.retryAfterSeconds))
@@ -296,7 +314,7 @@ class ChatCompletionsClient(
 
     private fun httpError(code: Int, message: String?, model: String, retryAfterSeconds: Long?): AiError = when {
         code == 401 -> AiError.Unauthorized
-        code == 402 -> AiError.InsufficientCredits
+        code == 402 -> AiError.InsufficientCredits(affordableTokens(message))
         code == 403 -> AiError.Forbidden
         code == 429 -> AiError.RateLimited(retryAfterSeconds)
         (code == 400 || code == 404 || code == 422) && message != null && MODEL_NOT_FOUND_HINT.containsMatchIn(message) ->
@@ -324,6 +342,10 @@ class ChatCompletionsClient(
             Regex("(?:maximum|max|limit)[^0-9]{0,40}?(?:is|of|:)?\\s*(\\d{3,})", RegexOption.IGNORE_CASE),
         )
         private const val MIN_TOKEN_CAP = 256
+        private val AFFORDABLE_PATTERN = Regex("can only afford (\\d+)", RegexOption.IGNORE_CASE)
+
+        private fun affordableTokens(message: String?): Int? =
+            message?.let { AFFORDABLE_PATTERN.find(it)?.groupValues?.get(1)?.toIntOrNull() }
         private val MODEL_NOT_FOUND_HINT = Regex(
             "invalid model|unknown model|model.{0,40}(not found|does not exist|not exist|not a valid|not supported|unavailable)|" +
                 "not a valid model|no endpoints found|no such model|model_not_found",

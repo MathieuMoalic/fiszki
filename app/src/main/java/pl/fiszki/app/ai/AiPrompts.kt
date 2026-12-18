@@ -46,7 +46,7 @@ object AiPrompts {
                 """{"cards": [{"pl": "spotkanie", "fr": "la réunion", "kind": "NOUN", "gender": "N", "plPerfective": null, """ +
                     """"examplePl": "Spotkanie zaczyna się o dziewiątej.", "exampleFr": "La réunion commence à neuf heures.", "note": null}, """ +
                     """{"pl": "załatwiać", "fr": "régler (une affaire)", "kind": "VERB", "gender": null, "plPerfective": "załatwić", """ +
-                    """"examplePl": "Muszę dziś załatwić sprawę w urzędzie.", "exampleFr": "Je dois régler une affaire à la mairie aujourd'hui.", "note": null}]}""",
+                    """"examplePl": "Muszę dziś załatwić sprawę w urzędzie.", "exampleFr": "Je dois régler une affaire à l'administration aujourd'hui.", "note": null}]}""",
             )
             appendLine()
             append("\"kind\" vaut NOUN, VERB, ADJ, PHRASE ou OTHER (adverbes, prépositions…). Ne reprends pas les deux exemples ci-dessus.")

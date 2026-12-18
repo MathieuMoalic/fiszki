@@ -209,7 +209,10 @@ Settings: `newPerDay` 15 (global per study day, not per deck), `reviewCap` 200, 
 the queue from the store before each card, so a configuration change or process death never loses a rating. The
 undo history is in memory; the screen keeps the last entry (and the Encore card for « Expliquer »)
 in its saved state and in a per-process memory, and hands it back after a process death or a new
-visit while its log is still the card's latest. Undo restores the touched cards and deletes the log.
+visit while its log is still the card's latest and its cards are exactly as that rating left them
+(a backup merge or a Doublons merge since would otherwise be overwritten). The per-process memory is
+offered only to a session over the same deck selection, so « Annuler » never rolls back a card the
+screen cannot show. Undo restores the touched cards and deletes the log.
 
 ```mermaid
 sequenceDiagram
@@ -238,7 +241,9 @@ seeding and backup import.
   Polish form of an existing word.
 - **Near** (when not exact): Polish forms equal once diacritics are stripped (ą→a, ć→c, ę→e, ł→l, ń→n,
   ó→o, ś→s, ź→z, ż→z), **or** same French meaning (normalized, ignoring the articles le / la / l' / les /
-  un / une and a leading « se » / « s' »).
+  un / une and a leading « se » / « s' »). A gloss also counts by each of its meanings: it is split on
+  « , », « ; » and « / » with parenthesised qualifiers dropped, so « parler » matches « dire, parler »
+  and « le dîner » matches « le dîner (repas du soir) ».
 
 ```mermaid
 flowchart TD
@@ -269,7 +274,7 @@ moves the review logs, and deletes the other word. **Ignorer** stores the pair s
             "decks": ["travail"]}]}
 ```
 
-B1+ level: 519 words across 11 themed decks, 150 of them verb aspect pairs, 26 words in two or more decks.
+B1+ level (asset version 4): 451 words across 11 themed decks, 82 of them verb aspect pairs, 26 words in two or more decks.
 The source of truth is `content/decks/<deck>.json` (one file per deck, no keys); run
 `python3 -I scripts/build_starter_deck.py` after editing it. The script normalizes with the same rules as
 `TextNormalizer`, merges a word found in several deck files into one entry listing all its decks (the

@@ -29,5 +29,21 @@ data class AiSettings(
     companion object {
         const val DEFAULT_BASE_URL = "https://openrouter.ai/api/v1"
         const val DEFAULT_MODEL = "anthropic/claude-sonnet-4.5"
+
+        /** https only: Android blocks cleartext http://, and it would send the key unencrypted anyway. */
+        fun isValidBaseUrl(url: String): Boolean = try {
+            val uri = java.net.URI(url)
+            uri.scheme == "https" && !uri.host.isNullOrBlank()
+        } catch (e: Exception) {
+            false
+        }
+
+        /** The stored key belongs to a host: it may only be sent to another URL of that same host. */
+        fun sameHost(a: String, b: String): Boolean {
+            val ha = hostOf(a)
+            return ha != null && ha == hostOf(b)
+        }
+
+        private fun hostOf(url: String): String? = runCatching { java.net.URI(url.trim()).host?.lowercase() }.getOrNull()
     }
 }

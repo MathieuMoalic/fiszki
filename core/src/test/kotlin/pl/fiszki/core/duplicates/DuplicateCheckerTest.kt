@@ -67,6 +67,21 @@ class DuplicateCheckerTest {
     }
 
     @Test
+    fun `a meaning inside a list or before a qualifier is near`() {
+        val mowic = Word(id = 20, pl = "mówić", fr = "dire, parler", kind = WordKind.VERB, plPerfective = "powiedzieć")
+        val kolacja = Word(id = 21, pl = "kolacja", fr = "le dîner (repas du soir)", kind = WordKind.NOUN)
+        val c = DuplicateChecker(listOf(mowic, kolacja))
+
+        assertEquals(listOf(mowic), c.check(WordCandidate("gadać", "parler", WordKind.VERB)).near.map { it.existing })
+        assertEquals(listOf(kolacja), c.check(noun("obiad wieczorny", "Le dîner")).near.map { it.existing })
+        assertEquals(listOf(mowic), c.check(WordCandidate("rzec", "dire ; affirmer", WordKind.VERB)).near.map { it.existing })
+        assertTrue(c.check(noun("rozmowa", "la parole")).isClean)
+        assertTrue(c.findPairs().isEmpty())
+        c.add(Word(id = 22, pl = "gadać", fr = "parler", kind = WordKind.VERB))
+        assertEquals(listOf(WordPair.of(20, 22)), c.findPairs().map { it.key }, "the Doublons screen sees it too")
+    }
+
+    @Test
     fun `both near reasons are reported together`() {
         val r = checker.check(noun("zółw", "tortue"))
         assertEquals(setOf(NearReason.SAME_WITHOUT_DIACRITICS, NearReason.SAME_FRENCH_MEANING), r.near.single().reasons)

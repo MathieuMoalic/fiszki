@@ -118,15 +118,17 @@ object AiResponseParser {
                 else -> WordKind.OTHER
             }
 
-        // Some models write a verb pair as one "robić / zrobić" string.
-        if (perfective == null && pl.contains('/')) {
+        // Some models write a verb pair as one "robić / zrobić" string, with or without plPerfective too.
+        if (pl.contains('/')) {
             val parts = pl.split('/').map { it.trim() }.filter { it.isNotEmpty() }
-            if (parts.size == 2) {
-                pl = parts[0]
-                perfective = parts[1]
-                if (kind == WordKind.OTHER) kind = WordKind.VERB
-            }
+            if (parts.size != 2) return null
+            val stated = perfective
+            if (stated != null && !stated.equals(parts[1], ignoreCase = true)) return null
+            pl = parts[0]
+            perfective = stated ?: parts[1]
+            if (kind == WordKind.OTHER) kind = WordKind.VERB
         }
+        if (perfective?.contains('/') == true) return null
         if (kind != WordKind.VERB || perfective.equals(pl, ignoreCase = true)) perfective = null
 
         val examplePl = sentence(obj.text("examplePl", "example_pl", "exemplePl", "example"))

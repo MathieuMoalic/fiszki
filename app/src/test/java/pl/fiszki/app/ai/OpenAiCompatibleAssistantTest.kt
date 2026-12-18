@@ -196,7 +196,28 @@ class OpenAiCompatibleAssistantTest {
     fun paymentRequiredMeansNoCredit() = runTest {
         server.enqueue(error(402, "This request requires more credits, or fewer max_tokens. You requested up to 9250 tokens, but can only afford 1200"))
 
-        assertEquals(AiResult.Failure(AiError.InsufficientCredits), assistant().generateCards(GenerateCardsRequest(topic = "la banque")))
+        assertEquals(
+            "1200 tokens cannot hold 15 cards, so no retry",
+            AiResult.Failure(AiError.InsufficientCredits(1200)),
+            assistant().generateCards(GenerateCardsRequest(topic = "la banque")),
+        )
+        assertEquals(1, server.requestCount)
+    }
+
+    @Test
+    fun aLowBalanceIsRetriedWithTheBudgetItStillCovers() = runTest {
+        server.enqueue(error(402, "This request requires more credits, or fewer max_tokens. You requested up to 4400 tokens, but can only afford 3000. To increase, visit https://openrouter.ai/settings/credits"))
+        server.enqueue(completion("""{"pl": "Robię kawę.", "fr": "Je fais du café."}"""))
+        server.enqueue(error(402, "This request requires more credits, or fewer max_tokens. You requested up to 4400 tokens, but can only afford 3000."))
+        server.enqueue(completion("""{"pl": "Robię kawę.", "fr": "Je fais du café."}"""))
+        val assistant = assistant()
+
+        assertTrue(assistant.exampleSentence(word) is AiResult.Success)
+        assertEquals(4400, server.takeRequest().json()["max_tokens"]!!.jsonPrimitive.int)
+        assertEquals(3000, server.takeRequest().json()["max_tokens"]!!.jsonPrimitive.int)
+
+        assertTrue(assistant.exampleSentence(word) is AiResult.Success)
+        assertEquals("a balance is not a model limit: not remembered", 4400, server.takeRequest().json()["max_tokens"]!!.jsonPrimitive.int)
     }
 
     @Test

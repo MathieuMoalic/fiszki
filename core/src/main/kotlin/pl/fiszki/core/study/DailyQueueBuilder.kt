@@ -65,6 +65,7 @@ class DailyQueueBuilder(private val learnAheadMillis: Long = DEFAULT_LEARN_AHEAD
             reviewCount = reviews.size,
             newCount = news.size,
             nextDue = nextDue,
+            newHeldBack = (plainNew.size - newLimit).coerceAtLeast(0),
         )
     }
 
@@ -95,7 +96,8 @@ class DailyQueueBuilder(private val learnAheadMillis: Long = DEFAULT_LEARN_AHEAD
 /**
  * [items] is the study order. [nextDue] is the earliest due of a card that is not in [items] yet: a
  * (re)learning card beyond the learn-ahead window, or a review card due later in the study day, so
- * the UI can say "prochaine carte à 14:20".
+ * the UI can say "prochaine carte à 14:20". [newHeldBack] counts the NEW cards left out by today's
+ * new-card limit, so the UI can say why a selection with untouched words has nothing to show.
  */
 data class DailyQueue(
     val items: List<CardWithWord>,
@@ -103,6 +105,7 @@ data class DailyQueue(
     val reviewCount: Int,
     val newCount: Int,
     val nextDue: Long? = null,
+    val newHeldBack: Int = 0,
 ) {
     val isEmpty: Boolean get() = items.isEmpty()
     val size: Int get() = items.size

@@ -228,6 +228,43 @@ class StudySessionTest {
     }
 
     @Test
+    fun `a kept undo is refused once something else changed its card`() = runTest {
+        val id = addWord("dom", "la maison")
+        val old = session()
+        old.rateShown(Rating.AGAIN)
+        val token = assertNotNull(old.lastUndo).encode()
+        // What a backup merge does: the file's FSRS state lands on the device card, logs stay older.
+        val merged = card(id, Direction.PL_FR).copy(state = FsrsState.REVIEW, stability = 8.3, difficulty = 4.0, reps = 3, scheduledDays = 8)
+        store.cards.update(merged)
+
+        assertFalse(session().restoreUndo(assertNotNull(UndoEntry.decode(token))))
+        assertNull(old.undo(), "the session's own undo must not overwrite it either")
+        assertEquals(merged, card(id, Direction.PL_FR))
+        assertEquals(1, store.logs.getAll().size)
+    }
+
+    @Test
+    fun `a kept undo is refused once something changed the sibling the handover touched`() = runTest {
+        val id = addWord("dom", "la maison")
+        val old = session()
+        assertEquals(HandoverEvent.HANDED_OVER, old.rateShown(Rating.EASY).event)
+        val entry = assertNotNull(old.lastUndo)
+        assertNotNull(entry.siblingAfter)
+        store.cards.update(card(id, Direction.FR_PL).copy(state = FsrsState.REVIEW, stability = 20.0, difficulty = 3.0))
+
+        assertFalse(session().restoreUndo(entry))
+    }
+
+    @Test
+    fun `an entry from an older version without the after state is refused`() = runTest {
+        addWord("dom", "la maison")
+        val old = session()
+        old.rateShown(Rating.AGAIN)
+        val entry = assertNotNull(old.lastUndo).copy(cardAfter = null)
+        assertFalse(session().restoreUndo(assertNotNull(UndoEntry.decode(entry.encode()))))
+    }
+
+    @Test
     fun `a new session resumes after process death without losing ratings`() = runTest {
         repeat(3) { addWord("słowo$it", "mot $it") }
         val s1 = session()

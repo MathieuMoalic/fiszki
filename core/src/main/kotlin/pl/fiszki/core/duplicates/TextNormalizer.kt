@@ -21,6 +21,8 @@ object TextNormalizer {
 
     private val FRENCH_ARTICLES = listOf("les ", "le ", "la ", "une ", "un ", "l'")
     private val FRENCH_REFLEXIVES = listOf("se ", "s'")
+    private val QUALIFIERS = Regex("\\([^)]*\\)|\\[[^\\]]*]")
+    private val MEANING_SEPARATORS = charArrayOf(',', ';', '/')
 
     /**
      * Unicode NFC, lowercase with the Polish locale, trimmed, internal whitespace collapsed to one
@@ -62,6 +64,23 @@ object TextNormalizer {
         s = dropPrefix(s, FRENCH_ARTICLES)
         s = dropPrefix(s, FRENCH_REFLEXIVES)
         return s
+    }
+
+    /**
+     * Every French meaning key of a gloss: the whole one, then each meaning of a list once
+     * parenthesised qualifiers are dropped. "dire, parler" -> {"dire, parler", "dire", "parler"};
+     * "le dîner (repas du soir)" -> {"dîner (repas du soir", "dîner"}. Two words share a meaning
+     * when any of their keys match.
+     */
+    fun frenchMeaningKeys(text: String): Set<String> {
+        val whole = frenchMeaningKey(text)
+        if (whole.isEmpty()) return emptySet()
+        val keys = LinkedHashSet<String>()
+        keys += whole
+        text.replace(QUALIFIERS, " ").split(*MEANING_SEPARATORS)
+            .map(::frenchMeaningKey)
+            .filterTo(keys) { it.isNotEmpty() }
+        return keys
     }
 
     /** True when [query] (folded) is contained in the folded Polish forms or French of the word. */

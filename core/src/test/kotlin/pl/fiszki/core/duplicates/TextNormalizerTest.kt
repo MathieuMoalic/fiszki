@@ -81,6 +81,15 @@ class TextNormalizerTest {
     }
 
     @Test
+    fun `french meaning keys split lists and drop qualifiers`() {
+        assertEquals(setOf("dire, parler", "dire", "parler"), TextNormalizer.frenchMeaningKeys("dire, parler"))
+        assertEquals(setOf(TextNormalizer.frenchMeaningKey("le dîner (repas du soir)"), "dîner"), TextNormalizer.frenchMeaningKeys("le dîner (repas du soir)"))
+        assertEquals(setOf("rester ; devenir", "rester", "devenir"), TextNormalizer.frenchMeaningKeys("rester ; devenir"))
+        assertEquals(setOf("habiller"), TextNormalizer.frenchMeaningKeys("s'habiller"))
+        assertEquals(emptySet(), TextNormalizer.frenchMeaningKeys("  "))
+    }
+
+    @Test
     fun `search is diacritic and case insensitive across both aspects and french`() {
         assertTrue(TextNormalizer.matchesSearch("zolw", "żółw", null, "la tortue"))
         assertTrue(TextNormalizer.matchesSearch("ŻÓŁ", "żółw", null, "la tortue"))

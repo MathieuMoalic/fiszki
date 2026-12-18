@@ -43,8 +43,11 @@ sealed interface AiError {
     /** 403: the key may not use this model, or the provider's moderation refused the request. */
     data object Forbidden : AiError
 
-    /** 402: the provider account has no credit left for this request. */
-    data object InsufficientCredits : AiError
+    /**
+     * 402: the provider account has no credit left for this request. [affordableTokens] is the output
+     * budget the provider says the balance still covers (OpenRouter states it), when known.
+     */
+    data class InsufficientCredits(val affordableTokens: Int? = null) : AiError
 
     /** The stored key holds characters no HTTP header can carry (e.g. pasted with a zero-width space). */
     data object InvalidApiKey : AiError
