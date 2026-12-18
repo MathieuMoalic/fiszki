@@ -47,6 +47,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
@@ -174,10 +176,27 @@ private fun SearchField(query: String, onQueryChange: (String) -> Unit) {
 
 @Composable
 private fun FilterRow(state: WordsUiState, onFilterChange: (WordsFilter) -> Unit) {
+    val listState = rememberLazyListState()
+    val selectedIndex = when (val f = state.filter) {
+        WordsFilter.All -> 0
+        is WordsFilter.Deck -> state.decks.indexOfFirst { it.deck.id == f.deckId }.let { if (it < 0) -1 else it + 1 }
+        WordsFilter.Unassigned -> state.decks.size + 1
+    }
+    // Opened on a deck (from Paquets), the selected chip may be far right: bring it into view, but
+    // leave the row alone when the chip is already fully visible so a tap doesn't shift it.
+    LaunchedEffect(selectedIndex, state.decks.size) {
+        if (selectedIndex < 0 || state.loading) return@LaunchedEffect
+        val info = listState.layoutInfo
+        val chip = info.visibleItemsInfo.firstOrNull { it.index == selectedIndex }
+        val fullyVisible = chip != null && chip.offset >= info.viewportStartOffset &&
+            chip.offset + chip.size <= info.viewportEndOffset
+        if (!fullyVisible) listState.animateScrollToItem(selectedIndex)
+    }
     LazyRow(
+        state = listState,
         contentPadding = PaddingValues(horizontal = 16.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth().testTag("words_filters"),
     ) {
         item {
             FilterChip(
