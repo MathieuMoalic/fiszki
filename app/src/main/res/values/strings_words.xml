@@ -1,6 +1,66 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="fr">
     <string name="words_title">Mots</string>
     <string name="word_add_title">Ajouter un mot</string>
     <string name="word_edit_title">Modifier un mot</string>
+
+    <!-- Mots (list) -->
+    <string name="words_add">Ajouter</string>
+    <string name="words_generate">Générer avec l’IA</string>
+    <string name="words_open_decks">Paquets</string>
+    <string name="words_open_duplicates">Doublons</string>
+    <string name="words_more">Plus d’options</string>
+    <string name="words_search_hint">Rechercher (polonais ou français)</string>
+    <string name="words_search_clear">Effacer la recherche</string>
+    <string name="words_filter_with_count">%1$s (%2$d)</string>
+    <plurals name="words_count">
+        <item quantity="one">%1$d mot</item>
+        <item quantity="many">%1$d mots</item>
+        <item quantity="other">%1$d mots</item>
+    </plurals>
+    <plurals name="words_search_results">
+        <item quantity="one">%1$d résultat sur %2$d</item>
+        <item quantity="many">%1$d résultats sur %2$d</item>
+        <item quantity="other">%1$d résultats sur %2$d</item>
+    </plurals>
+    <string name="words_empty_title">Aucun mot pour l’instant</string>
+    <string name="words_empty_body">Ajoutez un mot à la main ou demandez à l’IA de générer des cartes sur un thème.</string>
+    <string name="words_empty_deck_title">Ce paquet est vide</string>
+    <string name="words_empty_deck_body">Ajoutez-y des mots ou générez-en avec l’IA.</string>
+    <string name="words_empty_unassigned_title">Tous vos mots sont rangés</string>
+    <string name="words_empty_unassigned_body">Aucun mot n’est en dehors d’un paquet.</string>
+    <string name="words_empty_search_title">Aucun résultat pour « %1$s »</string>
+    <string name="words_empty_search_body">La recherche ignore les accents : « zolw » trouve « żółw ».</string>
+
+    <!-- Ajouter / Modifier un mot -->
+    <string name="word_kind">Type</string>
+    <string name="word_pl">Polonais</string>
+    <string name="word_pl_imperfective">Polonais (imperfectif)</string>
+    <string name="word_pl_noun_hint">Au nominatif singulier</string>
+    <string name="word_pl_perfective">Perfectif</string>
+    <string name="word_pl_perfective_hint">Laissez vide si le verbe n’a pas de partenaire d’aspect.</string>
+    <string name="word_gender">Genre</string>
+    <string name="word_fr">Français</string>
+    <string name="word_required">Champ obligatoire</string>
+    <string name="word_decks">Paquets</string>
+    <string name="word_no_decks">Aucun paquet pour l’instant : le mot ira dans « Sans paquet ».</string>
+    <string name="word_no_deck_selected">Aucun paquet choisi : le mot ira dans « Sans paquet ».</string>
+    <string name="word_example">Exemple</string>
+    <string name="word_example_pl">Phrase en polonais</string>
+    <string name="word_example_fr">Traduction en français</string>
+    <string name="word_note">Note</string>
+    <string name="word_not_found">Ce mot n’existe plus.</string>
+    <string name="word_save_failed">L’enregistrement a échoué. Réessayez.</string>
+    <string name="word_exact_title">Ce mot existe déjà</string>
+    <string name="word_open">Ouvrir</string>
+    <string name="word_add_to_this_deck">Ajouter à ce paquet</string>
+    <string name="word_add_to_these_decks">Ajouter à ces paquets</string>
+    <string name="word_add_to_deck_named">Paquet : %1$s</string>
+    <string name="word_added_to_decks">« %1$s » ajouté à %2$s</string>
+    <string name="word_near_title">Doublon possible ?</string>
+    <string name="word_near_hint">Vous pouvez tout de même enregistrer ce mot.</string>
+    <string name="word_near_confirm_body">Ce mot ressemble à :</string>
+    <string name="word_save_anyway">Enregistrer quand même</string>
+    <string name="word_delete_title">Supprimer « %1$s » ?</string>
+    <string name="word_delete_body">Ses deux cartes et son historique de révision seront supprimés. Cette action est définitive.</string>
 </resources>

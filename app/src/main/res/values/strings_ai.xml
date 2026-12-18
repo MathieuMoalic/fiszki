@@ -1,4 +1,60 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="fr">
     <string name="generate_title">Générer des cartes</string>
+
+    <string name="ai_needs_key">Ajoutez une clé API dans Réglages pour utiliser l’IA.</string>
+
+    <!-- Générer -->
+    <string name="generate_topic">Thème</string>
+    <string name="generate_topic_hint">ex. : à la gare, la cuisine, les émotions</string>
+    <string name="generate_topic_required">Indiquez un thème.</string>
+    <string name="generate_deck">Paquet de destination</string>
+    <string name="generate_new_deck">Nouveau paquet…</string>
+    <string name="generate_new_deck_name">Nom du nouveau paquet</string>
+    <string name="generate_new_deck_required">Indiquez le nom du paquet.</string>
+    <string name="generate_count">Nombre de cartes : %1$d</string>
+    <string name="generate_action">Générer</string>
+    <string name="generate_again">Générer à nouveau</string>
+    <string name="generate_loading">L’IA prépare vos cartes…</string>
+    <string name="generate_intro">Choisissez un thème : l’IA propose des mots de niveau B1+ (noms au nominatif singulier, verbes en paires d’aspect, traductions en français). Vous relisez avant d’enregistrer.</string>
+    <plurals name="generate_already_present">
+        <item quantity="one">%1$d mot déjà présent a été masqué.</item>
+        <item quantity="many">%1$d mots déjà présents ont été masqués.</item>
+        <item quantity="other">%1$d mots déjà présents ont été masqués.</item>
+    </plurals>
+    <string name="generate_all_present">Tous les mots proposés sont déjà dans votre collection. Essayez un autre thème.</string>
+    <string name="generate_none">L’IA n’a proposé aucun mot. Réessayez.</string>
+    <string name="generate_select_all">Tout cocher</string>
+    <string name="generate_select_none">Tout décocher</string>
+    <plurals name="generate_save_selected">
+        <item quantity="one">Enregistrer %1$d mot</item>
+        <item quantity="many">Enregistrer %1$d mots</item>
+        <item quantity="other">Enregistrer %1$d mots</item>
+    </plurals>
+    <string name="generate_near_flag">Doublon possible ?</string>
+    <string name="generate_near_with">Proche de %1$s</string>
+    <string name="generate_exact_flag">Déjà présent : %1$s</string>
+    <string name="generate_edit_item">Modifier la proposition</string>
+    <plurals name="generate_saved">
+        <item quantity="one">%1$d mot ajouté à « %2$s ».</item>
+        <item quantity="many">%1$d mots ajoutés à « %2$s ».</item>
+        <item quantity="other">%1$d mots ajoutés à « %2$s ».</item>
+    </plurals>
+    <plurals name="generate_saved_skipped">
+        <item quantity="one">%1$d déjà présent ignoré.</item>
+        <item quantity="many">%1$d déjà présents ignorés.</item>
+        <item quantity="other">%1$d déjà présents ignorés.</item>
+    </plurals>
+    <string name="generate_save_failed">L’enregistrement a échoué. Réessayez.</string>
+    <string name="generate_no_selection">Cochez au moins un mot.</string>
+    <string name="generate_discard_title">Abandonner les propositions ?</string>
+    <string name="generate_discard_body">Les mots générés et non enregistrés seront perdus.</string>
+    <string name="generate_discard_confirm">Abandonner</string>
+
+    <!-- Exemple IA -->
+    <string name="example_ai">Exemple IA</string>
+    <string name="example_preview_title">Exemple proposé</string>
+    <string name="example_use">Utiliser</string>
+    <string name="example_another">Un autre</string>
+    <string name="example_failed_title">Pas d’exemple</string>
 </resources>
