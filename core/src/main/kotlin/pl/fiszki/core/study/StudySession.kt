@@ -45,11 +45,18 @@ class StudySession(
     /** The last rating since [next] last ran, so a double tap on a rating button rates only once. */
     private var lastRated: RateOutcome? = null
 
+    /**
+     * The word of the latest rating. Its cards go to the back of the queue while anything else is
+     * left: a handover-born FR_PL card (or a reactivated PL_FR) shown right after its sibling would
+     * be rated with the answer still on screen, which tests nothing and inflates FSRS's first rating.
+     */
+    private var lastRatedWordId: Long? = null
+
     /** The card to show now, or [NextCard.Finished]. Also used for the progress counters. */
     suspend fun next(): NextCard {
         lastRated = null
         val context = loadContext()
-        val queue = pinFirst(context.queue)
+        val queue = pinFirst(deferLastRatedWord(context.queue))
         val first = queue.items.firstOrNull()
             ?: return NextCard.Finished(context.today, queue.nextLearningDue?.takeIf { it < context.dayEnd })
         val scheduler = schedulerFactory(context.settings.desiredRetention)
@@ -110,6 +117,7 @@ class StudySession(
         while (undoStack.size > MAX_UNDO) undoStack.removeFirst()
         pinnedCardId = null
         lastRated = outcome.first
+        lastRatedWordId = outcome.first.card.wordId
         return outcome.first
     }
 
@@ -131,6 +139,7 @@ class StudySession(
     suspend fun undo(): CardWithWord? {
         val entry = undoStack.removeLastOrNull() ?: return null
         lastRated = null
+        lastRatedWordId = null
         val restored = transactions.inTransaction {
             val current = cards.getCard(entry.cardBefore.id) ?: return@inTransaction null
             if (current.wordId != entry.cardBefore.wordId) return@inTransaction null
@@ -158,6 +167,13 @@ class StudySession(
         )
         val queue = queueBuilder.build(cards.getActiveCards(selection), now, dayEnd, studySettings, today)
         return Context(now, dayStart, dayEnd, studySettings, today, queue)
+    }
+
+    private fun deferLastRatedWord(queue: DailyQueue): DailyQueue {
+        val wordId = lastRatedWordId ?: return queue
+        val (same, others) = queue.items.partition { it.card.wordId == wordId }
+        if (same.isEmpty() || others.isEmpty()) return queue
+        return queue.copy(items = others + same)
     }
 
     private fun pinFirst(queue: DailyQueue): DailyQueue {

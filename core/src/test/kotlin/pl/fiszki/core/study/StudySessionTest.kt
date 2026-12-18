@@ -85,6 +85,20 @@ class StudySessionTest {
     }
 
     @Test
+    fun `the handover-born card waits until another card has been shown`() = runTest {
+        val dom = addWord("dom", "la maison")
+        val kot = addWord("kot", "le chat")
+        val s = session()
+        val first = s.show().item.card
+        val firstWord = first.wordId
+        val otherWord = if (firstWord == dom) kot else dom
+        assertEquals(HandoverEvent.HANDED_OVER, s.rate(first.id, Rating.EASY, 1_000).event)
+        assertEquals(card(otherWord, Direction.PL_FR).id, s.show().item.card.id, "another word first")
+        s.rateShown(Rating.GOOD)
+        assertEquals(card(firstWord, Direction.FR_PL).id, s.show().item.card.id)
+    }
+
+    @Test
     fun `full handover cycle back and forth`() = runTest {
         val id = addWord("kot", "le chat")
         val s = session()
