@@ -1,6 +1,9 @@
 package pl.fiszki.core.words
 
+import pl.fiszki.core.duplicates.DuplicateChecker
 import pl.fiszki.core.duplicates.NearDuplicate
+import pl.fiszki.core.model.Card
+import pl.fiszki.core.model.Word
 import pl.fiszki.core.model.WordSource
 import pl.fiszki.core.ports.AiCardProposal
 import pl.fiszki.core.ports.CardRepository
@@ -19,14 +22,70 @@ class ProposalImporter(
     private val transactions: TransactionRunner,
     private val clock: Clock,
 ) {
-    suspend fun screen(proposals: List<AiCardProposal>): ScreenedProposals = TODO("core agent")
+    /**
+     * Proposals with a blank pl or fr are dropped (not counted). A near duplicate of an earlier
+     * proposal in the batch is flagged with that proposal as [NearDuplicate.existing] (negative id).
+     */
+    suspend fun screen(proposals: List<AiCardProposal>): ScreenedProposals {
+        val checker = DuplicateChecker(words.getAllWords())
+        var alreadyPresent = 0
+        val items = mutableListOf<ScreenedProposal>()
+        proposals.forEachIndexed { index, raw ->
+            val proposal = WordSanitizer.clean(raw)
+            if (proposal.pl.isEmpty() || proposal.fr.isEmpty()) return@forEachIndexed
+            val result = checker.check(proposal.toCandidate())
+            if (result.isExact) {
+                alreadyPresent++
+            } else {
+                items += ScreenedProposal(proposal, result.near)
+                checker.add(proposal.toWord(id = -(index + 1L), source = WordSource.AI, now = 0))
+            }
+        }
+        return ScreenedProposals(items, alreadyPresent)
+    }
 
-    /** Saves [proposals] as words of [source] in [deckIds], re-checking exact duplicates; returns new ids. */
+    /**
+     * Saves [proposals] as words of [source] in [deckIds], re-checking exact duplicates (against the
+     * collection and the batch) and silently skipping them; returns the new ids in order.
+     */
     suspend fun save(
         proposals: List<AiCardProposal>,
         deckIds: Set<Long>,
         source: WordSource = WordSource.AI,
-    ): List<Long> = TODO("core agent")
+    ): List<Long> = transactions.inTransaction {
+        val checker = DuplicateChecker(words.getAllWords())
+        val now = clock.nowMillis()
+        val ids = mutableListOf<Long>()
+        for (raw in proposals) {
+            val proposal = WordSanitizer.clean(raw)
+            if (proposal.pl.isEmpty() || proposal.fr.isEmpty()) continue
+            if (checker.check(proposal.toCandidate()).isExact) continue
+            val word = proposal.toWord(id = 0, source = source, now = now)
+            val id = words.insert(word)
+            cards.insert(Card.newPair(id, now))
+            words.setDecks(id, deckIds)
+            checker.add(word.copy(id = id))
+            ids += id
+        }
+        ids
+    }
+
+    private fun AiCardProposal.toWord(id: Long, source: WordSource, now: Long): Word = WordSanitizer.clean(
+        Word(
+            id = id,
+            pl = pl,
+            fr = fr,
+            kind = kind,
+            gender = gender,
+            plPerfective = plPerfective,
+            examplePl = examplePl,
+            exampleFr = exampleFr,
+            note = note,
+            source = source,
+            createdAt = now,
+            updatedAt = now,
+        ),
+    )
 }
 
 data class ScreenedProposals(
@@ -36,6 +95,7 @@ data class ScreenedProposals(
 )
 
 data class ScreenedProposal(
+    /** Trimmed and cleaned (no gender on non-nouns, no perfective on non-verbs). */
     val proposal: AiCardProposal,
     /** Empty when the proposal looks new. */
     val nearDuplicates: List<NearDuplicate>,
