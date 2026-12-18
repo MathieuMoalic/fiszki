@@ -44,6 +44,28 @@ class StudySessionTest {
     private suspend fun StudySession.rateShown(rating: Rating): RateOutcome = rate(show().item.card.id, rating, 1_500)
 
     @Test
+    fun `showFirst brings back the card a restored screen was showing until it is rated`() = runTest {
+        val dom = addWord("dom", "la maison")
+        val kot = addWord("kot", "le chat")
+        val restored = session()
+        val first = restored.show().item.card
+        val other = card(if (first.wordId == kot) dom else kot, Direction.PL_FR)
+        restored.showFirst(other.id)
+        assertEquals(other.id, restored.show().item.card.id)
+        assertEquals(other.id, restored.show().item.card.id)
+        restored.rate(other.id, Rating.GOOD, 1_000)
+        assertEquals(first.id, restored.show().item.card.id)
+    }
+
+    @Test
+    fun `showFirst ignores a card that is no longer in the queue`() = runTest {
+        val dom = addWord("dom", "la maison")
+        val s = session()
+        s.showFirst(card(dom, Direction.FR_PL).id)
+        assertEquals(card(dom, Direction.PL_FR).id, s.show().item.card.id)
+    }
+
+    @Test
     fun `first easy hands over to FR_PL which then shows`() = runTest {
         val id = addWord("dom", "la maison")
         val s = session()

@@ -1,6 +1,7 @@
 package pl.fiszki.app.ui.wordedit
 
 import android.widget.Toast
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -27,6 +28,7 @@ import androidx.compose.material.icons.filled.ErrorOutline
 import androidx.compose.material.icons.filled.WarningAmber
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -34,6 +36,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -456,7 +459,11 @@ private fun DuplicateFeedback(state: WordEditUiState, actions: WordEditActions) 
                     WordSummary(exact.existing)
                     val targets = state.decksToAddTo(exact)
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        OutlinedButton(onClick = { actions.onOpenWord(exact.existing.id) }) {
+                        OutlinedButton(
+                            onClick = { actions.onOpenWord(exact.existing.id) },
+                            colors = ButtonDefaults.outlinedButtonColors(contentColor = LocalContentColor.current),
+                            border = BorderStroke(1.dp, LocalContentColor.current.copy(alpha = 0.6f)),
+                        ) {
                             Text(stringResource(R.string.word_open))
                         }
                         if (targets.isNotEmpty()) {
@@ -496,7 +503,10 @@ private fun DuplicateFeedback(state: WordEditUiState, actions: WordEditActions) 
                 dup.near.forEach { near ->
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Column(Modifier.weight(1f)) { NearLine(near) }
-                        TextButton(onClick = { actions.onOpenWord(near.existing.id) }) {
+                        TextButton(
+                            onClick = { actions.onOpenWord(near.existing.id) },
+                            colors = ButtonDefaults.textButtonColors(contentColor = LocalContentColor.current),
+                        ) {
                             Text(stringResource(R.string.word_open))
                         }
                     }

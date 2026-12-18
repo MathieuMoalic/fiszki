@@ -14,6 +14,8 @@ interface ReviewSession {
 
     val canUndo: Boolean
 
+    fun showFirst(cardId: Long) {}
+
     suspend fun undo(): CardWithWord?
 }
 
@@ -24,6 +26,8 @@ class StudySessionReviewSession(private val session: StudySession) : ReviewSessi
         session.rate(cardId, rating, durationMs)
 
     override val canUndo: Boolean get() = session.canUndo
+
+    override fun showFirst(cardId: Long) = session.showFirst(cardId)
 
     override suspend fun undo(): CardWithWord? = session.undo()
 }

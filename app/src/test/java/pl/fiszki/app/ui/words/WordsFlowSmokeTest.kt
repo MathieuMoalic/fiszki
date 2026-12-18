@@ -35,6 +35,8 @@ class WordsFlowSmokeTest {
 
     @Test
     fun addWordBlockDuplicateAndOpenEveryScreen() {
+        // The UI only appears once first-launch seeding has finished.
+        awaitText("Mots")
         compose.onNodeWithText("Mots").performClick()
         await(hasTestTag("words_add"))
         compose.onNodeWithTag("words_add").performClick()
@@ -54,7 +56,7 @@ class WordsFlowSmokeTest {
 
         await(hasTestTag("words_list"))
         compose.onNodeWithContentDescription("Paquets").performClick()
-        awaitText("Verbes essentiels (aspects)")
+        awaitText("Émotions & caractère")
         await(hasTestTag("decks_add"))
         compose.onNodeWithContentDescription("Retour").performClick()
 

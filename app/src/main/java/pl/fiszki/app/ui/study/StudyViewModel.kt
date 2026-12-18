@@ -76,6 +76,7 @@ class StudyViewModel(
                 maybeAutoPlay()
             }
         }
+        handle.get<Long>(KEY_CARD_ID)?.let { safely { session.showFirst(it) } }
         launchBusy { loadNext() }
     }
 

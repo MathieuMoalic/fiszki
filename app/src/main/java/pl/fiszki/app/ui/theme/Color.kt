@@ -34,7 +34,7 @@ internal val Amber950 = Color(0xFF3F2E00)
 internal val Amber100 = Color(0xFFFFE1A8)
 
 internal val ErrorRed = Color(0xFFFFB4AB)
-internal val ErrorContainer = Color(0xFF93000A)
+internal val ErrorContainer = Color(0xFF4D1119)
 internal val OnErrorRed = Color(0xFF690005)
 internal val OnErrorContainer = Color(0xFFFFDAD6)
 

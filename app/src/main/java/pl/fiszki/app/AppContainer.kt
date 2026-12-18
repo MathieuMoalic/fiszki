@@ -6,6 +6,9 @@ import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import pl.fiszki.app.ai.AiModule
 import pl.fiszki.app.data.DataModule
 import pl.fiszki.app.data.backup.BackupDocuments
@@ -80,6 +83,15 @@ class AppContainer(context: Context) {
         clock = clock,
     )
 
+    private val _startupFinished = MutableStateFlow(false)
+
+    /**
+     * The UI waits for this before observing the database: Room only notices writes once an
+     * observer has installed its triggers, so a screen that subscribes while the first-launch
+     * seeding transaction commits would keep showing an empty collection.
+     */
+    val startupFinished: StateFlow<Boolean> = _startupFinished.asStateFlow()
+
     /** Called once from [FiszkiApplication.onCreate] on [applicationScope]; a failure must not kill the app. */
     suspend fun runStartupTasks() {
         try {
@@ -88,6 +100,8 @@ class AppContainer(context: Context) {
             throw e
         } catch (e: Exception) {
             Log.e(TAG, "Startup tasks failed", e)
+        } finally {
+            _startupFinished.value = true
         }
     }
 

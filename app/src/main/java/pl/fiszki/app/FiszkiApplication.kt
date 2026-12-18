@@ -5,6 +5,10 @@ import android.content.Context
 import kotlinx.coroutines.launch
 
 class FiszkiApplication : Application() {
+    override fun attachBaseContext(base: Context) {
+        super.attachBaseContext(base.inFrench())
+    }
+
     lateinit var container: AppContainer
         private set
 

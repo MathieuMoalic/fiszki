@@ -116,6 +116,15 @@ class StudySession(
     val canUndo: Boolean get() = undoStack.isNotEmpty()
 
     /**
+     * Shows [cardId] first on the next [next] calls while it is still in the queue, until a rating.
+     * A screen restored after process death uses it to come back to the card it was showing, which
+     * a learning card falling due in the meantime would otherwise push back.
+     */
+    fun showFirst(cardId: Long) {
+        pinnedCardId = cardId
+    }
+
+    /**
      * Restores the cards touched by the last rating and deletes its log; returns the card to show again.
      * Returns null when there is nothing to undo or the card has disappeared since (merged, deleted).
      */

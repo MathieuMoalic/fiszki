@@ -261,7 +261,13 @@ moves the review logs, and deletes the other word. **Ignorer** stores the pair s
             "decks": ["travail"]}]}
 ```
 
-B1+ level, about 400–500 words across about 11 themed decks, including about 80 verb aspect pairs.
+B1+ level: 519 words across 11 themed decks, 150 of them verb aspect pairs, 26 words in two or more decks.
+The source of truth is `content/decks/<deck>.json` (one file per deck, no keys); run
+`python3 -I scripts/build_starter_deck.py` after editing it. The script normalizes with the same rules as
+`TextNormalizer`, merges a word found in several deck files into one entry listing all its decks (the
+seeder would otherwise drop the second copy as an exact duplicate), reports near duplicates, and writes
+the asset. `--check` fails when the asset is stale. `lek` / `lęk` is the one near-duplicate pair left
+on purpose; it shows in Doublons until dismissed.
 `StarterDeckSeeder` runs on first launch and whenever `version` increases: it creates missing decks by
 key, inserts words whose key is missing (source BUILTIN), never touches existing words or progress, and
 runs every word through the `DuplicateChecker` (an exact duplicate of a user word just joins the decks).
@@ -341,5 +347,6 @@ app/src/main/java/pl/fiszki/app/
   ui/theme/ ui/navigation/ ui/common/
   ui/<screen>/            one package per screen
 app/src/main/res/values/strings_<area>.xml   French strings, one file per area
+content/decks/*.json   starter deck source; scripts/build_starter_deck.py builds the asset
 scripts/emulator.sh, scripts/shot.sh
 ```
