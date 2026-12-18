@@ -7,13 +7,16 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import pl.fiszki.app.ui.home.DeckSelectionToggle
 import pl.fiszki.core.model.Deck
 import pl.fiszki.core.model.DeckWithCount
 import pl.fiszki.core.ports.Clock
 import pl.fiszki.core.ports.DeckRepository
+import pl.fiszki.core.ports.SettingsRepository
 
 enum class DeckNameError { BLANK, TOO_LONG, EXISTS }
 
@@ -35,6 +38,7 @@ data class DecksUiState(
 class DecksViewModel(
     private val decks: DeckRepository,
     private val clock: Clock,
+    private val settings: SettingsRepository? = null,
 ) : ViewModel() {
     private val dialog = MutableStateFlow<DeckDialog?>(null)
     private val busy = MutableStateFlow(false)
@@ -106,6 +110,7 @@ class DecksViewModel(
                     }
                     is DeckDialog.Delete -> {
                         decks.delete(d.deck.deck.id)
+                        forgetInHomeSelection(d.deck.deck.id)
                         dialog.value = null
                     }
                 }
@@ -118,6 +123,14 @@ class DecksViewModel(
                 busy.value = false
             }
         }
+    }
+
+    /** A deleted deck leaves the Accueil selection; when it was the only one, that is "Tous" again. */
+    private suspend fun forgetInHomeSelection(deckId: Long) {
+        val store = settings ?: return
+        val current = store.deckSelection.first()
+        val next = DeckSelectionToggle.sanitize(current, decks.getDecks().mapTo(HashSet()) { it.id } - deckId)
+        if (next != current) store.setDeckSelection(next)
     }
 
     fun clearFailure() {

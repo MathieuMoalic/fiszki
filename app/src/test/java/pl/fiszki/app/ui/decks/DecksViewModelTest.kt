@@ -12,6 +12,8 @@ import org.robolectric.annotation.Config
 import pl.fiszki.app.ui.testing.FakeStore
 import pl.fiszki.app.ui.testing.MainDispatcherRule
 import pl.fiszki.app.ui.testing.keepCollecting
+import kotlinx.coroutines.flow.first
+import pl.fiszki.core.model.DeckSelection
 import pl.fiszki.core.model.Word
 import pl.fiszki.core.model.WordKind
 
@@ -23,7 +25,7 @@ class DecksViewModelTest {
     private val store = FakeStore()
     private val food = store.addDeck("Nourriture")
     private val travel = store.addDeck("Voyage")
-    private val vm by lazy { main.adopt(DecksViewModel(store.deckRepository, store.clock)) }
+    private val vm by lazy { main.adopt(DecksViewModel(store.deckRepository, store.clock, store.settingsRepository)) }
 
     @Test
     fun listsDecksWithCountsAndUnassigned() = runTest {
@@ -84,5 +86,18 @@ class DecksViewModelTest {
         assertNull(store.decks.value[food.id])
         assertTrue(kawa.id in store.words.value)
         assertEquals(1, vm.state.value.unassignedCount)
+    }
+
+    @Test
+    fun deletingADeckRemovesItFromTheHomeSelection() = runTest {
+        store.settingsRepository.setDeckSelection(DeckSelection.Some(setOf(food.id, travel.id)))
+        keepCollecting(vm.state)
+        vm.startDelete(vm.state.value.decks.first { it.deck.id == food.id })
+        vm.confirmDialog()
+        assertEquals(DeckSelection.Some(setOf(travel.id)), store.settingsRepository.deckSelection.first())
+
+        vm.startDelete(vm.state.value.decks.first { it.deck.id == travel.id })
+        vm.confirmDialog()
+        assertEquals("the only selected deck gone means Tous", DeckSelection.All, store.settingsRepository.deckSelection.first())
     }
 }

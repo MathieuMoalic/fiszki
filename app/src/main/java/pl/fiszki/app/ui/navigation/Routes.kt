@@ -24,6 +24,10 @@ data object StatsRoute
 @Serializable
 data object SettingsRoute
 
+/** Réglages pushed over another screen (no bottom bar, a back arrow), optionally scrolled to the AI section. */
+@Serializable
+data class PushedSettingsRoute(val scrollToAi: Boolean = false)
+
 /** Deck ids travel as a comma-separated string; use [selection] / [of] rather than the raw fields. */
 @Serializable
 data class StudyRoute(

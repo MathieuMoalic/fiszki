@@ -53,6 +53,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.relocation.bringIntoViewRequester
+import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -334,6 +336,10 @@ private fun WordForm(state: WordEditUiState, actions: WordEditActions, modifier:
             },
             supportingText = when {
                 state.showErrors && state.plMissing -> ({ Text(stringResource(R.string.word_required)) })
+                state.duplicates.isExact -> ({
+                    val existing = state.duplicates.exact.first().existing
+                    Text(stringResource(R.string.word_exact_inline, existing.plDisplay, existing.fr))
+                })
                 form.kind == WordKind.NOUN -> ({ Text(stringResource(R.string.word_pl_noun_hint)) })
                 else -> null
             },
@@ -377,7 +383,14 @@ private fun WordForm(state: WordEditUiState, actions: WordEditActions, modifier:
             modifier = Modifier.fillMaxWidth().testTag("word_fr"),
         )
 
-        DuplicateFeedback(state = state, actions = actions)
+        // The card with "Ouvrir" / "Ajouter à ce paquet" appears below the keyboard otherwise.
+        val duplicateCard = remember { BringIntoViewRequester() }
+        LaunchedEffect(state.duplicates.isExact, state.duplicates.near.size) {
+            if (!state.duplicates.isClean) duplicateCard.bringIntoView()
+        }
+        Box(Modifier.bringIntoViewRequester(duplicateCard)) {
+            DuplicateFeedback(state = state, actions = actions)
+        }
 
         SectionLabel(stringResource(R.string.word_decks))
         if (state.decks.isEmpty()) {

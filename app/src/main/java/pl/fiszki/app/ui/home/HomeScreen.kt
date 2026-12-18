@@ -75,6 +75,7 @@ fun HomeScreen(
     onOpenGenerate: () -> Unit,
     onOpenDuplicates: () -> Unit,
     onAddWord: () -> Unit,
+    onOpenSettings: () -> Unit = {},
 ) {
     val viewModel = fiszkiViewModel { container, _ -> HomeViewModel.create(container) }
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -90,6 +91,7 @@ fun HomeScreen(
             onOpenGenerate = onOpenGenerate,
             onOpenDuplicates = onOpenDuplicates,
             onAddWord = onAddWord,
+            onOpenSettings = onOpenSettings,
         ),
     )
 }
@@ -103,6 +105,7 @@ data class HomeActions(
     val onOpenGenerate: () -> Unit = {},
     val onOpenDuplicates: () -> Unit = {},
     val onAddWord: () -> Unit = {},
+    val onOpenSettings: () -> Unit = {},
 )
 
 @Composable
@@ -131,7 +134,7 @@ fun HomeScreenContent(
             if (state.isCollectionEmpty) {
                 EmptyCollectionCard(actions)
             } else {
-                TodayCard(state.counts, zone, state.isSelectionEmpty, actions.onStartStudy, actions.onSelectAll)
+                TodayCard(state.counts, zone, state.isSelectionEmpty, actions)
                 DeckPicker(state, actions)
             }
             Shortcuts(actions)
@@ -162,10 +165,10 @@ private fun TodayCard(
     counts: HomeCounts,
     zone: ZoneId,
     selectionEmpty: Boolean,
-    onStartStudy: () -> Unit,
-    onSelectAll: () -> Unit,
+    actions: HomeActions,
 ) {
     val ready = counts as? HomeCounts.Ready
+    val limitReached = ready != null && !ready.canStudy && ready.nextDue == null && ready.newHeldBack > 0
     Card(
         shape = MaterialTheme.shapes.extraLarge,
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.fiszki.cardSurface),
@@ -186,8 +189,12 @@ private fun TodayCard(
             // Nothing due is said inside the button rather than in an extra line, so the card keeps
             // its height and the deck chips below don't move while the user taps them.
             Button(
-                onClick = if (selectionEmpty) onSelectAll else onStartStudy,
-                enabled = ready?.canStudy == true || selectionEmpty,
+                onClick = when {
+                    selectionEmpty -> actions.onSelectAll
+                    limitReached -> actions.onOpenSettings
+                    else -> actions.onStartStudy
+                },
+                enabled = ready?.canStudy == true || selectionEmpty || limitReached,
                 modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
                 shape = MaterialTheme.shapes.medium,
             ) {
@@ -195,6 +202,7 @@ private fun TodayCard(
                 val label = when {
                     counts is HomeCounts.Failed -> stringResource(R.string.home_counts_failed)
                     selectionEmpty -> stringResource(R.string.home_selection_empty)
+                    limitReached -> (ready?.newHeldBack ?: 0).let { pluralStringResource(R.plurals.home_new_limit_reached, it, it) }
                     ready != null && !ready.canStudy ->
                         ready.nextDue?.let { stringResource(R.string.home_next_due, clock(it, zone)) }
                             ?: stringResource(R.string.home_come_back_tomorrow)

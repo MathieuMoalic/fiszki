@@ -26,6 +26,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -35,6 +36,7 @@ import androidx.compose.ui.unit.dp
 import pl.fiszki.app.R
 import pl.fiszki.app.ui.generate.aiErrorText
 import pl.fiszki.core.ports.MistakeExplanation
+import pl.fiszki.core.ports.AiError
 import pl.fiszki.core.text.FrenchTypography
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -44,13 +46,14 @@ fun ExplainSheet(
     onDismiss: () -> Unit,
     onRetry: () -> Unit,
     onSave: () -> Unit,
+    onOpenSettings: () -> Unit = {},
 ) {
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
         containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
     ) {
-        ExplainSheetContent(state, onRetry, onSave)
+        ExplainSheetContent(state, onRetry, onSave, onOpenSettings)
     }
 }
 
@@ -59,6 +62,7 @@ fun ExplainSheetContent(
     state: ExplainState,
     onRetry: () -> Unit,
     onSave: () -> Unit,
+    onOpenSettings: () -> Unit = {},
 ) {
     val word = state.item.word
     Column(
@@ -101,8 +105,20 @@ fun ExplainSheetContent(
                     Text(aiErrorText(status.error), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface)
                 }
                 Spacer(Modifier.height(16.dp))
-                FilledTonalButton(onClick = onRetry, modifier = Modifier.heightIn(min = 48.dp)) {
-                    Text(stringResource(R.string.common_retry))
+                if (status.error.isFixedInSettings()) {
+                    // Retrying is only useful once the key is fixed, so the way there comes first.
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Button(onClick = onOpenSettings, modifier = Modifier.heightIn(min = 48.dp)) {
+                            Text(stringResource(R.string.study_explain_open_settings))
+                        }
+                        TextButton(onClick = onRetry, modifier = Modifier.heightIn(min = 48.dp)) {
+                            Text(stringResource(R.string.common_retry))
+                        }
+                    }
+                } else {
+                    FilledTonalButton(onClick = onRetry, modifier = Modifier.heightIn(min = 48.dp)) {
+                        Text(stringResource(R.string.common_retry))
+                    }
                 }
             }
         }
@@ -170,3 +186,6 @@ private fun ExplanationBody(status: ExplainStatus.Ready, onSave: () -> Unit) {
         }
     }
 }
+
+private fun AiError.isFixedInSettings(): Boolean =
+    this == AiError.NoApiKey || this == AiError.Unauthorized || this == AiError.InvalidApiKey

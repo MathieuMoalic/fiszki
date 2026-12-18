@@ -75,6 +75,28 @@ class HomeScreenContentTest {
     }
 
     @Test
+    fun theNewCardLimitIsNamedAndLeadsToTheSettings() {
+        var opened = 0
+        val held = HomeCounts.Ready(
+            SessionOverview(
+                queue = DailyQueue(items = emptyList(), learningCount = 0, reviewCount = 0, newCount = 0, newHeldBack = 12),
+                today = TodayCounts(newIntroduced = 15, totalReviews = 21),
+                streakDays = 1,
+            ),
+        )
+        compose.setContent {
+            FiszkiTheme {
+                HomeScreenContent(
+                    HomeUiState(decks = decks, selection = DeckSelection.Some(setOf(2)), totalWords = 67, counts = held),
+                    HomeActions(onOpenSettings = { opened++ }),
+                )
+            }
+        }
+        compose.onNodeWithText("Limite du jour atteinte, 12 nouvelles en attente\u00A0: modifier").performScrollTo().performClick()
+        assertEquals(1, opened)
+    }
+
+    @Test
     fun aLongDeckNameKeepsItsCountInView() {
         val long = DeckWithCount(Deck(id = 3, name = "Mes mots très importants pour le travail quotidien au bureau et ailleurs"), 12)
         compose.setContent {

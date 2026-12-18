@@ -13,6 +13,11 @@
     <string name="home_start_study_count">Réviser (%d)</string>
     <string name="home_next_due">Prochaine carte à %s</string>
     <string name="home_selection_empty">Paquets vides\u00A0: réviser «\u00A0Tous\u00A0»</string>
+    <plurals name="home_new_limit_reached">
+        <item quantity="one">Limite du jour atteinte, %1$d nouvelle en attente\u00A0: modifier</item>
+        <item quantity="many">Limite du jour atteinte, %1$d nouvelles en attente\u00A0: modifier</item>
+        <item quantity="other">Limite du jour atteinte, %1$d nouvelles en attente\u00A0: modifier</item>
+    </plurals>
     <string name="home_come_back_tomorrow">Tout est à jour. À demain\u202F!</string>
     <plurals name="home_streak">
         <item quantity="one">%d jour de suite</item>

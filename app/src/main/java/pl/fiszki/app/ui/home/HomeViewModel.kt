@@ -65,6 +65,7 @@ sealed interface HomeCounts {
         val streakDays: Int get() = overview.streakDays
         val canStudy: Boolean get() = !overview.queue.isEmpty
         val nextDue: Long? get() = overview.queue.nextDue
+        val newHeldBack: Int get() = overview.queue.newHeldBack
     }
 }
 

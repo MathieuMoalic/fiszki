@@ -74,7 +74,7 @@ fun DecksScreen(
     onGenerate: (deckId: Long) -> Unit,
     onStudyDeck: (DeckSelection) -> Unit,
 ) {
-    val vm = fiszkiViewModel { c, _ -> DecksViewModel(c.deckRepository, c.clock) }
+    val vm = fiszkiViewModel { c, _ -> DecksViewModel(c.deckRepository, c.clock, c.settingsRepository) }
     val state by vm.state.collectAsStateWithLifecycle()
     DecksContent(
         state = state,

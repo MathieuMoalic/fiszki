@@ -52,6 +52,7 @@
     <string name="word_not_found">Ce mot n’existe plus.</string>
     <string name="word_save_failed">L’enregistrement a échoué. Réessayez.</string>
     <string name="word_exact_title">Ce mot existe déjà</string>
+    <string name="word_exact_inline">Ce mot existe déjà\u00A0: %1$s — %2$s</string>
     <string name="word_open">Ouvrir</string>
     <string name="word_add_to_this_deck">Ajouter à ce paquet</string>
     <string name="word_add_to_these_decks">Ajouter à ces paquets</string>

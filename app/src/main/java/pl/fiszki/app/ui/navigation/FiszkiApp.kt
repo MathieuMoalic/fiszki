@@ -28,6 +28,7 @@ import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
+import androidx.navigation.toRoute
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
@@ -103,6 +104,7 @@ fun FiszkiApp(navController: NavHostController = rememberNavController()) {
                     onOpenGenerate = { nav.navigate(GenerateRoute()) },
                     onOpenDuplicates = { nav.navigate(DuplicatesRoute) },
                     onAddWord = { nav.navigate(WordEditRoute()) },
+                    onOpenSettings = { navController.navigateToTab(SettingsRoute) },
                 )
             }
             composable<WordsRoute> { entry ->
@@ -130,6 +132,17 @@ fun FiszkiApp(navController: NavHostController = rememberNavController()) {
                 StudyScreen(
                     onExit = { nav.back() },
                     onEditWord = { wordId -> nav.navigate(WordEditRoute(wordId = wordId)) },
+                    onOpenAiSettings = { nav.navigate(PushedSettingsRoute(scrollToAi = true)) },
+                    onOpenStudySettings = { nav.navigate(PushedSettingsRoute()) },
+                )
+            }
+            composable<PushedSettingsRoute> { entry ->
+                val nav = ScreenNavigator(navController, entry)
+                SettingsScreen(
+                    onOpenDuplicates = { nav.navigate(DuplicatesRoute) },
+                    onOpenDecks = { nav.navigate(DecksRoute) },
+                    onBack = { nav.back() },
+                    scrollToAi = entry.toRoute<PushedSettingsRoute>().scrollToAi,
                 )
             }
             composable<WordEditRoute> { entry ->

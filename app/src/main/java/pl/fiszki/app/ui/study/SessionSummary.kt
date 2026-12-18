@@ -51,6 +51,7 @@ fun SessionSummary(
     tally: SessionTally,
     onRefresh: () -> Unit,
     onFinish: () -> Unit,
+    onOpenSettings: () -> Unit = {},
     modifier: Modifier = Modifier,
     zone: ZoneId = ZoneId.systemDefault(),
 ) {
@@ -96,9 +97,18 @@ fun SessionSummary(
             }
             Spacer(Modifier.height(24.dp))
             RatingBreakdown(tally, Modifier.widthIn(max = 420.dp))
-        } else {
+        } else if (finished.newHeldBack == 0) {
             Text(
                 stringResource(R.string.study_nothing_body),
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center,
+            )
+        }
+        if (finished.newHeldBack > 0) {
+            if (studied) Spacer(Modifier.height(20.dp))
+            Text(
+                pluralStringResource(R.plurals.study_new_held_back, finished.newHeldBack, finished.newHeldBack),
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,
@@ -124,6 +134,10 @@ fun SessionSummary(
             if (finished.nextDue != null) {
                 OutlinedButton(onClick = onRefresh, modifier = Modifier.heightIn(min = 48.dp)) {
                     Text(stringResource(R.string.study_refresh))
+                }
+            } else if (finished.newHeldBack > 0) {
+                OutlinedButton(onClick = onOpenSettings, modifier = Modifier.heightIn(min = 48.dp)) {
+                    Text(stringResource(R.string.study_change_new_limit))
                 }
             }
             Button(onClick = onFinish, modifier = Modifier.heightIn(min = 48.dp)) {

@@ -20,6 +20,7 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import pl.fiszki.app.ai.AiPrompts
 import pl.fiszki.app.ui.navigation.NO_ID
+import pl.fiszki.app.ui.home.DeckSelectionToggle
 import pl.fiszki.core.duplicates.NearDuplicate
 import pl.fiszki.core.model.Deck
 import pl.fiszki.core.model.DeckSelection
@@ -327,7 +328,9 @@ class GenerateViewModel(
     /** A deck made for these words joins the Accueil selection, so "Réviser" includes them. */
     private suspend fun addToHomeSelection(deckId: Long) {
         try {
-            val current = settings.deckSelection.first()
+            // Read as Accueil shows it: a selection of decks deleted since means "Tous", which already has the deck.
+            val existing = decks.getDecks().mapTo(HashSet()) { it.id }
+            val current = DeckSelectionToggle.sanitize(settings.deckSelection.first(), existing - deckId)
             if (current is DeckSelection.Some) settings.setDeckSelection(current.copy(deckIds = current.deckIds + deckId))
         } catch (e: CancellationException) {
             throw e

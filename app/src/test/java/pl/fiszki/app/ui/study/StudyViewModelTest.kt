@@ -26,6 +26,7 @@ import pl.fiszki.app.ui.study.fakes.FakeSpeaker
 import pl.fiszki.app.ui.study.fakes.MainDispatcherRule
 import pl.fiszki.app.ui.study.fakes.Samples
 import pl.fiszki.app.ui.study.fakes.TestClock
+import pl.fiszki.core.model.DeckSelection
 import pl.fiszki.core.model.Direction
 import pl.fiszki.core.model.FsrsState
 import pl.fiszki.core.model.Rating
@@ -58,6 +59,7 @@ class StudyViewModelTest {
         store: FakeReviewSession.Store,
         handle: SavedStateHandle = SavedStateHandle(),
         memory: StudyMemory = StudyMemory(),
+        selection: DeckSelection = DeckSelection.All,
     ): StudyViewModel {
         val vm = StudyViewModel(
             session = FakeReviewSession(store),
@@ -68,6 +70,7 @@ class StudyViewModelTest {
             clock = clock,
             handle = handle,
             memory = memory,
+            selection = selection,
         )
         runCurrent()
         return vm
@@ -414,6 +417,25 @@ class StudyViewModelTest {
     }
 
     @Test
+    fun aRatingGivenUnderAnotherDeckSelectionIsNotOfferedForUndo() = runTest(main.dispatcher) {
+        val store = FakeReviewSession.Store(listOf(kawa, dom))
+        val memory = StudyMemory()
+        val first = viewModel(store, memory = memory)
+        first.reveal()
+        first.rate(Rating.AGAIN)
+        advanceUntilIdle()
+
+        val oneDeck = viewModel(store, memory = memory, selection = DeckSelection.Some(setOf(7L)))
+        advanceUntilIdle()
+        assertFalse(oneDeck.state.value.canUndo)
+        assertNull(oneDeck.state.value.lastFailed)
+
+        val all = viewModel(store, memory = memory)
+        advanceUntilIdle()
+        assertTrue(all.state.value.canUndo, "the selection it was given under still offers it")
+    }
+
+    @Test
     fun aStaleUndoIsDropped() = runTest(main.dispatcher) {
         val store = FakeReviewSession.Store(listOf(kawa, dom))
         val memory = StudyMemory()
@@ -427,7 +449,7 @@ class StudyViewModelTest {
         advanceUntilIdle()
         assertFalse(second.state.value.canUndo)
         assertNull(second.state.value.lastFailed)
-        assertNull(memory.undoToken)
+        assertNull(memory.last)
     }
 
     @Test

@@ -60,6 +60,13 @@
     <string name="study_missed">Raté\u00A0: %s</string>
     <string name="study_explain">Expliquer</string>
     <string name="study_explain_title">Expliquer mon erreur</string>
+    <string name="study_explain_open_settings">Ouvrir les réglages</string>
+    <plurals name="study_new_held_back">
+        <item quantity="one">Limite de nouvelles cartes du jour atteinte\u00A0: %1$d mot attend demain.</item>
+        <item quantity="many">Limite de nouvelles cartes du jour atteinte\u00A0: %1$d mots attendent demain.</item>
+        <item quantity="other">Limite de nouvelles cartes du jour atteinte\u00A0: %1$d mots attendent demain.</item>
+    </plurals>
+    <string name="study_change_new_limit">Modifier la limite</string>
     <string name="study_explain_loading">L’IA prépare une explication…</string>
     <string name="study_explain_mnemonic">Astuce</string>
     <string name="study_explain_confusables">À ne pas confondre</string>

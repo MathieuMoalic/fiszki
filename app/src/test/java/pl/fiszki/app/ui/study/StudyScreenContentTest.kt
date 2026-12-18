@@ -1,6 +1,9 @@
 package pl.fiszki.app.ui.study
 
 import android.app.Application
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
@@ -209,10 +212,45 @@ class StudyScreenContentTest {
     }
 
     @Test
+    fun aHandoverMessageIsShownBeforeItIsConsumed() {
+        var state by mutableStateOf(
+            StudyUiState(
+                content = reviewing(Samples.card(1, Samples.kawa), revealed = false),
+                message = StudyMessage.HandedOver("kawa"),
+            ),
+        )
+        compose.setContent {
+            FiszkiTheme { StudyScreenContent(state, StudyActions(onMessageShown = { state = state.copy(message = null) })) }
+        }
+        compose.onNodeWithText("Bravo\u202F! «\u00A0kawa\u00A0» passe en FR → PL").assertIsDisplayed()
+    }
+
+    @Test
     fun explanationErrorsAreInFrench() {
         val explain = ExplainState(Samples.card(1, Samples.kawa), ExplainStatus.Error(AiError.NoApiKey))
         compose.setContent { FiszkiTheme { ExplainSheetContent(explain, onRetry = {}, onSave = {}) } }
-        compose.onNodeWithText("Aucune clé API\u00A0: ajoutez-la dans Réglages › IA.").assertIsDisplayed()
+        compose.onNodeWithText("Aucune clé API\u00A0: ajoutez-la dans Réglages › Intelligence artificielle.").assertIsDisplayed()
         compose.onNodeWithText("Réessayer").assertIsDisplayed()
+    }
+
+    @Test
+    fun aMissingKeyOffersTheWayToTheSettings() {
+        var opened = 0
+        val explain = ExplainState(Samples.card(1, Samples.kawa), ExplainStatus.Error(AiError.NoApiKey))
+        compose.setContent { FiszkiTheme { ExplainSheetContent(explain, onRetry = {}, onSave = {}, onOpenSettings = { opened++ }) } }
+        compose.onNodeWithText("Ouvrir les réglages").performClick()
+        assertEquals(1, opened)
+    }
+
+    @Test
+    fun aSelectionHeldBackByTheNewCardLimitSaysSo() {
+        var opened = 0
+        setContent(
+            StudyUiState(content = StudyContent.Finished(TodayCounts(totalReviews = 15), nextDue = null, newHeldBack = 12)),
+            StudyActions(onOpenStudySettings = { opened++ }),
+        )
+        compose.onNodeWithText("Limite de nouvelles cartes du jour atteinte\u00A0: 12 mots attendent demain.").assertIsDisplayed()
+        compose.onNodeWithText("Modifier la limite").performClick()
+        assertEquals(1, opened)
     }
 }

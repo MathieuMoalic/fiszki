@@ -164,6 +164,18 @@ class GenerateViewModelTest {
     }
 
     @Test
+    fun aSelectionOfDeletedDecksStaysTousWhenADeckIsGenerated() = runTest {
+        store.settingsRepository.setDeckSelection(pl.fiszki.core.model.DeckSelection.Some(setOf(9_999L)))
+        val vm = vm(NO_ID)
+        vm.onTopicChange("la banque")
+        vm.generate()
+        advanceUntilIdle()
+        vm.save()
+        advanceUntilIdle()
+        assertEquals(pl.fiszki.core.model.DeckSelection.Some(setOf(9_999L)), store.settingsRepository.deckSelection.first())
+    }
+
+    @Test
     fun anEditIsCheckedAgainstTheOtherProposalsToo() = runTest {
         val vm = vm()
         vm.onTopicChange("cuisine")

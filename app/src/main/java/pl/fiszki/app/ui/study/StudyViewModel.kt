@@ -16,6 +16,7 @@ import kotlinx.coroutines.launch
 import pl.fiszki.app.AppContainer
 import pl.fiszki.app.ui.navigation.StudyRoute
 import pl.fiszki.core.model.CardWithWord
+import pl.fiszki.core.model.DeckSelection
 import pl.fiszki.core.model.Direction
 import pl.fiszki.core.model.Rating
 import pl.fiszki.core.model.StudySettings
@@ -46,6 +47,7 @@ class StudyViewModel(
     private val clock: Clock,
     private val handle: SavedStateHandle,
     private val memory: StudyMemory = StudyMemory(),
+    private val selection: DeckSelection = DeckSelection.All,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(
@@ -249,16 +251,16 @@ class StudyViewModel(
         }
         handle[KEY_UNDO] = token
         handle[KEY_LAST_FAILED] = failedCardId
-        memory.undoToken = token
-        memory.lastFailedCardId = failedCardId
+        memory.last = token?.let { StudyMemory.LastRating(it, failedCardId, selection) }
     }
 
     /** After a process death or a new visit: the last rating can still be undone and explained. */
     private suspend fun restoreLastRating() {
         if (session.canUndo) return
         val fromHandle = handle.contains(KEY_UNDO)
-        val token = if (fromHandle) handle.get<String>(KEY_UNDO) else memory.undoToken
-        val failedId = if (fromHandle) handle.get<Long>(KEY_LAST_FAILED) else memory.lastFailedCardId
+        val remembered = memory.last?.takeIf { it.selection == selection }
+        val token = if (fromHandle) handle.get<String>(KEY_UNDO) else remembered?.undoToken
+        val failedId = if (fromHandle) handle.get<Long>(KEY_LAST_FAILED) else remembered?.failedCardId
         if (token == null) return
         val restored = try {
             session.restoreUndo(token)
@@ -270,8 +272,7 @@ class StudyViewModel(
         if (!restored) {
             handle.remove<String>(KEY_UNDO)
             handle.remove<Long>(KEY_LAST_FAILED)
-            memory.undoToken = null
-            memory.lastFailedCardId = null
+            if (memory.last?.undoToken == token) memory.last = null
             return
         }
         handle[KEY_UNDO] = token
@@ -311,7 +312,7 @@ class StudyViewModel(
             is NextCard.Finished -> {
                 handle.remove<Long>(KEY_CARD_ID)
                 _state.update {
-                    it.copy(content = StudyContent.Finished(next.today, next.nextDue), canUndo = safeCanUndo())
+                    it.copy(content = StudyContent.Finished(next.today, next.nextDue, next.newHeldBack), canUndo = safeCanUndo())
                 }
                 scheduleWake(next.nextDue)
             }
@@ -427,6 +428,7 @@ class StudyViewModel(
                 clock = container.clock,
                 handle = handle,
                 memory = container.studyMemory,
+                selection = selection,
             )
         }
     }

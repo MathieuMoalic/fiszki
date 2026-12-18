@@ -65,6 +65,8 @@ import pl.fiszki.core.model.Rating
 fun StudyScreen(
     onExit: () -> Unit,
     onEditWord: (wordId: Long) -> Unit,
+    onOpenAiSettings: () -> Unit = {},
+    onOpenStudySettings: () -> Unit = {},
 ) {
     val viewModel = fiszkiViewModel { container, handle -> StudyViewModel.create(container, handle) }
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -85,6 +87,8 @@ fun StudyScreen(
             onDismissExplain = viewModel::dismissExplain,
             onSaveExplanation = viewModel::saveExplanationToNote,
             onMessageShown = viewModel::consumeMessage,
+            onOpenAiSettings = onOpenAiSettings,
+            onOpenStudySettings = onOpenStudySettings,
         ),
     )
 }
@@ -102,6 +106,8 @@ data class StudyActions(
     val onDismissExplain: () -> Unit = {},
     val onSaveExplanation: () -> Unit = {},
     val onMessageShown: () -> Unit = {},
+    val onOpenAiSettings: () -> Unit = {},
+    val onOpenStudySettings: () -> Unit = {},
 )
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -118,8 +124,9 @@ fun StudyScreenContent(state: StudyUiState, actions: StudyActions) {
             StudyMessage.RateFailed -> context.getString(R.string.study_msg_rate_failed)
             StudyMessage.UndoFailed -> context.getString(R.string.study_msg_undo_failed)
         }
-        actions.onMessageShown()
+        // Consuming first would change the effect's key and cancel the snackbar before it shows.
         snackbarHostState.showSnackbar(text)
+        actions.onMessageShown()
     }
 
     val reviewing = state.content as? StudyContent.Reviewing
@@ -171,6 +178,7 @@ fun StudyScreenContent(state: StudyUiState, actions: StudyActions) {
                         tally = state.tally,
                         onRefresh = actions.onRefresh,
                         onFinish = actions.onExit,
+                        onOpenSettings = actions.onOpenStudySettings,
                     )
                     is StudyContent.Reviewing -> ReviewingPane(content, state, actions)
                 }
@@ -184,6 +192,7 @@ fun StudyScreenContent(state: StudyUiState, actions: StudyActions) {
             onDismiss = actions.onDismissExplain,
             onRetry = actions.onRetryExplain,
             onSave = actions.onSaveExplanation,
+            onOpenSettings = actions.onOpenAiSettings,
         )
     }
 }

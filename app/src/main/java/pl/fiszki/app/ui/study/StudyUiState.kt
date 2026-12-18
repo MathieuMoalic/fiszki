@@ -35,6 +35,8 @@ sealed interface StudyContent {
         val today: TodayCounts,
         /** When a (re)learning card comes back today, if any. */
         val nextDue: Long?,
+        /** New cards of this selection that today's new-card limit keeps back. */
+        val newHeldBack: Int = 0,
     ) : StudyContent
 
     data object Failed : StudyContent
