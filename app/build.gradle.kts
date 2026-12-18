@@ -17,6 +17,7 @@ android {
         versionCode = 1
         versionName = "1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        buildConfigField("String", "FEEDBACK_REPO_URL", "\"https://github.com/MathieuMoalic/fiszki\"")
     }
 
     buildTypes {

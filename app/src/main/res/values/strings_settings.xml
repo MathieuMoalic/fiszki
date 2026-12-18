@@ -113,4 +113,18 @@
     <string name="settings_import_merge_desc">Fusionner\u00A0: ajoute les mots absents avec leur progression. Pour un mot déjà présent, la progression la plus avancée (la vôtre ou celle du fichier) est conservée, et les notes et exemples du fichier sont ajoutés.</string>
     <string name="settings_import_replace">Remplacer</string>
     <string name="settings_import_replace_desc">Remplacer\u00A0: efface toute votre collection actuelle et la remplace par le fichier. La clé API reste sur l’appareil\u202F; le modèle IA du fichier est repris, et son adresse d’API seulement si elle désigne le même serveur ou si aucune clé n’est enregistrée.</string>
+    <string name="settings_section_feedback">Retours</string>
+    <string name="settings_feedback_desc">Un bug, une idée, un mot incorrect\u202F? Décrivez-le\u00A0: Fiszki ouvre GitHub avec votre message prêt à envoyer.</string>
+    <string name="settings_feedback_open">Envoyer un retour</string>
+    <string name="settings_feedback_title">Envoyer un retour</string>
+    <string name="settings_feedback_kind_bug">Bug</string>
+    <string name="settings_feedback_kind_idea">Idée</string>
+    <string name="settings_feedback_kind_content">Mot incorrect</string>
+    <string name="settings_feedback_text_label">Votre message</string>
+    <string name="settings_feedback_hint_bug">Ce que vous avez fait, ce qui s’est passé, ce que vous attendiez</string>
+    <string name="settings_feedback_hint_idea">Ce qui vous manque et pourquoi</string>
+    <string name="settings_feedback_hint_content">Le mot, ce qui ne va pas (traduction, genre, aspect, exemple) et la bonne version</string>
+    <string name="settings_feedback_context_note">La version de l’app, d’Android et le modèle du téléphone sont ajoutés. Rien n’est envoyé avant que vous validiez sur GitHub.</string>
+    <string name="settings_feedback_send">Ouvrir GitHub</string>
+    <string name="settings_feedback_no_browser">Aucun navigateur trouvé\u00A0: le retour est copié dans le presse-papiers.</string>
 </resources>

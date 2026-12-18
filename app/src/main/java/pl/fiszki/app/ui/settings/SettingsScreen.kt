@@ -83,12 +83,14 @@ import java.util.Date
 import java.util.Locale
 import kotlinx.coroutines.launch
 import pl.fiszki.app.R
+import pl.fiszki.app.ui.common.SnackbarClearance
 import pl.fiszki.app.data.backup.BackupDocuments
 import pl.fiszki.app.tts.TtsInstall
 import pl.fiszki.app.ui.common.fiszkiViewModel
 import pl.fiszki.app.ui.generate.aiErrorText
 import pl.fiszki.app.ui.theme.fiszki
 import pl.fiszki.core.backup.ImportMode
+import pl.fiszki.core.feedback.FeedbackKind
 import pl.fiszki.core.model.StudySettings
 import pl.fiszki.core.ports.SpeakerAvailability
 
@@ -202,6 +204,14 @@ fun SettingsScreen(
             },
             onConfirmImport = vm::confirmImport,
             onCancelImport = vm::cancelImport,
+            onSendFeedback = { kind, text ->
+                if (FeedbackSender.send(context, kind, text)) {
+                    true
+                } else {
+                    scope.launch { snackbar.showSnackbar(res.getString(R.string.settings_feedback_no_browser)) }
+                    false
+                }
+            },
         ),
     )
 }
@@ -229,6 +239,7 @@ class SettingsActions(
     val onImport: () -> Unit = {},
     val onConfirmImport: (ImportMode) -> Unit = {},
     val onCancelImport: () -> Unit = {},
+    val onSendFeedback: (FeedbackKind, String) -> Boolean = { _, _ -> true },
 )
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -243,6 +254,7 @@ fun SettingsContent(
     val scroll = rememberScrollState()
     var aiTop by remember { mutableStateOf<Int?>(null) }
     var scrolledToAi by rememberSaveable { mutableStateOf(false) }
+    var feedbackOpen by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(scrollToAi, aiTop) {
         val top = aiTop ?: return@LaunchedEffect
         if (scrollToAi && !scrolledToAi) {
@@ -271,7 +283,7 @@ fun SettingsContent(
                 .padding(padding)
                 .imePadding()
                 .verticalScroll(scroll)
-                .padding(bottom = 24.dp),
+                .padding(bottom = SnackbarClearance),
         ) {
             StudySection(state.study, actions)
             SectionDivider()
@@ -284,7 +296,16 @@ fun SettingsContent(
             TtsSection(state.tts, actions)
             SectionDivider()
             BackupSection(state, actions)
+            SectionDivider()
+            FeedbackSection(onOpen = { feedbackOpen = true })
         }
+    }
+
+    if (feedbackOpen) {
+        FeedbackDialog(
+            onDismiss = { feedbackOpen = false },
+            onSend = { kind, text -> if (actions.onSendFeedback(kind, text)) feedbackOpen = false },
+        )
     }
 
     state.pendingImport?.let { pending ->
@@ -535,6 +556,21 @@ private fun BackupSection(state: SettingsUiState, actions: SettingsActions) {
                 Text(stringResource(R.string.settings_backup_import))
             }
             if (state.backupBusy) CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
+        }
+    }
+}
+
+@Composable
+private fun FeedbackSection(onOpen: () -> Unit) {
+    SectionTitle(stringResource(R.string.settings_section_feedback))
+    Column(Modifier.padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(
+            stringResource(R.string.settings_feedback_desc),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        OutlinedButton(onClick = onOpen, modifier = Modifier.testTag("feedback_open")) {
+            Text(stringResource(R.string.settings_feedback_open))
         }
     }
 }

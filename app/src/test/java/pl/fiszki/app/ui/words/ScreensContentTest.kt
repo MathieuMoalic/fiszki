@@ -1,6 +1,10 @@
 package pl.fiszki.app.ui.words
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
@@ -35,6 +39,7 @@ import pl.fiszki.app.ui.generate.GenerateContent
 import pl.fiszki.app.ui.generate.GeneratePhase
 import pl.fiszki.app.ui.generate.GenerateUiState
 import pl.fiszki.app.ui.generate.ProposalItem
+import pl.fiszki.app.ui.settings.FeedbackForm
 import pl.fiszki.app.ui.settings.SettingsActions
 import pl.fiszki.app.ui.settings.SettingsContent
 import pl.fiszki.app.ui.settings.SettingsUiState
@@ -50,6 +55,7 @@ import pl.fiszki.core.duplicates.DuplicateKind
 import pl.fiszki.core.duplicates.DuplicatePair
 import pl.fiszki.core.duplicates.ExactDuplicate
 import pl.fiszki.core.duplicates.NearDuplicate
+import pl.fiszki.core.feedback.FeedbackKind
 import pl.fiszki.core.duplicates.NearReason
 import pl.fiszki.core.model.AiSettings
 import pl.fiszki.core.model.Deck
@@ -229,6 +235,30 @@ class ScreensContentTest {
         compose.onNodeWithText("Clé API enregistrée (chiffrée sur l’appareil)").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Installer la voix polonaise").performScrollTo().performClick()
         assertEquals(1, installs)
+    }
+
+    @Test
+    fun feedbackFormPicksAKindAndTakesText() {
+        var kind = FeedbackKind.BUG
+        var text = ""
+        show {
+            var k by remember { mutableStateOf(kind) }
+            var t by remember { mutableStateOf(text) }
+            FeedbackForm(kind = k, text = t, onKind = { k = it; kind = it }, onText = { t = it; text = it })
+        }
+        compose.onNodeWithText("Mot incorrect").assertIsDisplayed()
+        compose.onNodeWithTag("feedback_kind_CONTENT").performClick()
+        compose.onNodeWithTag("feedback_text").performTextInput("kawa est féminin")
+        assertEquals(FeedbackKind.CONTENT, kind)
+        assertEquals("kawa est féminin", text)
+        compose.onNodeWithText("La version de l’app, d’Android et le modèle du téléphone sont ajoutés. Rien n’est envoyé avant que vous validiez sur GitHub.").assertIsDisplayed()
+    }
+
+    @Test
+    fun settingsOffersToSendFeedback() {
+        show { SettingsContent(state = SettingsUiState(), actions = SettingsActions()) }
+        compose.onNodeWithTag("feedback_open").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Envoyer un retour").assertIsDisplayed()
     }
 
     @Test

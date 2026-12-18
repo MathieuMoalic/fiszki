@@ -31,7 +31,10 @@ The full set of screenshots is in [`docs/screenshots/final/`](docs/screenshots/f
   - « Expliquer mon erreur » appears after an « Encore » rating and gives a short explanation, a mnemonic and words you might confuse.
 - **Audio.** Android TextToSpeech in pl-PL, with auto-play and replay. If no Polish voice exists, the speaker buttons are hidden and Réglages offers to install one.
 - **Backup.** JSON export and import through the system file picker. Import can replace the collection or merge into it. The API key is never exported.
+- **Feedback from the app.** Réglages → Retours → « Envoyer un retour »: pick Bug, Idée or Mot incorrect, write a line, and Fiszki opens a pre-filled GitHub issue (app version, Android version and device added) for you to submit. No account or token is stored in the app.
 - **Dark theme only and portrait only.** Navy surfaces with a red accent. A review in progress survives process death without losing ratings.
+
+Working on the code with an AI agent? Start with [`AGENTS.md`](AGENTS.md).
 
 ## Architecture
 
