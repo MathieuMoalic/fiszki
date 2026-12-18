@@ -22,12 +22,15 @@ class AiModule(
     }
 
     companion object {
-        /** Generating 15 cards with a large model can take close to a minute. */
+        /**
+         * Answers are not streamed, so the read timeout covers the whole generation: 15 cards from a
+         * thinking model took about 25 s against the LLM gateway, and 50 cards take a few times that.
+         */
         fun defaultHttpClient(): OkHttpClient = OkHttpClient.Builder()
             .connectTimeout(15, TimeUnit.SECONDS)
             .writeTimeout(15, TimeUnit.SECONDS)
-            .readTimeout(90, TimeUnit.SECONDS)
-            .callTimeout(120, TimeUnit.SECONDS)
+            .readTimeout(150, TimeUnit.SECONDS)
+            .callTimeout(180, TimeUnit.SECONDS)
             .retryOnConnectionFailure(true)
             .build()
     }

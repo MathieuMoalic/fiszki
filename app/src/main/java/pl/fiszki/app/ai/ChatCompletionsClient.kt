@@ -48,6 +48,8 @@ data class ChatOptions(
     val jsonMode: Boolean,
     val maxTokens: Int,
     val temperature: Double? = null,
+    /** False when any 2xx answer will do, even with no text (the connection test). */
+    val requireContent: Boolean = true,
 )
 
 data class Completion(
@@ -152,29 +154,18 @@ class ChatCompletionsClient(
             return Attempt.Failed(AiError.Network(e.javaClass.simpleName))
         }
 
-        return response.use { r ->
-            val text = try {
-                r.body?.string().orEmpty()
-            } catch (e: SocketTimeoutException) {
-                return Attempt.Failed(AiError.Timeout)
-            } catch (e: InterruptedIOException) {
-                return Attempt.Failed(AiError.Timeout)
-            } catch (e: IOException) {
-                return Attempt.Failed(AiError.Network(e.javaClass.simpleName))
+        if (response.code !in 200..299) {
+            val message = providerErrorMessage(response.body)
+            return if (response.code == 400 || response.code == 422) {
+                Attempt.Rejected(response.code, message)
+            } else {
+                Attempt.Failed(httpError(response.code, message, model, response.retryAfterSeconds))
             }
-            if (!r.isSuccessful) {
-                val message = providerErrorMessage(text)
-                return if (r.code == 400 || r.code == 422) {
-                    Attempt.Rejected(r.code, message)
-                } else {
-                    Attempt.Failed(httpError(r.code, message, model, retryAfterSeconds(r)))
-                }
-            }
-            parseCompletion(text, model)
         }
+        return parseCompletion(response.body, model, options.requireContent)
     }
 
-    private fun parseCompletion(text: String, model: String): Attempt {
+    private fun parseCompletion(text: String, model: String, requireContent: Boolean): Attempt {
         val root = try {
             json.parseToJsonElement(text) as? JsonObject
         } catch (e: Exception) {
@@ -196,11 +187,11 @@ class ChatCompletionsClient(
         val content = contentText(message?.get("content"))
         val finishReason = (choice?.get("finish_reason") as? JsonPrimitive)?.contentOrNull
         val answeredModel = (root["model"] as? JsonPrimitive)?.contentOrNull
-        if (content.isNullOrBlank()) {
+        if (content.isNullOrBlank() && requireContent) {
             val refusal = (message?.get("refusal") as? JsonPrimitive)?.contentOrNull
             return Attempt.Failed(AiError.BadResponse(refusal?.take(MAX_DETAIL) ?: "réponse vide"))
         }
-        return Attempt.Ok(Completion(content, answeredModel, finishReason))
+        return Attempt.Ok(Completion(content.orEmpty(), answeredModel, finishReason))
     }
 
     /** Content is a string for most providers, an array of typed parts for a few. */
@@ -243,9 +234,6 @@ class ChatCompletionsClient(
         else -> AiError.Server(code, message)
     }
 
-    private fun retryAfterSeconds(response: Response): Long? =
-        response.header("Retry-After")?.trim()?.toLongOrNull()?.takeIf { it >= 0 }
-
     companion object {
         const val OPENROUTER_REFERER = "android-app://pl.fiszki"
         const val OPENROUTER_TITLE = "Fiszki"
@@ -275,11 +263,29 @@ class ChatCompletionsClient(
     }
 }
 
-private suspend fun Call.await(): Response = suspendCancellableCoroutine { cont ->
+private class HttpAnswer(val code: Int, val retryAfterSeconds: Long?, val body: String)
+
+/**
+ * Runs the call and reads the whole body on OkHttp's own thread: reading it after resuming would put
+ * socket I/O on the caller's dispatcher, which is the main thread for a ViewModel.
+ */
+private suspend fun Call.await(): HttpAnswer = suspendCancellableCoroutine { cont ->
     enqueue(
         object : Callback {
             override fun onResponse(call: Call, response: Response) {
-                cont.resume(response) { _, value, _ -> value.close() }
+                val answer = try {
+                    response.use {
+                        HttpAnswer(
+                            code = it.code,
+                            retryAfterSeconds = it.header("Retry-After")?.trim()?.toLongOrNull()?.takeIf { s -> s >= 0 },
+                            body = it.body?.string().orEmpty(),
+                        )
+                    }
+                } catch (e: IOException) {
+                    if (cont.isActive) cont.resumeWithException(e)
+                    return
+                }
+                if (cont.isActive) cont.resume(answer) { _, _, _ -> }
             }
 
             override fun onFailure(call: Call, e: IOException) {

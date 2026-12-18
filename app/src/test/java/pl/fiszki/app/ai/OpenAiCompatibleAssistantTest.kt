@@ -388,4 +388,24 @@ class OpenAiCompatibleAssistantTest {
         assertEquals("Fiszki", request.getHeader("X-Title"))
         assertEquals(ChatCompletionsClient.OPENROUTER_REFERER, request.getHeader("HTTP-Referer"))
     }
+
+    @Test
+    fun responseBodyIsNotReadOnTheCallersThread() {
+        val readers = mutableListOf<Thread>()
+        http = OkHttpClient.Builder()
+            .eventListener(object : okhttp3.EventListener() {
+                override fun responseBodyEnd(call: okhttp3.Call, byteCount: Long) {
+                    synchronized(readers) { readers += Thread.currentThread() }
+                }
+            })
+            .build()
+        server.enqueue(completion("OK"))
+
+        val caller = Thread.currentThread()
+        val result = kotlinx.coroutines.runBlocking { assistant().testConnection() }
+
+        assertTrue(result is AiResult.Success)
+        assertEquals(1, readers.size)
+        assertTrue("socket reads stay off the caller (the main thread in the app)", readers.single() != caller)
+    }
 }

@@ -21,17 +21,17 @@ class OpenAiCompatibleAssistant(
         val count = request.count.coerceIn(1, 50)
         return ask(
             AiPrompts.generateCards(request.copy(count = count)),
-            ChatOptions(jsonMode = true, maxTokens = (count * 220 + 600).coerceAtMost(12_000), temperature = 0.7),
+            ChatOptions(jsonMode = true, maxTokens = (count * 350 + THINKING_ALLOWANCE).coerceAtMost(24_000), temperature = 0.7),
         ) { AiResponseParser.parseCards(it, count) }
     }
 
     override suspend fun exampleSentence(word: Word): AiResult<ExampleSentence> =
-        ask(AiPrompts.exampleSentence(word), ChatOptions(jsonMode = true, maxTokens = 400, temperature = 0.8)) {
+        ask(AiPrompts.exampleSentence(word), ChatOptions(jsonMode = true, maxTokens = 400 + THINKING_ALLOWANCE, temperature = 0.8)) {
             AiResponseParser.parseExample(it)
         }
 
     override suspend fun explainMistake(request: ExplainMistakeRequest): AiResult<MistakeExplanation> =
-        ask(AiPrompts.explainMistake(request), ChatOptions(jsonMode = true, maxTokens = 900, temperature = 0.4)) {
+        ask(AiPrompts.explainMistake(request), ChatOptions(jsonMode = true, maxTokens = 900 + THINKING_ALLOWANCE, temperature = 0.4)) {
             AiResponseParser.parseExplanation(it)
         }
 
@@ -41,7 +41,7 @@ class OpenAiCompatibleAssistant(
             val result = client.complete(
                 cfg,
                 listOf(ChatMessage.user(AiPrompts.TEST_CONNECTION)),
-                ChatOptions(jsonMode = false, maxTokens = 16),
+                ChatOptions(jsonMode = false, maxTokens = 16 + THINKING_ALLOWANCE, requireContent = false),
             )
         ) {
             is AiResult.Success -> AiResult.Success(result.value.model?.takeIf { it.isNotBlank() } ?: cfg.model.trim())
@@ -72,5 +72,13 @@ class OpenAiCompatibleAssistant(
         throw e
     } catch (e: Exception) {
         null
+    }
+
+    private companion object {
+        /**
+         * Models that think before answering (e.g. Claude with adaptive thinking behind LiteLLM) spend
+         * hidden tokens out of max_tokens; without this headroom answers come back cut off.
+         */
+        const val THINKING_ALLOWANCE = 4000
     }
 }
