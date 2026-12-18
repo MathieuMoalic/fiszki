@@ -10,6 +10,8 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.hasTestTag
@@ -37,6 +39,7 @@ import pl.fiszki.app.ui.settings.SettingsActions
 import pl.fiszki.app.ui.settings.SettingsContent
 import pl.fiszki.app.ui.settings.SettingsUiState
 import pl.fiszki.app.ui.testing.ComposeHostActivityRule
+import pl.fiszki.app.ui.testing.FakeStore
 import pl.fiszki.app.ui.theme.FiszkiTheme
 import pl.fiszki.app.ui.wordedit.WordEditActions
 import pl.fiszki.app.ui.wordedit.WordEditContent
@@ -88,6 +91,26 @@ class ScreensContentTest {
         compose.onNodeWithText("f.").assertIsDisplayed()
         compose.onNodeWithText("Verbe").assertIsDisplayed()
         compose.onNodeWithText("2 mots").assertIsDisplayed()
+    }
+
+    @Test
+    fun searchFieldKeepsEveryLetterWhileTheListLagsBehind() {
+        // The list state never catches up here, as when filtering runs on a busy background thread.
+        val vm = WordsViewModel(
+            FakeStore().wordRepository, FakeStore().deckRepository, androidx.lifecycle.SavedStateHandle(),
+            pl.fiszki.app.ui.navigation.NO_ID, kotlinx.coroutines.test.StandardTestDispatcher(),
+        )
+        show {
+            WordsContent(
+                state = WordsUiState(loading = false),
+                query = vm.query,
+                onQueryChange = vm::onQueryChange, onFilterChange = {}, onAddWord = {}, onEditWord = {},
+                onOpenDecks = {}, onOpenGenerate = {}, onOpenDuplicates = {},
+            )
+        }
+        "lekarz".forEach { compose.onNodeWithTag("words_search").performTextInput(it.toString()) }
+        compose.onNodeWithTag("words_search").assertTextContains("lekarz")
+        assertEquals("lekarz", vm.query)
     }
 
     @Test

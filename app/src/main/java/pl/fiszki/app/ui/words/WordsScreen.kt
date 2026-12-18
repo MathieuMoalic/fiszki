@@ -75,6 +75,7 @@ fun WordsScreen(
     val state by vm.state.collectAsStateWithLifecycle()
     WordsContent(
         state = state,
+        query = vm.query,
         onQueryChange = vm::onQueryChange,
         onFilterChange = vm::onFilterChange,
         onAddWord = { onAddWord(state.filter.deckIdForNewWord) },
@@ -89,6 +90,8 @@ fun WordsScreen(
 @Composable
 fun WordsContent(
     state: WordsUiState,
+    /** The field's own text, updated synchronously: [WordsUiState.query] lags behind while the list is filtered. */
+    query: String = state.query,
     onQueryChange: (String) -> Unit,
     onFilterChange: (WordsFilter) -> Unit,
     onAddWord: () -> Unit,
@@ -137,7 +140,7 @@ fun WordsContent(
         },
     ) { padding ->
         Column(Modifier.fillMaxSize().padding(padding)) {
-            SearchField(query = state.query, onQueryChange = onQueryChange)
+            SearchField(query = query, onQueryChange = onQueryChange)
             FilterRow(state = state, onFilterChange = onFilterChange)
             when {
                 state.loading -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {

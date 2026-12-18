@@ -3,6 +3,9 @@ package pl.fiszki.app.ui.words
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import kotlin.coroutines.CoroutineContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -84,7 +87,14 @@ class WordsViewModel(
     /** The search runs over every word in the filter on each keystroke: kept off the main thread. */
     compute: CoroutineContext = Dispatchers.Default,
 ) : ViewModel() {
-    private val query = handle.getStateFlow(KEY_QUERY, "")
+    private val queryFlow = handle.getStateFlow(KEY_QUERY, "")
+
+    /**
+     * The search field's text. A text field fed through the background-filtered [state] gets its own
+     * keystrokes back late, restarts the IME connection and loses letters, so it reads this instead.
+     */
+    var query: String by mutableStateOf(queryFlow.value)
+        private set
     private val filterId = handle.getStateFlow(KEY_FILTER, initialDeckId)
 
     private val deckList = decks.observeDecks()
@@ -103,7 +113,7 @@ class WordsViewModel(
         deckList,
         decks.observeUnassignedCount(),
         wordsInFilter,
-        query,
+        queryFlow,
     ) { deckList, unassigned, (filter, inFilter), q ->
         val deckNames = deckList.associate { it.deck.id to it.deck.name }
         val matching = if (q.isBlank()) {
@@ -123,10 +133,11 @@ class WordsViewModel(
     }.flowOn(compute).stateIn(
         viewModelScope,
         SharingStarted.WhileSubscribed(5_000),
-        WordsUiState(query = query.value, filter = WordsFilter.fromRouteId(initialDeckId)),
+        WordsUiState(query = queryFlow.value, filter = WordsFilter.fromRouteId(initialDeckId)),
     )
 
     fun onQueryChange(value: String) {
+        query = value
         handle[KEY_QUERY] = value
     }
 
