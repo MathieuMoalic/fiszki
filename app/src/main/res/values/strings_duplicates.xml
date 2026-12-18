@@ -1,4 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="fr">
     <string name="duplicates_title">Doublons</string>
+    <string name="duplicate_reason_diacritics">même mot sans les accents</string>
+    <string name="duplicate_reason_meaning">même sens en français</string>
+    <string name="duplicates_kind_exact">Identique</string>
+    <string name="duplicates_kind_near">Proche</string>
+    <plurals name="duplicates_count">
+        <item quantity="one">%1$d paire suspecte</item>
+        <item quantity="other">%1$d paires suspectes</item>
+    </plurals>
+    <plurals name="duplicates_reviews">
+        <item quantity="one">%1$d révision</item>
+        <item quantity="other">%1$d révisions</item>
+    </plurals>
+    <string name="duplicates_kept">Conservé</string>
+    <string name="duplicates_keep_hint">Une fusion garde « %1$s », le mot le plus avancé.</string>
+    <string name="duplicates_merge">Fusionner</string>
+    <string name="duplicates_dismiss">Pas un doublon</string>
+    <string name="duplicates_merge_title">Fusionner ces mots ?</string>
+    <string name="duplicates_merge_keep">« %1$s » est conservé, « %2$s » est supprimé.</string>
+    <string name="duplicates_merge_rule_decks">• Les paquets des deux mots sont réunis.</string>
+    <string name="duplicates_merge_rule_cards">• Pour chaque sens (PL → FR et FR → PL), la carte la plus avancée est gardée.</string>
+    <string name="duplicates_merge_rule_history">• Tout l’historique de révision est conservé.</string>
+    <string name="duplicates_merge_rule_fields">• Les champs vides de « %1$s » (exemple, note…) sont complétés.</string>
+    <string name="duplicates_merged">Fusion faite : « %1$s » est conservé.</string>
+    <string name="duplicates_failed">L’opération a échoué. Réessayez.</string>
+    <string name="duplicates_empty_title">Aucun doublon détecté</string>
+    <string name="duplicates_empty_body">Les mots identiques ou proches (mêmes lettres sans accents, même sens en français) apparaîtront ici.</string>
 </resources>

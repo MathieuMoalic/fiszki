@@ -1,4 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="fr">
     <string name="decks_title">Paquets</string>
+    <string name="decks_new">Nouveau paquet</string>
+    <string name="decks_create">Créer</string>
+    <string name="decks_name">Nom du paquet</string>
+    <string name="decks_name_blank">Indiquez un nom.</string>
+    <string name="decks_name_too_long">%1$d caractères au maximum.</string>
+    <string name="decks_name_exists">Un paquet porte déjà ce nom.</string>
+    <string name="decks_rename">Renommer</string>
+    <string name="decks_rename_title">Renommer le paquet</string>
+    <string name="decks_generate">Générer avec l’IA</string>
+    <string name="decks_study">Réviser %1$s</string>
+    <string name="decks_actions">Actions pour %1$s</string>
+    <string name="decks_builtin">De base</string>
+    <plurals name="decks_word_count">
+        <item quantity="one">%1$d mot</item>
+        <item quantity="other">%1$d mots</item>
+    </plurals>
+    <string name="decks_delete_title">Supprimer « %1$s » ?</string>
+    <string name="decks_delete_body">Seul le paquet est supprimé : ses mots et leur progression restent dans vos autres paquets, ou dans « Sans paquet ».</string>
+    <string name="decks_empty_title">Aucun paquet</string>
+    <string name="decks_empty_body">Créez un paquet pour ranger vos mots. Un mot peut appartenir à plusieurs paquets.</string>
+    <string name="decks_failed">L’opération a échoué. Réessayez.</string>
 </resources>

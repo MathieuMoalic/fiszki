@@ -1,4 +1,92 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="fr">
     <string name="settings_title">Réglages</string>
+    <string name="settings_save_failed">L’enregistrement du réglage a échoué.</string>
+
+    <!-- Révision -->
+    <string name="settings_section_study">Révision</string>
+    <string name="settings_new_per_day">Nouvelles cartes par jour</string>
+    <string name="settings_new_per_day_desc">Tous paquets confondus</string>
+    <string name="settings_review_cap">Révisions maximum par jour</string>
+    <string name="settings_review_cap_desc">Au-delà, les révisions attendent le lendemain</string>
+    <string name="settings_handover_days">Passage au sens FR → PL</string>
+    <string name="settings_handover_days_desc">Quand la carte PL → FR revient dans au moins…</string>
+    <plurals name="settings_days">
+        <item quantity="one">%1$d j</item>
+        <item quantity="other">%1$d j</item>
+    </plurals>
+    <string name="settings_retention">Taux de rétention visé</string>
+    <string name="settings_retention_desc">Plus il est élevé, plus les cartes reviennent souvent</string>
+    <string name="settings_percent">%1$d %%</string>
+    <string name="settings_autoplay">Lecture automatique</string>
+    <string name="settings_autoplay_desc">Prononcer le polonais quand il s’affiche</string>
+    <string name="settings_reset_study">Rétablir les valeurs par défaut</string>
+    <string name="settings_decrease">Diminuer : %1$s</string>
+    <string name="settings_increase">Augmenter : %1$s</string>
+
+    <!-- Collection -->
+    <string name="settings_section_collection">Collection</string>
+    <string name="settings_open_decks">Paquets</string>
+    <string name="settings_open_duplicates">Doublons</string>
+
+    <!-- IA -->
+    <string name="settings_section_ai">Intelligence artificielle</string>
+    <string name="settings_ai_desc">Toute API compatible OpenAI (chat completions). OpenRouter par défaut.</string>
+    <string name="settings_ai_base_url">Adresse de l’API</string>
+    <string name="settings_ai_model">Modèle</string>
+    <string name="settings_ai_model_hint">ex. : anthropic/claude-sonnet-4.5</string>
+    <string name="settings_ai_reset">OpenRouter par défaut</string>
+    <string name="settings_ai_endpoint_saved">Adresse et modèle enregistrés.</string>
+    <string name="settings_ai_key">Clé API</string>
+    <string name="settings_ai_key_replace">Remplacer la clé API</string>
+    <string name="settings_ai_key_stored">Clé API enregistrée (chiffrée sur l’appareil)</string>
+    <string name="settings_ai_key_missing">Aucune clé API</string>
+    <string name="settings_ai_key_save">Enregistrer la clé</string>
+    <string name="settings_ai_key_remove">Supprimer la clé</string>
+    <string name="settings_ai_key_saved">Clé API enregistrée.</string>
+    <string name="settings_ai_key_removed">Clé API supprimée.</string>
+    <string name="settings_ai_test">Tester la connexion</string>
+    <string name="settings_ai_test_ok">Connexion réussie (modèle : %1$s).</string>
+
+    <!-- Audio -->
+    <string name="settings_section_audio">Audio</string>
+    <string name="settings_tts_checking">Vérification de la synthèse vocale…</string>
+    <string name="settings_tts_ready">Voix polonaise disponible.</string>
+    <string name="settings_tts_missing_voice">Aucune voix polonaise installée : les boutons d’écoute sont masqués.</string>
+    <string name="settings_tts_unavailable">Synthèse vocale indisponible : les boutons d’écoute sont masqués.</string>
+    <string name="settings_tts_install">Installer la voix polonaise</string>
+    <string name="settings_tts_sample">Écouter un exemple</string>
+    <string name="settings_tts_no_installer">Aucune application de synthèse vocale trouvée.</string>
+
+    <!-- Sauvegarde -->
+    <string name="settings_section_backup">Sauvegarde</string>
+    <string name="settings_backup_desc">Fichier JSON avec vos mots, paquets, cartes, historique et réglages (sans la clé API).</string>
+    <string name="settings_backup_export">Exporter</string>
+    <string name="settings_backup_import">Importer</string>
+    <string name="settings_backup_no_picker">Aucune application de fichiers disponible.</string>
+    <string name="settings_backup_read_failed">Impossible de lire ce fichier.</string>
+    <string name="settings_backup_invalid">Ce fichier n’est pas une sauvegarde Fiszki valide.</string>
+    <string name="settings_backup_write_failed">L’export a échoué.</string>
+    <string name="settings_backup_import_failed">L’import a échoué : votre collection n’a pas été modifiée.</string>
+    <plurals name="settings_exported">
+        <item quantity="one">Sauvegarde exportée (%1$d mot).</item>
+        <item quantity="other">Sauvegarde exportée (%1$d mots).</item>
+    </plurals>
+    <plurals name="settings_imported">
+        <item quantity="one">Import terminé : %1$d mot ajouté.</item>
+        <item quantity="other">Import terminé : %1$d mots ajoutés.</item>
+    </plurals>
+    <plurals name="settings_imported_present">
+        <item quantity="one">%1$d déjà présent.</item>
+        <item quantity="other">%1$d déjà présents.</item>
+    </plurals>
+    <string name="settings_import_title">Importer la sauvegarde ?</string>
+    <plurals name="settings_import_summary">
+        <item quantity="one">%1$d mot et %2$d paquet(s), exporté le %3$s.</item>
+        <item quantity="other">%1$d mots et %2$d paquet(s), exporté le %3$s.</item>
+    </plurals>
+    <string name="settings_import_merge">Fusionner</string>
+    <string name="settings_import_merge_desc">Fusionner : ajoute les mots absents avec leur progression ; vos mots actuels restent intacts.</string>
+    <string name="settings_import_replace">Remplacer</string>
+    <string name="settings_import_replace_desc">Remplacer : efface toute votre collection actuelle et la remplace par le fichier.</string>
 </resources>
