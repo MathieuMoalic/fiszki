@@ -8,6 +8,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import pl.fiszki.app.ai.AiModule
 import pl.fiszki.app.data.DataModule
+import pl.fiszki.app.data.backup.BackupDocuments
 import pl.fiszki.app.tts.TtsModule
 import pl.fiszki.core.backup.BackupService
 import pl.fiszki.core.duplicates.DuplicateService
@@ -49,6 +50,7 @@ class AppContainer(context: Context) {
     val settingsRepository: SettingsRepository get() = data.settingsRepository
     val duplicateDismissalRepository: DuplicateDismissalRepository get() = data.duplicateDismissalRepository
     val transactionRunner: TransactionRunner get() = data.transactionRunner
+    val backupDocuments: BackupDocuments get() = data.backupDocuments
 
     val aiAssistant: AiAssistant get() = ai.assistant
     val speaker: Speaker get() = tts.speaker
