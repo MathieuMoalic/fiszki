@@ -73,6 +73,30 @@ class StarterDeckSeederTest {
     }
 
     @Test
+    fun `a new deck in a later version also files the starter words already stored`() = runTest {
+        seeder.seedIfNeeded(v1)
+        val biuro = store.words.findByBuiltinKey("biuro")!!
+        val kawa = store.words.findByBuiltinKey("kawa")!!
+        val cafe = store.decks.findByBuiltinKey("cafe")!!
+        store.words.removeFromDeck(kawa.id, cafe.id)
+        val v2 = v1.copy(
+            version = 2,
+            decks = v1.decks + StarterDeckInfo("bases", "Les bases"),
+            words = v1.words.map {
+                when (it.key) {
+                    "biuro" -> it.copy(decks = it.decks + "bases")
+                    "kawa" -> it.copy(decks = it.decks + "bases")
+                    else -> it
+                }
+            },
+        )
+        seeder.seedIfNeeded(v2)
+        val bases = store.decks.findByBuiltinKey("bases")!!
+        assertEquals(setOf(store.decks.findByBuiltinKey("travail")!!.id, bases.id), store.words.getDeckIds(biuro.id))
+        assertEquals(setOf(store.decks.findByBuiltinKey("travail")!!.id, bases.id), store.words.getDeckIds(kawa.id), "the removed Café membership stays removed")
+    }
+
+    @Test
     fun `a new version never brings back deleted or merged-away starter words and decks`() = runTest {
         seeder.seedIfNeeded(v1)
         store.words.delete(store.words.findByBuiltinKey("kawa")!!.id)

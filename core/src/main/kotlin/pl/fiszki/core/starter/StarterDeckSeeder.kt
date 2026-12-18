@@ -25,7 +25,8 @@ import pl.fiszki.core.words.WordSanitizer
  *   starter word that is an EXACT duplicate of a user word is not inserted: the user word just joins
  *   the starter word's decks.
  * - Existing words, their progress and the user's edits are never touched. A starter word the user
- *   never edited (still BUILTIN, updatedAt == createdAt) gets the asset's corrected text.
+ *   never edited (still BUILTIN, updatedAt == createdAt) gets the asset's corrected text. A stored
+ *   starter word joins the decks that are new in this seeding when the asset lists it there.
  * - Near duplicates between two starter words (e.g. lek / lęk) are deliberate minimal pairs: they
  *   are stored as dismissed so Doublons does not offer to merge them.
  *
@@ -89,6 +90,10 @@ class StarterDeckSeeder(
             val stored = byBuiltinKey[starter.key]
             if (stored != null) {
                 if (refresh(stored, word, checker)) refreshed++
+                // Only decks this seeding offers for the first time: a membership the user removed from
+                // an older deck stays removed.
+                val newDecks = starter.decks.filter { deckKey(it) !in seen }.mapNotNullTo(LinkedHashSet()) { deckIds[it] }
+                if (newDecks.isNotEmpty()) words.addToDecks(stored.id, newDecks)
                 continue
             }
             if (wordKey(starter.key) in seen) continue
