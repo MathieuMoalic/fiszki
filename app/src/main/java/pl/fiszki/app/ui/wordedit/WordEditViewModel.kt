@@ -83,6 +83,9 @@ data class WordForm(
         ) ?: fields.copy(source = WordSource.USER)
     }
 
+    /** True when saving this form would store something different from [other]. */
+    fun differsFrom(other: WordForm): Boolean = toWord(null) != other.toWord(null) || deckIds != other.deckIds
+
     companion object {
         fun from(word: Word, deckIds: Set<Long>) = WordForm(
             pl = word.pl,
@@ -122,7 +125,13 @@ data class WordEditUiState(
     val hasApiKey: Boolean = false,
     val failed: Boolean = false,
     val exactDeckIds: Map<Long, Set<Long>> = emptyMap(),
+    /** The form as loaded (the stored word, or the blank new-word form), to tell unsaved changes. */
+    val initialForm: WordForm? = null,
+    /** Non-null while "Abandonner les modifications ?" is open: where to go if the user confirms. */
+    val confirmLeave: LeaveTarget? = null,
 ) {
+    val hasUnsavedChanges: Boolean get() = initialForm != null && form.differsFrom(initialForm)
+
     val plMissing: Boolean get() = form.pl.isBlank()
     val frMissing: Boolean get() = form.fr.isBlank()
     /** Missing fields don't disable saving: pressing it shows which ones are required. */
@@ -136,7 +145,13 @@ data class WordEditUiState(
     }
 }
 
+sealed interface LeaveTarget {
+    data object Back : LeaveTarget
+    data class OpenWord(val wordId: Long) : LeaveTarget
+}
+
 sealed interface WordEditEvent {
+    data class Leave(val target: LeaveTarget) : WordEditEvent
     data object Saved : WordEditEvent
     data object Deleted : WordEditEvent
     data class AddedToDecks(val word: Word, val deckNames: List<String>) : WordEditEvent
@@ -185,8 +200,8 @@ class WordEditViewModel(
     private suspend fun load(initialDeckId: Long) {
         val restored = handle.get<String>(KEY_FORM)?.let { runCatching { json.decodeFromString<WordForm>(it) }.getOrNull() }
         if (isNew) {
-            val form = restored ?: WordForm(deckIds = if (initialDeckId > 0) setOf(initialDeckId) else emptySet())
-            _state.update { it.copy(loading = false, form = form) }
+            val blank = WordForm(deckIds = if (initialDeckId > 0) setOf(initialDeckId) else emptySet())
+            _state.update { it.copy(loading = false, form = restored ?: blank, initialForm = blank) }
             return
         }
         val existing = try {
@@ -201,7 +216,8 @@ class WordEditViewModel(
             return
         }
         stored = existing.word
-        _state.update { it.copy(loading = false, form = restored ?: WordForm.from(existing.word, existing.deckIds)) }
+        val loaded = WordForm.from(existing.word, existing.deckIds)
+        _state.update { it.copy(loading = false, form = restored ?: loaded, initialForm = loaded) }
     }
 
     private suspend fun check(candidate: WordCandidate): DuplicateCheckResult {
@@ -308,6 +324,28 @@ class WordEditViewModel(
         }
     }
 
+    /** Leaves right away when nothing would be lost, otherwise asks first. */
+    fun requestLeave(target: LeaveTarget) {
+        if (_state.value.hasUnsavedChanges) {
+            _state.update { it.copy(confirmLeave = target) }
+        } else {
+            leave(target)
+        }
+    }
+
+    fun confirmLeave() {
+        val target = _state.value.confirmLeave ?: return
+        _state.update { it.copy(confirmLeave = null) }
+        leave(target)
+    }
+
+    fun dismissLeave() = _state.update { it.copy(confirmLeave = null) }
+
+    private fun leave(target: LeaveTarget) {
+        handle.remove<String>(KEY_FORM)
+        viewModelScope.launch { events.send(WordEditEvent.Leave(target)) }
+    }
+
     fun requestDelete() = _state.update { it.copy(confirmDelete = !isNew && stored != null) }
 
     fun dismissDelete() = _state.update { it.copy(confirmDelete = false) }
@@ -359,6 +397,9 @@ class WordEditViewModel(
         updateForm { it.copy(examplePl = preview.sentence.pl, exampleFr = preview.sentence.fr) }
         _state.update { it.copy(example = ExampleState.Idle) }
         val id = stored?.id ?: return
+        _state.update {
+            it.copy(initialForm = it.initialForm?.copy(examplePl = preview.sentence.pl, exampleFr = preview.sentence.fr))
+        }
         viewModelScope.launch {
             try {
                 wordService.setExample(id, preview.sentence.pl, preview.sentence.fr)

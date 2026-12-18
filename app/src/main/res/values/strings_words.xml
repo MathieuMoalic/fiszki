@@ -61,6 +61,10 @@
     <string name="word_near_hint">Vous pouvez tout de même enregistrer ce mot.</string>
     <string name="word_near_confirm_body">Ce mot ressemble à :</string>
     <string name="word_save_anyway">Enregistrer quand même</string>
+    <string name="word_discard_title">Abandonner les modifications ?</string>
+    <string name="word_discard_body">Ce que vous avez saisi n’est pas enregistré et sera perdu.</string>
+    <string name="word_discard_confirm">Abandonner</string>
+    <string name="word_discard_keep">Continuer la saisie</string>
     <string name="word_delete_title">Supprimer « %1$s » ?</string>
     <string name="word_delete_body">Ses deux cartes et son historique de révision seront supprimés. Cette action est définitive.</string>
 </resources>

@@ -1,6 +1,7 @@
 package pl.fiszki.app.ui.wordedit
 
 import android.widget.Toast
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -98,6 +99,10 @@ fun WordEditScreen(
     LaunchedEffect(vm) {
         vm.eventFlow.collect { event ->
             when (event) {
+                is WordEditEvent.Leave -> when (val target = event.target) {
+                    LeaveTarget.Back -> onDone()
+                    is LeaveTarget.OpenWord -> onOpenWord(target.wordId)
+                }
                 WordEditEvent.Saved, WordEditEvent.Deleted -> onDone()
                 is WordEditEvent.AddedToDecks -> {
                     val msg = context.getString(
@@ -111,10 +116,11 @@ fun WordEditScreen(
             }
         }
     }
+    BackHandler(enabled = state.hasUnsavedChanges) { vm.requestLeave(LeaveTarget.Back) }
     WordEditContent(
         state = state,
         actions = WordEditActions(
-            onBack = onDone,
+            onBack = { vm.requestLeave(LeaveTarget.Back) },
             onPlChange = vm::onPlChange,
             onFrChange = vm::onFrChange,
             onKindChange = vm::onKindChange,
@@ -127,7 +133,7 @@ fun WordEditScreen(
             onSave = { vm.save() },
             onConfirmNear = vm::confirmNearDuplicate,
             onDismissNear = vm::dismissNearConfirmation,
-            onOpenWord = onOpenWord,
+            onOpenWord = { vm.requestLeave(LeaveTarget.OpenWord(it)) },
             onAddExistingToDecks = vm::addExistingToDecks,
             onRequestDelete = vm::requestDelete,
             onConfirmDelete = vm::confirmDelete,
@@ -135,6 +141,8 @@ fun WordEditScreen(
             onRequestExample = vm::requestExample,
             onAcceptExample = vm::acceptExample,
             onDismissExample = vm::dismissExample,
+            onConfirmLeave = vm::confirmLeave,
+            onDismissLeave = vm::dismissLeave,
         ),
     )
 }
@@ -161,6 +169,8 @@ class WordEditActions(
     val onRequestExample: () -> Unit = {},
     val onAcceptExample: () -> Unit = {},
     val onDismissExample: () -> Unit = {},
+    val onConfirmLeave: () -> Unit = {},
+    val onDismissLeave: () -> Unit = {},
 )
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -226,6 +236,21 @@ fun WordEditContent(state: WordEditUiState, actions: WordEditActions) {
             },
             dismissButton = {
                 TextButton(onClick = actions.onDismissNear) { Text(stringResource(R.string.common_cancel)) }
+            },
+        )
+    }
+    if (state.confirmLeave != null) {
+        AlertDialog(
+            onDismissRequest = actions.onDismissLeave,
+            title = { Text(stringResource(R.string.word_discard_title)) },
+            text = { Text(stringResource(R.string.word_discard_body)) },
+            confirmButton = {
+                TextButton(onClick = actions.onConfirmLeave) {
+                    Text(stringResource(R.string.word_discard_confirm), color = MaterialTheme.colorScheme.error)
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = actions.onDismissLeave) { Text(stringResource(R.string.word_discard_keep)) }
             },
         )
     }

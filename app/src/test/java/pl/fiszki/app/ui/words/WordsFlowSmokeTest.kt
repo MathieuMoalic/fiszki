@@ -53,6 +53,8 @@ class WordsFlowSmokeTest {
         compose.onNodeWithTag("word_pl").performTextInput("Herbata")
         awaitText("Ce mot existe déjà")
         compose.onNodeWithContentDescription("Retour").performClick()
+        awaitText("Abandonner les modifications ?")
+        compose.onNodeWithText("Abandonner").performClick()
 
         await(hasTestTag("words_list"))
         compose.onNodeWithContentDescription("Paquets").performClick()
