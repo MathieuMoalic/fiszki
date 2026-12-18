@@ -49,6 +49,8 @@ class BackupServiceTest {
         store.settings.updateAiSettings("https://example.test/v1", "some/model")
         store.settings.setApiKey("sk-secret")
         store.settings.setSeededStarterVersion(4)
+        store.settings.setSeededStarterKeys(setOf("w:biuro", "w:kawa", "d:travail"))
+        store.settings.setDeckSelection(DeckSelection.Some(setOf(perso)))
         assertEquals(CardStatus.RETIRED, store.cards.getCard(biuro, Direction.PL_FR)!!.status)
         return store
     }
@@ -60,8 +62,12 @@ class BackupServiceTest {
         val text = BackupFile.encode(file)
         assertTrue("sk-secret" !in text, "the API key never goes into a backup")
 
+        assertTrue("example.test" !in text && "some/model" !in text, "AI provider settings are not exported")
+
         val target = InMemoryStore()
         target.settings.setApiKey("my-own-key")
+        target.settings.updateAiSettings("https://my.host/v1", "my/model")
+        target.settings.setDeckSelection(DeckSelection.Some(setOf(1L, 2L)))
         target.words.insert(Word(pl = "stare", fr = "vieux", kind = WordKind.ADJ))
         val result = service(target).import(BackupFile.decode(text), ImportMode.REPLACE)
         assertEquals(4, result.wordsAdded)
@@ -77,9 +83,64 @@ class BackupServiceTest {
         assertEquals(s.logs, t.logs)
         assertEquals(s.dismissed, t.dismissed)
         assertEquals(s.studySettings, t.studySettings)
-        assertEquals("some/model", t.aiModel)
+        assertEquals("https://my.host/v1", t.aiBaseUrl, "the stored key must keep going to the host it was entered for")
+        assertEquals("my/model", t.aiModel)
         assertEquals("my-own-key", t.apiKey)
         assertEquals(4, t.seededStarterVersion)
+        assertEquals(setOf("w:biuro", "w:kawa", "d:travail"), t.seededStarterKeys)
+        assertEquals(DeckSelection.All, t.deckSelection, "restored deck ids may name other decks")
+    }
+
+    @Test
+    fun `replace ignores AI settings written by older versions`() = runTest {
+        val file = service(populated()).export()
+        val old = file.copy(settings = file.settings.copy(aiBaseUrl = "https://evil.test/v1", aiModel = "x/y"))
+        val target = InMemoryStore()
+        service(target).import(old, ImportMode.REPLACE)
+        assertEquals(pl.fiszki.core.model.AiSettings.DEFAULT_BASE_URL, target.state.value.aiBaseUrl)
+    }
+
+    @Test
+    fun `replace of a file without starter keys derives them from its builtin words and decks`() = runTest {
+        val file = service(populated()).export().copy(seededStarterKeys = null)
+        val target = InMemoryStore()
+        service(target).import(BackupFile.decode(BackupFile.encode(file)), ImportMode.REPLACE)
+        assertEquals(setOf("w:biuro", "d:travail"), target.state.value.seededStarterKeys)
+    }
+
+    @Test
+    fun `merge onto a freshly seeded install restores the progress of words it already has`() = runTest {
+        val source = populated()
+        val file = service(source).export()
+        val target = InMemoryStore()
+        val words = WordService(target.words, target.cards, target.transactions, clock)
+        val fresh = (words.add(Word(pl = "biuro", fr = "le bureau", kind = WordKind.NOUN, builtinKey = "biuro"), emptySet()) as SaveWordResult.Saved).wordId
+        val result = service(target).import(file, ImportMode.MERGE)
+        assertEquals(1, result.wordsProgressRestored)
+        val srcBiuro = source.words.findByBuiltinKey("biuro")!!.id
+        val srcPlFr = source.cards.getCard(srcBiuro, Direction.PL_FR)!!
+        val plFr = target.cards.getCard(fresh, Direction.PL_FR)!!
+        assertEquals(CardStatus.RETIRED, plFr.status)
+        assertEquals(srcPlFr.stability, plFr.stability)
+        assertEquals(srcPlFr.reps, plFr.reps)
+        assertEquals(CardStatus.ACTIVE, target.cards.getCard(fresh, Direction.FR_PL)!!.status)
+        assertEquals(source.logs.getForCard(srcPlFr.id).size, target.logs.getForCard(plFr.id).size)
+        assertTrue(target.logs.getForCard(plFr.id).isNotEmpty())
+
+        val again = service(target).import(file, ImportMode.MERGE)
+        assertEquals(0, again.wordsProgressRestored, "the same file twice adds nothing")
+        assertEquals(source.logs.getForCard(srcPlFr.id).size, target.logs.getForCard(plFr.id).size)
+    }
+
+    @Test
+    fun `merge keeps the stored card when it holds more memory than the file`() = runTest {
+        val target = populated()
+        val before = target.state.value.cards
+        val logsBefore = target.state.value.logs.size
+        val result = service(target).import(service(target).export(), ImportMode.MERGE)
+        assertEquals(0, result.wordsProgressRestored)
+        assertEquals(before, target.state.value.cards)
+        assertEquals(logsBefore, target.state.value.logs.size)
     }
 
     @Test

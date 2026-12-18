@@ -1,10 +1,12 @@
 package pl.fiszki.core.backup
 
 import pl.fiszki.core.duplicates.DuplicateChecker
+import pl.fiszki.core.duplicates.MergePlanner
 import pl.fiszki.core.duplicates.WordPair
 import pl.fiszki.core.model.Card
 import pl.fiszki.core.model.CardStatus
 import pl.fiszki.core.model.Deck
+import pl.fiszki.core.model.DeckSelection
 import pl.fiszki.core.model.Direction
 import pl.fiszki.core.model.FsrsState
 import pl.fiszki.core.model.Rating
@@ -19,15 +21,21 @@ import pl.fiszki.core.ports.ReviewLogRepository
 import pl.fiszki.core.ports.SettingsRepository
 import pl.fiszki.core.ports.TransactionRunner
 import pl.fiszki.core.ports.WordRepository
+import pl.fiszki.core.starter.StarterDeckSeeder
 import pl.fiszki.core.words.WordSanitizer
 
 enum class ImportMode {
-    /** Wipe the collection and restore the file as is (ids kept). Settings are restored too. */
+    /**
+     * Wipe the collection and restore the file as is (ids kept). Study settings are restored too; the
+     * home deck selection goes back to "Tous" (the file's deck ids name other decks); AI settings and
+     * the API key are left alone.
+     */
     REPLACE,
     /**
      * Add to the collection: decks matched by builtinKey then by name; words go through the
-     * DuplicateChecker (an EXACT duplicate keeps the existing word and only joins the file's decks);
-     * new words come with their cards and logs (ids remapped). Settings are left alone.
+     * DuplicateChecker. An EXACT duplicate keeps the existing word, joins the file's decks and, per
+     * direction, takes the file's card when it holds more memory (the Doublons rule), with its review
+     * logs. New words come with their cards and logs (ids remapped). Settings are left alone.
      */
     MERGE,
 }
@@ -44,7 +52,6 @@ class BackupService(
 ) {
     suspend fun export(): BackupFile {
         val study = settings.getStudySettings()
-        val ai = settings.getAiSettings()
         return BackupFile(
             exportedAt = clock.nowMillis(),
             settings = BackupSettings(
@@ -54,8 +61,6 @@ class BackupService(
                 handoverDays = study.handoverDays,
                 autoPlayAudio = study.autoPlayAudio,
                 dayStartHour = study.dayStartHour,
-                aiBaseUrl = ai.baseUrl,
-                aiModel = ai.model,
             ),
             decks = decks.getDecks().sortedBy { it.id }.map { it.toBackup() },
             words = words.getAllWords().sortedBy { it.id }.map { it.toBackup() },
@@ -66,6 +71,7 @@ class BackupService(
             dismissedDuplicates = dismissals.getDismissed().sortedWith(compareBy({ it.lowId }, { it.highId }))
                 .map { BackupWordPair(it.lowId, it.highId) },
             seededStarterVersion = settings.getSeededStarterVersion(),
+            seededStarterKeys = settings.getSeededStarterKeys().sorted(),
         )
     }
 
@@ -119,10 +125,16 @@ class BackupService(
                 dayStartHour = s.dayStartHour.coerceIn(0, 23),
             )
         }
-        if (s.aiBaseUrl.isNotBlank() && s.aiModel.isNotBlank()) settings.updateAiSettings(s.aiBaseUrl, s.aiModel)
+        settings.setDeckSelection(DeckSelection.All)
+        settings.setSeededStarterKeys(file.seededStarterKeys?.toSet() ?: starterKeysOf(file))
         settings.setSeededStarterVersion(file.seededStarterVersion)
         return result
     }
+
+    /** For files written before the keys were exported: what the file still holds was seeded at some point. */
+    private fun starterKeysOf(file: BackupFile): Set<String> =
+        file.words.mapNotNullTo(HashSet()) { w -> w.builtinKey?.let(StarterDeckSeeder::wordKey) } +
+            file.decks.mapNotNull { d -> d.builtinKey?.let(StarterDeckSeeder::deckKey) }
 
     /** A word without its two cards would never be studied; give it a fresh pair like a new word. */
     private fun missingCards(file: BackupFile): List<Card> {
@@ -155,6 +167,7 @@ class BackupService(
         val wordMap = HashMap<Long, Long>()
         val newWordIds = HashSet<Long>()
         var alreadyPresent = 0
+        val exactMatches = ArrayList<Pair<BackupWord, Long>>()
         for (w in file.words) {
             val model = w.toModel()
             val targetDecks = fileDecks[w.id].orEmpty().mapNotNullTo(LinkedHashSet()) { deckMap[it] }
@@ -162,6 +175,7 @@ class BackupService(
             if (exact != null) {
                 alreadyPresent++
                 wordMap[w.id] = exact.existing.id
+                exactMatches += w to exact.existing.id
                 if (targetDecks.isNotEmpty()) words.addToDecks(exact.existing.id, targetDecks)
                 continue
             }
@@ -184,6 +198,15 @@ class BackupService(
         val newLogs = file.reviewLogs.filter { it.cardId in cardMap }
             .map { it.toModel().copy(id = 0, cardId = cardMap.getValue(it.cardId)) }
         logs.insert(newLogs)
+        val fileCardsByWord = file.cards.groupBy { it.wordId }
+        val fileLogsByCard = file.reviewLogs.groupBy { it.cardId }
+        var progressRestored = 0
+        var progressLogs = 0
+        for ((w, existingId) in exactMatches) {
+            val restored = combineProgress(existingId, fileCardsByWord[w.id].orEmpty(), fileLogsByCard, now) ?: continue
+            progressRestored++
+            progressLogs += restored
+        }
         for (p in file.dismissedDuplicates) {
             if (p.lowId in newWordIds && p.highId in newWordIds) {
                 dismissals.dismiss(WordPair.of(wordMap.getValue(p.lowId), wordMap.getValue(p.highId)))
@@ -194,8 +217,51 @@ class BackupService(
             wordsAdded = newWordIds.size,
             wordsAlreadyPresent = alreadyPresent,
             cardsAdded = newCards.size + missing.size,
-            reviewLogsAdded = newLogs.size,
+            reviewLogsAdded = newLogs.size + progressLogs,
+            wordsProgressRestored = progressRestored,
         )
+    }
+
+    /**
+     * An EXACT duplicate's progress in the file is not thrown away: per direction the card that keeps
+     * more memory wins ([MergePlanner.bestCard], as on Doublons), so a backup restored with "Fusionner"
+     * onto a freshly seeded install brings back every starter word's progress. The file's logs join the
+     * stored card, minus the ones it already has (re-importing one's own backup adds nothing).
+     *
+     * @return the number of logs added, or null when the stored cards already held at least as much memory.
+     */
+    private suspend fun combineProgress(
+        wordId: Long,
+        fileCards: List<BackupCard>,
+        fileLogsByCard: Map<Long, List<BackupReviewLog>>,
+        now: Long,
+    ): Int? {
+        if (fileCards.isEmpty()) return null
+        val stored = cards.getCardsForWord(wordId)
+        val result = ArrayList<Card>()
+        var won = false
+        var logsAdded = 0
+        for (direction in Direction.entries) {
+            val mine = stored.firstOrNull { it.direction == direction }
+            val fileCard = fileCards.firstOrNull { it.direction == direction }
+            val theirs = fileCard?.toModel()?.copy(id = mine?.id ?: 0, wordId = wordId)
+            val winner = MergePlanner.bestCard(mine, theirs) ?: continue
+            if (theirs == null || fileCard == null || winner !== theirs) {
+                result += winner
+                continue
+            }
+            won = true
+            val cardId = if (mine != null) mine.id else cards.insert(listOf(theirs)).single()
+            val have = logs.getForCard(cardId).mapTo(HashSet()) { it.reviewedAt to it.rating }
+            val added = fileLogsByCard[fileCard.id].orEmpty().map { it.toModel().copy(id = 0, cardId = cardId) }
+                .filter { (it.reviewedAt to it.rating) !in have }
+            logs.insert(added)
+            logsAdded += added.size
+            result += theirs.copy(id = cardId)
+        }
+        if (!won) return null
+        cards.update(MergePlanner.coherent(result, now))
+        return logsAdded
     }
 
     private fun validate(file: BackupFile) {
@@ -276,6 +342,8 @@ data class ImportResult(
     val wordsAlreadyPresent: Int,
     val cardsAdded: Int,
     val reviewLogsAdded: Int,
+    /** MERGE: already-present words whose progress came from the file (it had more memory). */
+    val wordsProgressRestored: Int = 0,
 )
 
 class BackupFormatException(message: String) : Exception(message)

@@ -74,7 +74,7 @@ object MergePlanner {
      * The card that keeps more memory: higher stability, then more reviews, then an unlocked one;
      * [mine] (the kept word's) on a full tie.
      */
-    private fun bestCard(mine: Card?, theirs: Card?): Card? {
+    internal fun bestCard(mine: Card?, theirs: Card?): Card? {
         if (mine == null || theirs == null) return mine ?: theirs
         val order = compareByDescending<Card> { it.stability ?: -1.0 }
             .thenByDescending { it.reps }
@@ -83,7 +83,7 @@ object MergePlanner {
     }
 
     /** Never leaves the word with nothing to study: FR_PL unlocks when PL_FR is retired or locked. */
-    private fun coherent(cards: List<Card>, nowMillis: Long): List<Card> {
+    internal fun coherent(cards: List<Card>, nowMillis: Long): List<Card> {
         val plFr = cards.firstOrNull { it.direction == Direction.PL_FR }
         val frPl = cards.firstOrNull { it.direction == Direction.FR_PL }
         var fixedPlFr = plFr

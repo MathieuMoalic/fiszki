@@ -36,7 +36,7 @@ class CoreIntegrationTest {
 
     @After fun tearDown() = h.close()
 
-    private val seeder get() = StarterDeckSeeder(h.words, h.decks, h.cards, h.settings, h.transactions, h.clock)
+    private val seeder get() = StarterDeckSeeder(h.words, h.decks, h.cards, h.settings, h.dismissals, h.transactions, h.clock)
     private fun backup(of: DataTestHarness = h) = BackupService(
         of.words, of.decks, of.cards, of.logs, of.dismissals, of.settings, of.transactions, of.clock,
     )
@@ -76,7 +76,7 @@ class CoreIntegrationTest {
         val travail = h.decks.findByBuiltinKey("travail")!!
         h.decks.rename(travail.id, "Boulot")
         val kawa = h.words.findByBuiltinKey("kawa")!!
-        h.words.update(kawa.copy(fr = "un café", note = "ma note"))
+        h.words.update(kawa.copy(fr = "un café", note = "ma note", updatedAt = kawa.createdAt + 1))
         val reviewed = h.card(kawa.id, Direction.PL_FR).copy(
             state = FsrsState.REVIEW, stability = 12.0, difficulty = 4.0, reps = 3, scheduledDays = 9, lastReview = h.clock.now,
         )
@@ -98,7 +98,7 @@ class CoreIntegrationTest {
 
         assertEquals("Boulot", h.decks.getDeck(travail.id)!!.name)
         assertEquals(1, h.decks.getDecks().count { it.builtinKey == "travail" })
-        assertEquals(kawa.copy(fr = "un café", note = "ma note"), h.words.getWord(kawa.id))
+        assertEquals(kawa.copy(fr = "un café", note = "ma note", updatedAt = kawa.createdAt + 1), h.words.getWord(kawa.id))
         assertEquals(reviewed, h.card(kawa.id, Direction.PL_FR))
         assertEquals(1, h.logs.getForCard(reviewed.id).size)
 
@@ -146,7 +146,7 @@ class CoreIntegrationTest {
             assertEquals(h.words.getAllMemberships(), other.words.getAllMemberships())
             assertEquals(h.dismissals.getDismissed(), other.dismissals.getDismissed())
             assertEquals(25, other.settings.getStudySettings().newPerDay)
-            assertEquals("x/y", other.settings.getAiSettings().model)
+            assertEquals("AI settings stay with the device", pl.fiszki.core.model.AiSettings.DEFAULT_MODEL, other.settings.getAiSettings().model)
             assertNull(other.settings.getApiKey())
         }
     }

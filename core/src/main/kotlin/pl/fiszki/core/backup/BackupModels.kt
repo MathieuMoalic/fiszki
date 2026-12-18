@@ -11,7 +11,7 @@ import pl.fiszki.core.model.WordSource
 
 /**
  * The full JSON backup (Réglages > Exporter). Ids are the store's ids at export time and only link
- * records within the file. The API key is never included.
+ * records within the file. Neither the API key nor the AI provider settings are included.
  */
 @Serializable
 data class BackupFile(
@@ -26,6 +26,8 @@ data class BackupFile(
     val reviewLogs: List<BackupReviewLog>,
     val dismissedDuplicates: List<BackupWordPair> = emptyList(),
     val seededStarterVersion: Int = 0,
+    /** [pl.fiszki.core.ports.SettingsRepository.getSeededStarterKeys]; absent in older files. */
+    val seededStarterKeys: List<String>? = null,
 ) {
     companion object {
         const val FORMAT = "fiszki-backup"
@@ -52,8 +54,9 @@ data class BackupSettings(
     val handoverDays: Int,
     val autoPlayAudio: Boolean,
     val dayStartHour: Int = 4,
-    val aiBaseUrl: String,
-    val aiModel: String,
+    /** Written by older versions only and ignored on import: the stored API key must not follow a file to another host. */
+    val aiBaseUrl: String? = null,
+    val aiModel: String? = null,
 )
 
 @Serializable
