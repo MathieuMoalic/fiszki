@@ -25,7 +25,7 @@ import pl.fiszki.core.ports.AiAssistant
 import pl.fiszki.core.ports.AiError
 import pl.fiszki.core.ports.AiResult
 import pl.fiszki.core.ports.Clock
-import pl.fiszki.core.ports.ExplainMistakeRequest
+import pl.fiszki.core.ports.ExplainWordRequest
 import pl.fiszki.core.ports.Speaker
 import pl.fiszki.core.ports.SpeakerAvailability
 import pl.fiszki.core.study.HandoverEvent
@@ -35,8 +35,8 @@ import pl.fiszki.core.study.NextCard
  * Drives one review session. Ratings are persisted by the [ReviewSession] as soon as they are given;
  * the [SavedStateHandle] only keeps what the screen needs to look the same after a process death:
  * the card shown, whether it was revealed, when it was shown, this session's ratings, and the last
- * rating's undo data and failed card. [memory] keeps those two across sessions in one process, so
- * leaving Révision and coming back still offers "Annuler" and "Expliquer".
+ * rating's undo data. [memory] keeps the undo data across sessions in one process, so leaving
+ * Révision and coming back still offers "Annuler".
  */
 class StudyViewModel(
     private val session: ReviewSession,
@@ -115,12 +115,11 @@ class StudyViewModel(
             val ratings = _state.value.tally.ratings + rating
             handle[KEY_RATINGS] = ArrayList(ratings.map { it.value })
             handle.remove<Long>(KEY_CARD_ID)
-            rememberLastRating(if (rating == Rating.AGAIN) item.card.id else null)
+            rememberLastRating()
             lastAutoPlayKey = null
             _state.update {
                 it.copy(
                     tally = SessionTally(ratings),
-                    lastFailed = if (rating == Rating.AGAIN) item else null,
                     message = outcome.event?.let { event -> handoverMessage(event, item.word) } ?: it.message,
                 )
             }
@@ -143,8 +142,8 @@ class StudyViewModel(
             if (restored != null) {
                 val ratings = _state.value.tally.ratings.dropLast(1)
                 handle[KEY_RATINGS] = ArrayList(ratings.map { it.value })
-                _state.update { it.copy(tally = SessionTally(ratings), lastFailed = null) }
-                rememberLastRating(failedCardId = null)
+                _state.update { it.copy(tally = SessionTally(ratings)) }
+                rememberLastRating()
             }
             handle.remove<Long>(KEY_CARD_ID)
             lastAutoPlayKey = null
@@ -174,9 +173,10 @@ class StudyViewModel(
         _state.update { it.copy(message = null) }
     }
 
-    fun explainLastMistake() {
-        val item = _state.value.lastFailed ?: return
-        startExplain(item)
+    fun explainCurrent() {
+        val reviewing = _state.value.content as? StudyContent.Reviewing ?: return
+        if (!reviewing.revealed) return
+        startExplain(reviewing.item)
     }
 
     fun retryExplain() {
@@ -226,7 +226,7 @@ class StudyViewModel(
         _state.update { it.copy(explain = ExplainState(item, ExplainStatus.Loading)) }
         explainJob = viewModelScope.launch {
             val result = try {
-                ai.explainMistake(ExplainMistakeRequest(word = item.word, direction = item.card.direction))
+                ai.explainWord(ExplainWordRequest(word = item.word, direction = item.card.direction))
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
@@ -243,24 +243,22 @@ class StudyViewModel(
         }
     }
 
-    private fun rememberLastRating(failedCardId: Long?) {
+    private fun rememberLastRating() {
         val token = try {
             session.undoToken()
         } catch (_: Exception) {
             null
         }
         handle[KEY_UNDO] = token
-        handle[KEY_LAST_FAILED] = failedCardId
-        memory.last = token?.let { StudyMemory.LastRating(it, failedCardId, selection) }
+        memory.last = token?.let { StudyMemory.LastRating(it, selection) }
     }
 
-    /** After a process death or a new visit: the last rating can still be undone and explained. */
+    /** After a process death or a new visit: the last rating can still be undone. */
     private suspend fun restoreLastRating() {
         if (session.canUndo) return
         val fromHandle = handle.contains(KEY_UNDO)
         val remembered = memory.last?.takeIf { it.selection == selection }
         val token = if (fromHandle) handle.get<String>(KEY_UNDO) else remembered?.undoToken
-        val failedId = if (fromHandle) handle.get<Long>(KEY_LAST_FAILED) else remembered?.failedCardId
         if (token == null) return
         val restored = try {
             session.restoreUndo(token)
@@ -271,22 +269,10 @@ class StudyViewModel(
         }
         if (!restored) {
             handle.remove<String>(KEY_UNDO)
-            handle.remove<Long>(KEY_LAST_FAILED)
             if (memory.last?.undoToken == token) memory.last = null
             return
         }
         handle[KEY_UNDO] = token
-        handle[KEY_LAST_FAILED] = failedId
-        val failed = failedId?.let {
-            try {
-                session.cardWithWord(it)
-            } catch (e: CancellationException) {
-                throw e
-            } catch (_: Exception) {
-                null
-            }
-        }
-        if (failed != null) _state.update { it.copy(lastFailed = failed) }
     }
 
     private fun setSaveState(save: NoteSaveState) {
@@ -406,7 +392,6 @@ class StudyViewModel(
         internal const val KEY_SHOWN_AT = "study.shownAt"
         internal const val KEY_RATINGS = "study.ratings"
         internal const val KEY_UNDO = "study.undo"
-        internal const val KEY_LAST_FAILED = "study.lastFailed"
 
         /** A card left on screen while the user is away should not log hours of "thinking time". */
         internal const val MAX_ANSWER_MILLIS = 60_000L

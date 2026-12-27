@@ -7,7 +7,7 @@ import pl.fiszki.core.model.Direction
 import pl.fiszki.core.model.Gender
 import pl.fiszki.core.model.Word
 import pl.fiszki.core.model.WordKind
-import pl.fiszki.core.ports.ExplainMistakeRequest
+import pl.fiszki.core.ports.ExplainWordRequest
 import pl.fiszki.core.ports.GenerateCardsRequest
 
 class AiPromptsTest {
@@ -46,13 +46,17 @@ class AiPromptsTest {
     }
 
     @Test
-    fun explainPromptDependsOnTheFailedDirection() {
-        val toPolish = AiPrompts.explainMistake(ExplainMistakeRequest(verb, Direction.FR_PL))
-        val toFrench = AiPrompts.explainMistake(ExplainMistakeRequest(verb, Direction.PL_FR))
+    fun explainPromptFollowsTheCardDirectionWithoutAssumingAMistake() {
+        val toPolish = AiPrompts.explainWord(ExplainWordRequest(verb, Direction.FR_PL))
+        val toFrench = AiPrompts.explainWord(ExplainWordRequest(verb, Direction.PL_FR))
 
-        assertTrue(toPolish.contains("voyait le français « acheter »"))
-        assertTrue(toFrench.contains("voyait le polonais « kupować / kupić »"))
-        assertTrue(toPolish.contains("\"confusables\""))
+        assertTrue(toPolish.contains("montre le français « acheter » : il doit retrouver le polonais « kupować / kupić »"))
+        assertTrue(toFrench.contains("montre le polonais « kupować / kupić » : il doit retrouver le sens français « acheter »"))
+        listOf(toPolish, toFrench).forEach { prompt ->
+            assertTrue(prompt.contains("demande une aide pour mieux retenir"))
+            assertFalse(prompt, prompt.contains("n'a pas"))
+            assertTrue(prompt.contains("\"confusables\""))
+        }
     }
 
     @Test

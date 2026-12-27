@@ -5,7 +5,6 @@ import androidx.lifecycle.SavedStateHandle
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertIs
-import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -34,7 +33,7 @@ import pl.fiszki.core.model.StudySettings
 import pl.fiszki.core.ports.AiError
 import pl.fiszki.core.ports.AiResult
 import pl.fiszki.core.ports.Confusable
-import pl.fiszki.core.ports.MistakeExplanation
+import pl.fiszki.core.ports.WordExplanation
 import pl.fiszki.core.ports.SpeakerAvailability
 import pl.fiszki.core.study.HandoverEvent
 
@@ -172,7 +171,6 @@ class StudyViewModelTest {
         assertFalse(shown.revealed)
         assertEquals(listOf(Rating.GOOD), vm.state.value.tally.ratings)
         assertTrue(vm.state.value.canUndo)
-        assertNull(vm.state.value.lastFailed)
     }
 
     @Test
@@ -221,7 +219,6 @@ class StudyViewModelTest {
         vm.reveal()
         vm.rate(Rating.AGAIN)
         advanceUntilIdle()
-        assertNotNull(vm.state.value.lastFailed)
 
         vm.undo()
         advanceUntilIdle()
@@ -232,12 +229,11 @@ class StudyViewModelTest {
         assertTrue(store.rated.isEmpty())
         assertEquals(0, vm.state.value.tally.total)
         assertFalse(vm.state.value.canUndo)
-        assertNull(vm.state.value.lastFailed)
     }
 
     @Test
-    fun encoreOffersAnExplanationThatCanBeSavedToTheNote() = runTest(main.dispatcher) {
-        val explanation = MistakeExplanation(
+    fun theRevealedCardCanBeExplainedAndSavedToTheNote() = runTest(main.dispatcher) {
+        val explanation = WordExplanation(
             explanation = "« Kawa » est féminin.",
             mnemonic = "Pense au café du matin.",
             confusables = listOf(Confusable("kawał", "la blague")),
@@ -245,11 +241,9 @@ class StudyViewModelTest {
         ai.explainResult = AiResult.Success(explanation)
         val vm = viewModel(FakeReviewSession.Store(listOf(kawa, dom)))
         vm.reveal()
-        vm.rate(Rating.AGAIN)
         advanceUntilIdle()
-        assertEquals(kawa, vm.state.value.lastFailed)
 
-        vm.explainLastMistake()
+        vm.explainCurrent()
         assertIs<ExplainStatus.Loading>(vm.state.value.explain?.status)
         advanceUntilIdle()
 
@@ -268,25 +262,39 @@ class StudyViewModelTest {
         advanceUntilIdle()
         assertEquals(1, notes.size)
 
+        assertEquals(explanation.toNoteText(), vm.reviewing().item.word.note, "the back of the card shows the saved note")
+
         vm.dismissExplain()
         assertNull(vm.state.value.explain)
+        assertTrue(vm.reviewing().revealed, "the card can still be rated")
+        vm.rate(Rating.GOOD)
+        advanceUntilIdle()
+        assertEquals(dom, vm.reviewing().item)
     }
 
     @Test
-    fun savingTheNoteUpdatesTheCardOnScreenWhenItIsTheSameWord() = runTest(main.dispatcher) {
-        val store = FakeReviewSession.Store(listOf(kawa))
-        val vm = viewModel(store)
+    fun theFrontOfACardCannotBeExplained() = runTest(main.dispatcher) {
+        val vm = viewModel(FakeReviewSession.Store(listOf(kawa, dom)))
+        advanceUntilIdle()
+
+        vm.explainCurrent()
+        advanceUntilIdle()
+
+        assertNull(vm.state.value.explain)
+        assertTrue(ai.explainRequests.isEmpty())
+    }
+
+    @Test
+    fun anFrPlCardIsExplainedInItsDirection() = runTest(main.dispatcher) {
+        val frPl = Samples.card(50, Samples.robic, Direction.FR_PL)
+        val vm = viewModel(FakeReviewSession.Store(listOf(frPl)))
         vm.reveal()
-        store.queue.addLast(kawa)
-        vm.rate(Rating.AGAIN)
+        vm.explainCurrent()
         advanceUntilIdle()
 
-        vm.explainLastMistake()
-        advanceUntilIdle()
-        vm.saveExplanationToNote()
-        advanceUntilIdle()
-
-        assertEquals("explication", vm.reviewing().item.word.note)
+        val request = ai.explainRequests.single()
+        assertEquals(Samples.robic, request.word)
+        assertEquals(Direction.FR_PL, request.direction)
     }
 
     @Test
@@ -294,31 +302,17 @@ class StudyViewModelTest {
         ai.explainResult = AiResult.Failure(AiError.NoApiKey)
         val vm = viewModel(FakeReviewSession.Store(listOf(kawa, dom)))
         vm.reveal()
-        vm.rate(Rating.AGAIN)
         advanceUntilIdle()
 
-        vm.explainLastMistake()
+        vm.explainCurrent()
         advanceUntilIdle()
         assertEquals(AiError.NoApiKey, assertIs<ExplainStatus.Error>(vm.state.value.explain?.status).error)
 
-        ai.explainResult = AiResult.Success(MistakeExplanation("ok"))
+        ai.explainResult = AiResult.Success(WordExplanation("ok"))
         vm.retryExplain()
         advanceUntilIdle()
         assertIs<ExplainStatus.Ready>(vm.state.value.explain?.status)
         assertEquals(2, ai.explainRequests.size)
-    }
-
-    @Test
-    fun aNonEncoreRatingClearsTheExplainOffer() = runTest(main.dispatcher) {
-        val vm = viewModel(FakeReviewSession.Store(listOf(kawa, dom)))
-        vm.reveal()
-        vm.rate(Rating.AGAIN)
-        advanceUntilIdle()
-        vm.reveal()
-        vm.rate(Rating.GOOD)
-        advanceUntilIdle()
-
-        assertNull(vm.state.value.lastFailed)
     }
 
     @Test
@@ -380,7 +374,7 @@ class StudyViewModelTest {
     }
 
     @Test
-    fun undoAndExplainSurviveProcessDeath() = runTest(main.dispatcher) {
+    fun undoSurvivesProcessDeath() = runTest(main.dispatcher) {
         val store = FakeReviewSession.Store(listOf(kawa, dom))
         val handle = SavedStateHandle()
         val first = viewModel(store, handle)
@@ -392,7 +386,6 @@ class StudyViewModelTest {
         val second = viewModel(store, restoredHandle)
         advanceUntilIdle()
         assertTrue(second.state.value.canUndo)
-        assertEquals(kawa, second.state.value.lastFailed)
 
         second.undo()
         advanceUntilIdle()
@@ -413,7 +406,6 @@ class StudyViewModelTest {
         val second = viewModel(store, memory = memory)
         advanceUntilIdle()
         assertTrue(second.state.value.canUndo)
-        assertNull(second.state.value.lastFailed, "only an Encore offers Expliquer")
     }
 
     @Test
@@ -428,7 +420,6 @@ class StudyViewModelTest {
         val oneDeck = viewModel(store, memory = memory, selection = DeckSelection.Some(setOf(7L)))
         advanceUntilIdle()
         assertFalse(oneDeck.state.value.canUndo)
-        assertNull(oneDeck.state.value.lastFailed)
 
         val all = viewModel(store, memory = memory)
         advanceUntilIdle()
@@ -448,7 +439,6 @@ class StudyViewModelTest {
         val second = viewModel(store, memory = memory)
         advanceUntilIdle()
         assertFalse(second.state.value.canUndo)
-        assertNull(second.state.value.lastFailed)
         assertNull(memory.last)
     }
 

@@ -3,7 +3,7 @@ package pl.fiszki.app.ui.study
 import pl.fiszki.core.model.CardWithWord
 import pl.fiszki.core.model.Rating
 import pl.fiszki.core.ports.AiError
-import pl.fiszki.core.ports.MistakeExplanation
+import pl.fiszki.core.ports.WordExplanation
 import pl.fiszki.core.study.TodayCounts
 
 data class StudyUiState(
@@ -12,8 +12,6 @@ data class StudyUiState(
     /** A rating, undo or load is in flight: the buttons are disabled so a double tap rates once. */
     val busy: Boolean = false,
     val audioAvailable: Boolean = false,
-    /** The card last rated Encore, for the "Expliquer" button; cleared by the next rating. */
-    val lastFailed: CardWithWord? = null,
     val explain: ExplainState? = null,
     val message: StudyMessage? = null,
     val tally: SessionTally = SessionTally(),
@@ -66,7 +64,7 @@ sealed interface ExplainStatus {
     data object Loading : ExplainStatus
 
     data class Ready(
-        val explanation: MistakeExplanation,
+        val explanation: WordExplanation,
         val save: NoteSaveState = NoteSaveState.NotSaved,
     ) : ExplainStatus
 

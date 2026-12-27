@@ -4,7 +4,7 @@ import pl.fiszki.core.model.Direction
 import pl.fiszki.core.model.Gender
 import pl.fiszki.core.model.Word
 import pl.fiszki.core.model.WordKind
-import pl.fiszki.core.ports.ExplainMistakeRequest
+import pl.fiszki.core.ports.ExplainWordRequest
 import pl.fiszki.core.ports.GenerateCardsRequest
 
 /**
@@ -69,12 +69,13 @@ object AiPrompts {
         append("""Format exact de la réponse : {"pl": "…", "fr": "…"}""")
     }
 
-    fun explainMistake(request: ExplainMistakeRequest): String = buildString {
+    fun explainWord(request: ExplainWordRequest): String = buildString {
         val word = request.word
         when (request.direction) {
-            Direction.PL_FR -> appendLine("L'apprenant voyait le polonais « ${word.plDisplay} » et n'a pas retrouvé le sens français « ${word.fr} ».")
-            Direction.FR_PL -> appendLine("L'apprenant voyait le français « ${word.fr} » et n'a pas su dire le polonais « ${word.plDisplay} ».")
+            Direction.PL_FR -> appendLine("L'apprenant révise une carte qui montre le polonais « ${word.plDisplay} » : il doit retrouver le sens français « ${word.fr} ».")
+            Direction.FR_PL -> appendLine("L'apprenant révise une carte qui montre le français « ${word.fr} » : il doit retrouver le polonais « ${word.plDisplay} ».")
         }
+        appendLine("Il a retourné la carte et demande une aide pour mieux retenir ce mot.")
         appendLine(describe(word))
         appendLine()
         appendLine("Aide-le à retenir ce mot :")

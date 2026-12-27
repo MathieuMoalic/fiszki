@@ -31,9 +31,9 @@ import pl.fiszki.core.ports.AiCardProposal
 import pl.fiszki.core.ports.AiError
 import pl.fiszki.core.ports.AiResult
 import pl.fiszki.core.ports.ExampleSentence
-import pl.fiszki.core.ports.ExplainMistakeRequest
+import pl.fiszki.core.ports.ExplainWordRequest
 import pl.fiszki.core.ports.GenerateCardsRequest
-import pl.fiszki.core.ports.MistakeExplanation
+import pl.fiszki.core.ports.WordExplanation
 
 class OpenAiCompatibleAssistantTest {
     private lateinit var server: MockWebServer
@@ -161,9 +161,9 @@ class OpenAiCompatibleAssistantTest {
             ),
         )
 
-        val result = assistant().explainMistake(ExplainMistakeRequest(word, Direction.FR_PL))
+        val result = assistant().explainWord(ExplainWordRequest(word, Direction.FR_PL))
 
-        val explanation = (result as AiResult.Success<MistakeExplanation>).value
+        val explanation = (result as AiResult.Success<WordExplanation>).value
         assertEquals("Robić est l'imperfectif.", explanation.explanation)
         assertEquals("Un robot fait tout.", explanation.mnemonic)
         assertEquals(listOf("robota"), explanation.confusables.map { it.pl })

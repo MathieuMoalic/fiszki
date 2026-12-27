@@ -13,7 +13,7 @@ import pl.fiszki.core.model.Word
 import pl.fiszki.core.model.WordKind
 import pl.fiszki.core.ports.AiError
 import pl.fiszki.core.ports.AiResult
-import pl.fiszki.core.ports.ExplainMistakeRequest
+import pl.fiszki.core.ports.ExplainWordRequest
 import pl.fiszki.core.ports.GenerateCardsRequest
 
 /**
@@ -104,13 +104,13 @@ class LiveAiGatewayTest {
     }
 
     @Test
-    fun explainMistakes() = runBlocking {
+    fun explainWords() = runBlocking {
         val cases = listOf(
-            ExplainMistakeRequest(Word(pl = "zapominać", fr = "oublier", kind = WordKind.VERB, plPerfective = "zapomnieć"), Direction.FR_PL),
-            ExplainMistakeRequest(Word(pl = "wiadomość", fr = "message", kind = WordKind.NOUN, gender = Gender.F), Direction.PL_FR),
-            ExplainMistakeRequest(Word(pl = "zamek", fr = "château", kind = WordKind.NOUN, gender = Gender.M), Direction.FR_PL),
+            ExplainWordRequest(Word(pl = "zapominać", fr = "oublier", kind = WordKind.VERB, plPerfective = "zapomnieć"), Direction.FR_PL),
+            ExplainWordRequest(Word(pl = "wiadomość", fr = "message", kind = WordKind.NOUN, gender = Gender.F), Direction.PL_FR),
+            ExplainWordRequest(Word(pl = "zamek", fr = "château", kind = WordKind.NOUN, gender = Gender.M), Direction.FR_PL),
         )
-        val results = cases.map { it.word.plDisplay to assistant().explainMistake(it) }
+        val results = cases.map { it.word.plDisplay to assistant().explainWord(it) }
         save("explanations", results.joinToString("\n\n"))
         results.forEach { (_, r) -> assertTrue(r.toString(), r is AiResult.Success) }
     }

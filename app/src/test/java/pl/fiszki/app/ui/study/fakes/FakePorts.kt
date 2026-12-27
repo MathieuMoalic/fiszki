@@ -22,10 +22,10 @@ import pl.fiszki.core.ports.AiResult
 import pl.fiszki.core.ports.CardRepository
 import pl.fiszki.core.ports.DeckRepository
 import pl.fiszki.core.ports.ExampleSentence
-import pl.fiszki.core.ports.ExplainMistakeRequest
+import pl.fiszki.core.ports.ExplainWordRequest
 import pl.fiszki.core.ports.GenerateCardsRequest
 import pl.fiszki.core.ports.AiCardProposal
-import pl.fiszki.core.ports.MistakeExplanation
+import pl.fiszki.core.ports.WordExplanation
 import pl.fiszki.core.ports.ReviewLogRepository
 import pl.fiszki.core.ports.SettingsRepository
 import pl.fiszki.core.ports.Speaker
@@ -50,10 +50,10 @@ class FakeSpeaker(initial: SpeakerAvailability = SpeakerAvailability.READY) : Sp
 }
 
 class FakeAiAssistant : AiAssistant {
-    var explainResult: AiResult<MistakeExplanation> = AiResult.Success(MistakeExplanation("explication"))
-    val explainRequests = mutableListOf<ExplainMistakeRequest>()
+    var explainResult: AiResult<WordExplanation> = AiResult.Success(WordExplanation("explication"))
+    val explainRequests = mutableListOf<ExplainWordRequest>()
 
-    override suspend fun explainMistake(request: ExplainMistakeRequest): AiResult<MistakeExplanation> {
+    override suspend fun explainWord(request: ExplainWordRequest): AiResult<WordExplanation> {
         explainRequests += request
         return explainResult
     }

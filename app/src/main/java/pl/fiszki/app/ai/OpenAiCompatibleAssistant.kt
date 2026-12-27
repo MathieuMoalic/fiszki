@@ -6,9 +6,9 @@ import pl.fiszki.core.ports.AiCardProposal
 import pl.fiszki.core.ports.AiError
 import pl.fiszki.core.ports.AiResult
 import pl.fiszki.core.ports.ExampleSentence
-import pl.fiszki.core.ports.ExplainMistakeRequest
+import pl.fiszki.core.ports.ExplainWordRequest
 import pl.fiszki.core.ports.GenerateCardsRequest
-import pl.fiszki.core.ports.MistakeExplanation
+import pl.fiszki.core.ports.WordExplanation
 import kotlin.coroutines.cancellation.CancellationException
 
 /** [AiAssistant] over any OpenAI-compatible chat completions API; [config] is read before every call. */
@@ -30,8 +30,8 @@ class OpenAiCompatibleAssistant(
             AiResponseParser.parseExample(it)
         }
 
-    override suspend fun explainMistake(request: ExplainMistakeRequest): AiResult<MistakeExplanation> =
-        ask(AiPrompts.explainMistake(request), ChatOptions(jsonMode = true, maxTokens = 900 + THINKING_ALLOWANCE, minTokens = MIN_EXPLAIN_TOKENS, temperature = 0.4)) {
+    override suspend fun explainWord(request: ExplainWordRequest): AiResult<WordExplanation> =
+        ask(AiPrompts.explainWord(request), ChatOptions(jsonMode = true, maxTokens = 900 + THINKING_ALLOWANCE, minTokens = MIN_EXPLAIN_TOKENS, temperature = 0.4)) {
             AiResponseParser.parseExplanation(it)
         }
 

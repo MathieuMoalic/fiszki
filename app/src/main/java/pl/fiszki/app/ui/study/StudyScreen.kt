@@ -17,12 +17,10 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Undo
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
@@ -35,9 +33,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
@@ -52,7 +48,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
@@ -83,7 +78,7 @@ fun StudyScreen(
             onUndo = viewModel::undo,
             onRefresh = viewModel::refresh,
             onSpeak = viewModel::speak,
-            onExplain = viewModel::explainLastMistake,
+            onExplain = viewModel::explainCurrent,
             onRetryExplain = viewModel::retryExplain,
             onDismissExplain = viewModel::dismissExplain,
             onSaveExplanation = viewModel::saveExplanationToNote,
@@ -208,9 +203,6 @@ private fun ReviewingPane(reviewing: StudyContent.Reviewing, state: StudyUiState
             .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        state.lastFailed?.let { failed ->
-            MissedBanner(word = failed.word.plDisplay, onExplain = actions.onExplain)
-        }
         AnimatedContent(
             targetState = reviewing,
             contentKey = { it.item.card.id },
@@ -226,6 +218,7 @@ private fun ReviewingPane(reviewing: StudyContent.Reviewing, state: StudyUiState
                 audioAvailable = state.audioAvailable,
                 onReveal = actions.onReveal,
                 onSpeak = actions.onSpeak,
+                onExplain = actions.onExplain,
             )
         }
     }
@@ -247,31 +240,6 @@ private fun ReviewActionBar(reviewing: StudyContent.Reviewing, busy: Boolean, ac
                 ) {
                     Text(stringResource(R.string.study_show_answer), style = MaterialTheme.typography.titleMedium)
                 }
-            }
-        }
-    }
-}
-
-@Composable
-private fun MissedBanner(word: String, onExplain: () -> Unit) {
-    Surface(
-        color = MaterialTheme.fiszki.ratingAgain.copy(alpha = 0.12f),
-        shape = MaterialTheme.shapes.medium,
-        modifier = Modifier.fillMaxWidth(),
-    ) {
-        Row(Modifier.padding(start = 16.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text(
-                stringResource(R.string.study_missed, word),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurface,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.weight(1f),
-            )
-            TextButton(onClick = onExplain, modifier = Modifier.heightIn(min = 48.dp)) {
-                Icon(Icons.Outlined.AutoAwesome, contentDescription = null, modifier = Modifier.size(18.dp))
-                Spacer(Modifier.size(6.dp))
-                Text(stringResource(R.string.study_explain))
             }
         }
     }

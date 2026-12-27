@@ -16,7 +16,7 @@ import pl.fiszki.core.ports.AiError
 import pl.fiszki.core.ports.AiResult
 import pl.fiszki.core.ports.Confusable
 import pl.fiszki.core.ports.ExampleSentence
-import pl.fiszki.core.ports.MistakeExplanation
+import pl.fiszki.core.ports.WordExplanation
 
 object AiJson {
     val json: Json = Json {
@@ -89,7 +89,7 @@ object AiResponseParser {
         return AiResult.Success(ExampleSentence(pl = pl, fr = fr))
     }
 
-    fun parseExplanation(content: String): AiResult<MistakeExplanation> {
+    fun parseExplanation(content: String): AiResult<WordExplanation> {
         val root = AiJson.extract(content) as? JsonObject ?: return bad("JSON introuvable")
         val explanation = clean(root.text("explanation", "explication"), MAX_EXPLANATION)
             ?: return bad("explication manquante")
@@ -103,7 +103,7 @@ object AiResponseParser {
                 Confusable(pl = pl, fr = fr)
             }
             .take(MAX_CONFUSABLES)
-        return AiResult.Success(MistakeExplanation(explanation = explanation, mnemonic = mnemonic, confusables = confusables))
+        return AiResult.Success(WordExplanation(explanation = explanation, mnemonic = mnemonic, confusables = confusables))
     }
 
     private fun parseCard(obj: JsonObject): AiCardProposal? {

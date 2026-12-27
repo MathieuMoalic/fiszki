@@ -7,8 +7,8 @@ Fiszki is a personal Android flashcard app for learning **Polish** vocabulary fr
 | Accueil | Révision | Réponse | Ajouter un mot |
 |---|---|---|---|
 | ![](docs/screenshots/final/01-accueil.png) | ![](docs/screenshots/final/03-revision-plfr-verbe.png) | ![](docs/screenshots/final/06-revision-frpl-reponse.png) | ![](docs/screenshots/final/09-ajouter-doublon-exact.png) |
-| **Générer (IA)** | **Expliquer (IA)** | **Doublons** | **Statistiques** |
-| ![](docs/screenshots/final/20-generer-resultats.png) | ![](docs/screenshots/final/24-expliquer-ia.png) | ![](docs/screenshots/final/12-doublons.png) | ![](docs/screenshots/final/13-stats.png) |
+| **Générer (IA)** | **Aide-mémoire (IA)** | **Doublons** | **Statistiques** |
+| ![](docs/screenshots/final/20-generer-resultats.png) | ![](docs/screenshots/final/24-aide-memoire-ia.png) | ![](docs/screenshots/final/12-doublons.png) | ![](docs/screenshots/final/13-stats.png) |
 
 The full set of screenshots is in [`docs/screenshots/final/`](docs/screenshots/final/).
 
@@ -28,7 +28,7 @@ The full set of screenshots is in [`docs/screenshots/final/`](docs/screenshots/f
 - **AI, optional, through any OpenAI-compatible API** (OpenRouter by default):
   - « Générer des cartes » turns a topic into reviewed, duplicate-checked proposals.
   - « Exemple IA » writes one example sentence for a word.
-  - « Expliquer mon erreur » appears after an « Encore » rating and gives a short explanation, a mnemonic and words you might confuse.
+  - « Aide-mémoire » sits on the back of every card: once you reveal the answer, one tap gives a short explanation, a mnemonic and words you might confuse, which you can save into the word's note.
 - **Audio.** Android TextToSpeech in pl-PL, with auto-play and replay. If no Polish voice exists, the speaker buttons are hidden and Réglages offers to install one.
 - **Backup.** JSON export and import through the system file picker. Import can replace the collection or merge into it. The API key is never exported.
 - **Feedback from the app.** Réglages → Retours → « Envoyer un retour »: pick Bug, Idée or Mot incorrect, write a line, and Fiszki opens a pre-filled GitHub issue (app version, Android version and device added) for you to submit. No account or token is stored in the app.

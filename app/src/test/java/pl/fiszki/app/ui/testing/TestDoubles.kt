@@ -25,9 +25,9 @@ import pl.fiszki.core.ports.AiCardProposal
 import pl.fiszki.core.ports.AiError
 import pl.fiszki.core.ports.AiResult
 import pl.fiszki.core.ports.ExampleSentence
-import pl.fiszki.core.ports.ExplainMistakeRequest
+import pl.fiszki.core.ports.ExplainWordRequest
 import pl.fiszki.core.ports.GenerateCardsRequest
-import pl.fiszki.core.ports.MistakeExplanation
+import pl.fiszki.core.ports.WordExplanation
 import pl.fiszki.core.ports.Speaker
 import pl.fiszki.core.ports.SpeakerAvailability
 
@@ -69,7 +69,7 @@ class FakeAiAssistant : AiAssistant {
         return example
     }
 
-    override suspend fun explainMistake(request: ExplainMistakeRequest): AiResult<MistakeExplanation> =
+    override suspend fun explainWord(request: ExplainWordRequest): AiResult<WordExplanation> =
         AiResult.Failure(AiError.BadResponse())
 
     override suspend fun testConnection(): AiResult<String> {

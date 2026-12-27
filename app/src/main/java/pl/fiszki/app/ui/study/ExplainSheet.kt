@@ -35,7 +35,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import pl.fiszki.app.R
 import pl.fiszki.app.ui.generate.aiErrorText
-import pl.fiszki.core.ports.MistakeExplanation
+import pl.fiszki.core.ports.WordExplanation
 import pl.fiszki.core.ports.AiError
 import pl.fiszki.core.text.FrenchTypography
 
@@ -127,7 +127,7 @@ fun ExplainSheetContent(
 
 @Composable
 private fun ExplanationBody(status: ExplainStatus.Ready, onSave: () -> Unit) {
-    val explanation: MistakeExplanation = status.explanation
+    val explanation: WordExplanation = status.explanation
     Text(FrenchTypography.apply(explanation.explanation), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface)
     explanation.mnemonic?.takeIf { it.isNotBlank() }?.let { mnemonic ->
         Spacer(Modifier.height(16.dp))

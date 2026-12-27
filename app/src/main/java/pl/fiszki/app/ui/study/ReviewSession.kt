@@ -24,8 +24,6 @@ interface ReviewSession {
 
     /** Puts back what [undoToken] returned in an earlier session; false when it no longer applies. */
     suspend fun restoreUndo(token: String): Boolean = false
-
-    suspend fun cardWithWord(cardId: Long): CardWithWord? = null
 }
 
 class StudySessionReviewSession(private val session: StudySession) : ReviewSession {
@@ -44,6 +42,4 @@ class StudySessionReviewSession(private val session: StudySession) : ReviewSessi
 
     override suspend fun restoreUndo(token: String): Boolean =
         UndoEntry.decode(token)?.let { session.restoreUndo(it) } ?: false
-
-    override suspend fun cardWithWord(cardId: Long): CardWithWord? = session.cardWithWord(cardId)
 }

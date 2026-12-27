@@ -9,6 +9,7 @@ import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -27,7 +28,7 @@ import pl.fiszki.core.model.FsrsState
 import pl.fiszki.core.model.Rating
 import pl.fiszki.core.ports.AiError
 import pl.fiszki.core.ports.Confusable
-import pl.fiszki.core.ports.MistakeExplanation
+import pl.fiszki.core.ports.WordExplanation
 import pl.fiszki.core.study.TodayCounts
 
 @RunWith(RobolectricTestRunner::class)
@@ -146,18 +147,22 @@ class StudyScreenContentTest {
     }
 
     @Test
-    fun anEncoreOffersExpliquer() {
+    fun theRevealedSideOffersAnAideMemoire() {
         var explained = 0
         setContent(
-            StudyUiState(
-                content = reviewing(Samples.card(3, Samples.dom), revealed = false),
-                lastFailed = Samples.card(1, Samples.kawa),
-            ),
+            StudyUiState(content = reviewing(Samples.card(1, Samples.kawa), revealed = true)),
             StudyActions(onExplain = { explained++ }),
         )
-        compose.onNodeWithText("Raté\u00A0: kawa").assertIsDisplayed()
-        compose.onNodeWithText("Expliquer").performClick()
+        compose.onNodeWithTag("study_explain").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Aide-mémoire").performClick()
         assertEquals(1, explained)
+    }
+
+    @Test
+    fun theFrontSideHasNoAideMemoire() {
+        setContent(StudyUiState(content = reviewing(Samples.card(1, Samples.kawa), revealed = false)))
+        compose.onNodeWithTag("study_explain").assertDoesNotExist()
+        compose.onNodeWithText("Aide-mémoire").assertDoesNotExist()
     }
 
     @Test
@@ -201,7 +206,7 @@ class StudyScreenContentTest {
         val explain = ExplainState(
             item = Samples.card(1, Samples.kawa),
             status = ExplainStatus.Ready(
-                MistakeExplanation("«\u00A0Kawa\u00A0» est féminin.", "Une kawa bien chaude.", listOf(Confusable("kawał", "la blague"))),
+                WordExplanation("«\u00A0Kawa\u00A0» est féminin.", "Une kawa bien chaude.", listOf(Confusable("kawał", "la blague"))),
             ),
         )
         compose.setContent { FiszkiTheme { ExplainSheetContent(explain, onRetry = {}, onSave = { saved++ }) } }

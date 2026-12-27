@@ -16,7 +16,7 @@ interface AiAssistant {
 
     suspend fun exampleSentence(word: Word): AiResult<ExampleSentence>
 
-    suspend fun explainMistake(request: ExplainMistakeRequest): AiResult<MistakeExplanation>
+    suspend fun explainWord(request: ExplainWordRequest): AiResult<WordExplanation>
 
     /** A tiny request that checks the URL, key and model answer; returns the model id that answered. */
     suspend fun testConnection(): AiResult<String>
@@ -106,13 +106,13 @@ data class ExampleSentence(
     val fr: String,
 )
 
-data class ExplainMistakeRequest(
+data class ExplainWordRequest(
     val word: Word,
-    /** The direction the user failed: FR_PL means they could not produce the Polish form. */
+    /** The card the user is studying: FR_PL means they have to produce the Polish form. */
     val direction: Direction,
 )
 
-data class MistakeExplanation(
+data class WordExplanation(
     /** Short explanation in French. */
     val explanation: String,
     val mnemonic: String? = null,

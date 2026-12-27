@@ -154,9 +154,6 @@ class StudySession(
         return cards.getCard(siblingAfter.id) == siblingAfter
     }
 
-    /** A card with its word as stored now, or null when it is gone. */
-    suspend fun cardWithWord(cardId: Long): CardWithWord? = cards.getCardWithWord(cardId)
-
     /**
      * Shows [cardId] first on the next [next] calls while it is still in the queue, until a rating.
      * A screen restored after process death uses it to come back to the card it was showing, which

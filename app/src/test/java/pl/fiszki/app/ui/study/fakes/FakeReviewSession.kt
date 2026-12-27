@@ -85,8 +85,6 @@ class FakeReviewSession(private val store: Store) : ReviewSession {
         return true
     }
 
-    override suspend fun cardWithWord(cardId: Long): CardWithWord? = store.known[cardId]
-
     override suspend fun undo(): CardWithWord? {
         val last = undoStack.removeLastOrNull() ?: return null
         store.rated.removeAt(store.rated.lastIndex)

@@ -207,7 +207,7 @@ Settings: `newPerDay` 15 (global per study day, not per deck), `reviewCap` 200, 
 
 `StudySession` writes every rating at once (card(s) + review log in one transaction) and rebuilds
 the queue from the store before each card, so a configuration change or process death never loses a rating. The
-undo history is in memory; the screen keeps the last entry (and the Encore card for « Expliquer »)
+undo history is in memory; the screen keeps the last entry
 in its saved state and in a per-process memory, and hands it back after a process death or a new
 visit while its log is still the card's latest and its cards are exactly as that rating left them
 (a backup merge or a Doublons merge since would otherwise be overwritten). The per-process memory is
@@ -300,8 +300,9 @@ found, network, timeout, server error, bad JSON).
    examples). Prompt: B1+, nouns nominative singular, verbs as aspect pairs, French translations.
    Exact duplicates hidden, near ones flagged; the user ticks, edits and saves.
 2. **Exemple IA**: one short Polish sentence + French translation for a word; preview, accept to save.
-3. **Expliquer mon erreur**: after « Encore », a short French explanation, mnemonic and confusable words
-   in a bottom sheet; can be appended to the word's note.
+3. **Aide-mémoire**: a button on the revealed side of every card asks for a short French explanation,
+   mnemonic and confusable words for that card, in its direction, in a bottom sheet; the card can still be
+   rated afterwards, and the help can be appended to the word's note.
 
 ## Audio
 
@@ -315,7 +316,7 @@ card is revealed; a replay button is always there when audio works.
 | Screen | Content |
 |---|---|
 | **Accueil** | due / new counts for today, deck chips (multi-select, « Tous »), « Réviser », streak and today's stats |
-| **Révision** | card front, tap or « Afficher » to reveal, Encore / Difficile / Bien / Facile with the next interval, progress, undo, « Expliquer » after Encore |
+| **Révision** | card front, tap or « Afficher » to reveal, Encore / Difficile / Bien / Facile with the next interval, progress, undo, « Aide-mémoire » on the revealed side |
 | **Mots** | diacritic-insensitive search over pl / fr, deck filter, list, add / edit / delete |
 | **Ajouter / Modifier un mot** | kind-dependent fields, deck membership, live duplicate feedback, « Exemple IA » |
 | **Paquets** | create / rename / delete decks |

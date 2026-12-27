@@ -12,7 +12,6 @@ class StudyMemory {
      */
     data class LastRating(
         val undoToken: String,
-        val failedCardId: Long?,
         val selection: DeckSelection,
     )
 }
